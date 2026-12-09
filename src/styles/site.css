@@ -118,6 +118,29 @@ body.brutalist section h2.h-plain {
   body.brutalist .exp-hl { white-space: normal; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
 }
 
+/* Accessibility launcher hover. The generic `body.light-theme button:hover` rule
+   (light-theme.css) washed its background out to rgba(0,0,0,.04), hiding the white
+   icon, and the global `button { transition: … !important }` dropped the transform
+   transition, so the old 2px offset (meant to pair with a shadow the editorial theme
+   removed) jumped without easing. Own hover: darker accent + small eased lift. */
+body.brutalist #a11y-toggle {
+  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.15s ease !important;
+}
+body.brutalist #a11y-toggle:hover,
+body.brutalist #a11y-toggle[aria-expanded="true"] {
+  background-color: var(--accent-b) !important;
+  border-color: var(--accent-b) !important;
+  transform: translateY(-2px);
+}
+body.brutalist #a11y-toggle:active { transform: translateY(0); }
+@media (prefers-reduced-motion: reduce) {
+  body.brutalist #a11y-toggle { transition: none !important; }
+  body.brutalist #a11y-toggle:hover,
+  body.brutalist #a11y-toggle[aria-expanded="true"] { transform: none; }
+}
+html.a11y-reduce-motion body.brutalist #a11y-toggle { transition: none !important; }
+html.a11y-reduce-motion body.brutalist #a11y-toggle:hover { transform: none; }
+
 /* ---- Header text ----------------------------------------------------------
    One style for every nav item (Home included): 14px / 500, soft ink, strong ink on
    hover, accent + 2px bar only for the current page (redesign.css ::after).
