@@ -8,7 +8,7 @@ Allow: /
 #   ai-train = use to train or fine-tune AI models
 Content-Signal: search=yes, ai-input=yes, ai-train=no
 
-Sitemap: https://arturovaine.github.io/sitemap.xml
+Sitemap: https://www.arturovaine.com/sitemap-index.xml
 
 # Machine-readable entry points for agents:
 #   /llms.txt                            — guided summary of this site
