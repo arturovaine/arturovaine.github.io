@@ -121,6 +121,7 @@ const person = {
     <script>
       import '../scripts/site';
     </script>
+    {lang === 'pt' && <script is:inline set:html={inline.vlibras} />}
     <slot name="scripts" />
   </body>
 </html>

@@ -50,11 +50,11 @@ export default defineConfig({
     csp: {
       directives: [
         "default-src 'self'",
-        "img-src 'self' data: blob: https://*.clarity.ms https://c.bing.com https://www.googletagmanager.com https://*.google-analytics.com https://i.ytimg.com",
-        "font-src 'self' data:",
-        "connect-src 'self' https://*.clarity.ms https://c.bing.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://us.i.posthog.com https://us-assets.i.posthog.com",
+        "img-src 'self' data: blob: https://vlibras.gov.br https://*.vlibras.gov.br https://cdn.jsdelivr.net https://*.clarity.ms https://c.bing.com https://www.googletagmanager.com https://*.google-analytics.com https://i.ytimg.com",
+        "font-src 'self' data: https://vlibras.gov.br https://cdn.jsdelivr.net/gh/spbgovbr-vlibras/",
+        "connect-src 'self' https://vlibras.gov.br https://*.vlibras.gov.br https://cdn.jsdelivr.net https://*.clarity.ms https://c.bing.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://us.i.posthog.com https://us-assets.i.posthog.com",
         "media-src 'self' blob:",
-        "frame-src https://www.youtube.com https://www.youtube-nocookie.com",
+        "frame-src https://www.youtube.com https://www.youtube-nocookie.com https://vlibras.gov.br",
         "worker-src 'self'",
         "manifest-src 'self'",
         "base-uri 'self'",
@@ -71,6 +71,9 @@ export default defineConfig({
           'https://scripts.clarity.ms',
           'https://us-assets.i.posthog.com',
           'https://us.i.posthog.com',
+          // VLibras: loader on vlibras.gov.br, app redirected to jsDelivr (gov repo)
+          'https://vlibras.gov.br',
+          'https://cdn.jsdelivr.net/gh/spbgovbr-vlibras/',
         ],
       },
       // The templates use style="" attributes (inline styles can't be hashed), so
