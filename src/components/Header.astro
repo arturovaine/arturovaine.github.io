@@ -17,9 +17,7 @@ const ptHref = bilingual ? localePath('pt', enPath) : '/pt/';
 <header class="fixed top-0 left-0 right-0 z-50 backdrop-blur supports-[backdrop-filter]:bg-neutral-950/70 border-b border-white/5">
   <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
     <div class="flex h-16 items-center justify-between gap-2">
-      <a href={pagePath(lang, 'home')} class="flex items-center gap-2 group" aria-current={page === 'home' ? 'page' : undefined}>
-        <span class="text-sm text-neutral-400 group-hover:text-neutral-200 transition-colors">{t.ui.home}</span>
-      </a>
+      <a href={pagePath(lang, 'home')} class:list={['btn btn-ghost btn-md home-link', { 'nav-active': page === 'home' }]} aria-current={page === 'home' ? 'page' : undefined}>{t.ui.home}</a>
 
       <!-- CSS-02: desktop nav only from lg (it needs ~990px). -->
       <nav id="desktopNav" class="hidden lg:flex items-center gap-1" aria-label={t.ui.mainNav}>
