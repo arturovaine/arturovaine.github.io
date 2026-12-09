@@ -4,6 +4,17 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>US SMB Market Intelligence | SMB AI Advisors</title>
+  <meta name="description" content="Dashboard of US small and medium business market data (SBA, US Chamber of Commerce and other sources): state and metro maps, industry and revenue breakdowns, AI adoption and market-opportunity analysis.">
+  <link rel="canonical" href="https://www.arturovaine.com/smb-market-analysis.html">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Arturo Vaine">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="US SMB Market Intelligence | SMB AI Advisors">
+  <meta property="og:description" content="Dashboard of US small and medium business market data (SBA, US Chamber of Commerce and other sources): state and metro maps, industry and revenue breakdowns, AI adoption and market-opportunity analysis.">
+  <meta property="og:url" content="https://www.arturovaine.com/smb-market-analysis.html">
+  <meta property="og:image" content="https://www.arturovaine.com/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -108,6 +119,22 @@
       .sidebar.open { transform: translateX(0); }
     }
     @media (max-width: 900px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
+    /* Overflow guards (SEO-08 follow-up): let grid/flex children shrink and scroll wide content inside its card */
+    .grid-2 { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .grid-2 > *, .grid-3 > *, .kpi-row > *, .opportunity-grid > *, .card { min-width: 0; }
+    .opportunity-grid { grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); }
+    .card-body { overflow-x: auto; }
+    .card svg, .card canvas, .card img:not(.leaflet-tile):not(.leaflet-marker-icon) { max-width: 100%; }
+    @media (max-width: 900px) { .grid-2, .grid-3 { grid-template-columns: minmax(0, 1fr); } }
+    @media (max-width: 600px) {
+      .header { flex-wrap: wrap; gap: 12px; padding: 20px 16px; }
+      .container { padding: 16px; }
+      .pain-bar .label { min-width: 120px; }
+      /* inline multi-column grids inside cards stack on phones */
+      .card [style*="grid-template-columns:1fr 1fr"], .card [style*="grid-template-columns:1fr 2fr"] { grid-template-columns: minmax(0, 1fr) !important; }
+      .card [style*="grid-template-columns:repeat(4,1fr)"], .card [style*="grid-template-columns:repeat(5,1fr)"] { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+    }
   </style>
   <script type="text/javascript">
     (function(c,l,a,r,i,t,y){
@@ -177,7 +204,10 @@
     <h1><span>SMB</span> AI Advisors &mdash; SMB Market Intelligence</h1>
     <div class="subtitle">US Small & Medium Business landscape &bull; Data: SBA, US Chamber of Commerce &bull; Updated 2025-2026</div>
   </div>
-  <div class="badge">MVP Dashboard</div>
+  <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;">
+    <a href="/" data-backlink style="font-size:12px;color:#94a3b8;text-decoration:none;">&larr; Arturo Vaine</a>
+    <div class="badge">MVP Dashboard</div>
+  </div>
 </div>
 
 <div class="container">
