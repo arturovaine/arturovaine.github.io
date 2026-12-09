@@ -1,19 +1,163 @@
 [
   {
+    "id": "teto-dados",
+    "title": "Software Engineer at TETO Brasil",
+    "period": "Jun 2026 - Present",
+    "url": "https://teto.org.br/",
+    "icon": "/src/assets/icons/teto-icon.png",
+    "color": "emerald",
+    "description": "Ongoing project to consolidate TETO Brasil's <mark class='exp-hl'>socio-economic surveys</mark>, the community visits (Mutirão de Visitas) and the resident survey (Escutando Comunidades), into a <mark class='exp-hl'>single data dashboard</mark>. The figures are still being reviewed and validated by the team, and the dashboard only shows <mark class='exp-hl'>aggregated numbers</mark>, with no personal data.",
+    "experiences": [
+      "Optimization of the <mark class='exp-hl'>data pipeline</mark> that consolidates socio-economic surveys",
+      "Development of a new <mark class='exp-hl'>data visualization</mark> process to deliver <mark class='exp-hl'>strategic insights</mark> faster",
+      "<mark class='exp-hl'>Dashboard</mark> covering both surveys, filterable by period, state, municipality and community",
+      "Map of surveys and communities by municipality, with <mark class='exp-hl'>indicators</mark> on education, work, health and housing"
+    ],
+    "stats": {
+      "icon": "chart-column",
+      "text": "Ongoing project: figures under review and validation",
+      "note": "Aggregated numbers only, no personal data"
+    },
+    "media": [
+      {
+        "type": "image",
+        "image": "/src/assets/images/teto-dados/painel-eco.webp",
+        "alt": "TETO Brasil data dashboard, “Escutando Comunidades” view, with a map of surveys by municipality and an age and gender pyramid; headline figures blurred",
+        "caption": "Dashboard in progress · headline figures blurred while under review",
+        "captionIcon": "layout-dashboard"
+      }
+    ]
+  },
+  {
+    "id": "lisboa-invisivel",
+    "title": "Software Consultant at Lisboa Invisível",
+    "period": "May 2026 - Present",
+    "url": "https://www.arturovaine.com/lisboa-invisivel/",
+    "icon": "/src/assets/images/lisboa-invisivel/icon.webp",
+    "iconBgColor": "#1D1838",
+    "color": "yellow",
+    "description": "Lisboa Invisível is a research project and <mark class='exp-hl'>digital social observatory</mark> created to combat misinformation and shed light on the reality of the <mark class='exp-hl'>homeless population in Lisbon</mark>. The initiative consolidates scattered data, translates technical metrics and documents real-life stories. The project aims to launch a digital observatory to monitor the homeless population in the city. I supported researcher Ana Luisa Souza Melo's project by building <mark class='exp-hl'>a version of its website</mark>.",
+    "experiences": [
+      "Built a <mark class='exp-hl'>five-page version</mark>: home, manifesto, data, stories and services",
+      "Architecture based on native <mark class='exp-hl'>Web Components</mark> with <mark class='exp-hl'>Shadow DOM</mark>, no framework",
+      "Support services map with <mark class='exp-hl'>Leaflet</mark> and <mark class='exp-hl'>OpenStreetMap</mark>, filterable by category",
+      "<mark class='exp-hl'>Open data dashboard</mark> with data export",
+      "<mark class='exp-hl'>Vite</mark> build with automatic deploy to GitHub Pages through <mark class='exp-hl'>GitHub Actions</mark>"
+    ],
+    "links": [
+      {
+        "icon": "external-link",
+        "text": "Visit Lisboa Invisível",
+        "url": "https://www.arturovaine.com/lisboa-invisivel/"
+      },
+      {
+        "icon": "github",
+        "text": "Source code on GitHub",
+        "url": "https://github.com/arturovaine/lisboa-invisivel"
+      },
+      {
+        "icon": "linkedin",
+        "text": "Ana Luisa Souza Melo, researcher",
+        "url": "https://www.linkedin.com/in/ana-luisa-souza-melo/"
+      }
+    ],
+    "stats": {
+      "icon": "map-pin",
+      "text": "Open data, real stories and a map of support services",
+      "note": "Lisbon, Portugal · 2026"
+    },
+    "media": [
+      {
+        "type": "image",
+        "image": "/src/assets/images/lisboa-invisivel/home.webp",
+        "alt": "Lisboa Invisível home page: “Make visible what the city insists on not seeing”",
+        "caption": "Home page",
+        "captionIcon": "home",
+        "link": "https://www.arturovaine.com/lisboa-invisivel/",
+        "linkText": "Open site"
+      },
+      {
+        "type": "image",
+        "image": "/src/assets/images/lisboa-invisivel/servicos.webp",
+        "alt": "Support services page with search and category filters",
+        "caption": "Support services map and directory",
+        "captionIcon": "map",
+        "link": "https://www.arturovaine.com/lisboa-invisivel/servicos.html",
+        "linkText": "Open page"
+      }
+    ]
+  },
+  {
+    "id": "accef",
+    "title": "Developer Volunteer at Freehelper",
+    "period": "Sep 2025 - Present",
+    "url": "https://instituicaoaccef.com.br/sobre-nos/",
+    "icon": "/src/assets/icons/freehelper-icon.jpeg",
+    "iconBgColor": "rgb(128, 223, 255)",
+    "color": "blue",
+    "description": "Freehelper is a platform that <mark class='exp-hl'>connects NGOs and volunteers</mark>. Currently building an <mark class='exp-hl'>intranet/backoffice platform</mark> for <mark class='exp-hl'>ACCEF</mark> (Associação Centro de Convivência Espaço da Família), a social assistance organization that supports vulnerable families and communities.",
+    "experiences": [
+      "Developing a comprehensive <mark class='exp-hl'>management platform</mark> for beneficiary registration and tracking",
+      "Building modules for <mark class='exp-hl'>volunteer coordination</mark>, <mark class='exp-hl'>asset inventory</mark>, and <mark class='exp-hl'>program scheduling</mark>",
+      "Implementing <mark class='exp-hl'>financial tracking</mark> and <mark class='exp-hl'>donation management</mark> features",
+      "Creating <mark class='exp-hl'>analytics dashboards</mark> and reporting tools"
+    ],
+    "stats": {
+      "icon": "heart",
+      "text": "Freehelper connects volunteers with 500+ NGOs across Brazil",
+      "note": "Data from 2025"
+    },
+    "media": [
+      {
+        "type": "image",
+        "image": "/src/assets/images/accef-platform-1.png",
+        "alt": "ACCEF Platform backoffice interface",
+        "caption": "Building management tools for ACCEF",
+        "captionIcon": "code"
+      }
+    ]
+  },
+  {
+    "id": "goodtruck",
+    "title": "Kitchen Clerk to GoodTruck Brasil",
+    "period": "Nov 2019 - Mar 2020 · 5 mos",
+    "url": "https://goodtruck.org.br/",
+    "icon": "/src/assets/icons/goodtruck-icon.svg",
+    "color": "amber",
+    "description": "GoodTruck was founded in 2016 in Curitiba, Paraná, with the goal of bringing food from where there's <mark class='exp-hl'>surplus</mark> to where there's <mark class='exp-hl'>shortage</mark>. Through various projects in partnership with distributors and supermarkets, the organization promotes volunteer engagement to <mark class='exp-hl'>reduce food waste</mark> and <mark class='exp-hl'>fight hunger</mark>.",
+    "experiences": [
+      "Volunteering activities focused on <mark class='exp-hl'>food waste reduction</mark> campaign and <mark class='exp-hl'>meal distribution</mark>"
+    ],
+    "stats": {
+      "icon": "utensils",
+      "text": "4,120,000+ complemented dishes • 1,000 families served weekly • +1,085 tons of food saved",
+      "note": "Data from 2025"
+    },
+    "media": [
+      {
+        "type": "image",
+        "image": "/src/assets/images/goodtruck-volunteering.jpg",
+        "alt": "GoodTruck volunteer team group photo",
+        "caption": "Volunteer team fighting food waste",
+        "captionIcon": "users"
+      }
+    ]
+  },
+  {
     "id": "teto",
     "title": "Construction Worker to TETO Brasil",
     "period": "Feb 2015 - Apr 2017 · 2 yrs 3 mos",
     "url": "https://teto.org.br/",
     "icon": "/src/assets/icons/teto-icon.png",
     "color": "emerald",
-    "description": "TETO is a nonprofit organization that mobilizes youth volunteers to fight extreme poverty in Latin America, by constructing transitional housing and implementing social inclusion programs. In 2023, TETO achieved the milestone of constructing 500 houses in the state of Paraná.",
+    "description": "TETO is a nonprofit organization that mobilizes <mark class='exp-hl'>youth volunteers</mark> to fight <mark class='exp-hl'>extreme poverty</mark> in Latin America, by constructing <mark class='exp-hl'>transitional housing</mark> and implementing social inclusion programs. In 2023, TETO achieved the milestone of constructing <mark class='exp-hl'>500 houses</mark> in the state of Paraná.",
     "experiences": [
-      "Database update and structuring of data compilation of socio-economic surveys",
-      "Coordinator of Community Diagnosis, a sort of local census (May to June, 2016)",
-      "Group Leader in COLETA 2015, fundraising campaign (May 2015)",
-      "Group Leader for the application of ECO Socioeconomic Survey (June 2015)",
-      "Volunteer in Emergency Houses Construction Team (May and October 2015; April 2017)",
-      "Volunteer of the Detection and Diagnosis Group, GIS analysis (February 2015 to July 2016)"
+      "Database update and structuring of data compilation of <mark class='exp-hl'>socio-economic surveys</mark>",
+      "Coordinator of <mark class='exp-hl'>Community Diagnosis</mark>, a sort of local census (May to June, 2016)",
+      "Group Leader in <mark class='exp-hl'>COLETA 2015</mark>, fundraising campaign (May 2015)",
+      "Group Leader for the application of <mark class='exp-hl'>ECO Socioeconomic Survey</mark> (June 2015)",
+      "Volunteer in <mark class='exp-hl'>Emergency Houses Construction Team</mark> (May and October 2015; April 2017)",
+      "Volunteer of the Detection and Diagnosis Group, <mark class='exp-hl'>GIS analysis</mark> (February 2015 to July 2016)"
     ],
     "stats": {
       "icon": "globe",
@@ -69,150 +213,6 @@
         "caption": "Emergency housing construction, 14–16 April 2017, 64 hours",
         "alt": "TETO certificate of volunteer participation, issued in Curitiba on 27 June 2017; ID numbers redacted",
         "redacted": true
-      }
-    ]
-  },
-  {
-    "id": "goodtruck",
-    "title": "Kitchen Clerk to GoodTruck Brasil",
-    "period": "Nov 2019 - Mar 2020 · 5 mos",
-    "url": "https://goodtruck.org.br/",
-    "icon": "/src/assets/icons/goodtruck-icon.svg",
-    "color": "amber",
-    "description": "GoodTruck was founded in 2016 in Curitiba, Paraná, with the goal of bringing food from where there's surplus to where there's shortage. Through various projects in partnership with distributors and supermarkets, the organization promotes volunteer engagement to reduce food waste and fight hunger.",
-    "experiences": [
-      "Volunteering activities focused on food waste reduction campaign and meal distribution"
-    ],
-    "stats": {
-      "icon": "utensils",
-      "text": "4,120,000+ complemented dishes • 1,000 families served weekly • +1,085 tons of food saved",
-      "note": "Data from 2025"
-    },
-    "media": [
-      {
-        "type": "image",
-        "image": "/src/assets/images/goodtruck-volunteering.jpg",
-        "alt": "GoodTruck volunteer team group photo",
-        "caption": "Volunteer team fighting food waste",
-        "captionIcon": "users"
-      }
-    ]
-  },
-  {
-    "id": "accef",
-    "title": "Developer Volunteer at Freehelper",
-    "period": "Sep 2025 - Present",
-    "url": "https://instituicaoaccef.com.br/sobre-nos/",
-    "icon": "/src/assets/icons/freehelper-icon.jpeg",
-    "iconBgColor": "rgb(128, 223, 255)",
-    "color": "blue",
-    "description": "Freehelper is a platform that connects NGOs and volunteers. Currently building an intranet/backoffice platform for ACCEF (Associação Centro de Convivência Espaço da Família), a social assistance organization that supports vulnerable families and communities.",
-    "experiences": [
-      "Developing a comprehensive management platform for beneficiary registration and tracking",
-      "Building modules for volunteer coordination, asset inventory, and program scheduling",
-      "Implementing financial tracking and donation management features",
-      "Creating analytics dashboards and reporting tools"
-    ],
-    "stats": {
-      "icon": "heart",
-      "text": "Freehelper connects volunteers with 500+ NGOs across Brazil",
-      "note": "Data from 2025"
-    },
-    "media": [
-      {
-        "type": "image",
-        "image": "/src/assets/images/accef-platform-1.png",
-        "alt": "ACCEF Platform backoffice interface",
-        "caption": "Building management tools for ACCEF",
-        "captionIcon": "code"
-      }
-    ]
-  },
-  {
-    "id": "lisboa-invisivel",
-    "title": "Software Consultant at Lisboa Invisível",
-    "period": "May 2026 - Present",
-    "url": "https://www.arturovaine.com/lisboa-invisivel/",
-    "icon": "/src/assets/images/lisboa-invisivel/icon.webp",
-    "iconBgColor": "#1D1838",
-    "color": "yellow",
-    "description": "Lisboa Invisível is a research project and digital social observatory created to combat misinformation and shed light on the reality of the homeless population in Lisbon. The initiative consolidates scattered data, translates technical metrics and documents real-life stories. The project aims to launch a digital observatory to monitor the homeless population in the city. I supported researcher Ana Luisa Souza Melo's project by building a version of its website.",
-    "experiences": [
-      "Built a five-page version: home, manifesto, data, stories and services",
-      "Architecture based on native Web Components with Shadow DOM, no framework",
-      "Support services map with Leaflet and OpenStreetMap, filterable by category",
-      "Open data dashboard with data export",
-      "Vite build with automatic deploy to GitHub Pages through GitHub Actions"
-    ],
-    "links": [
-      {
-        "icon": "external-link",
-        "text": "Visit Lisboa Invisível",
-        "url": "https://www.arturovaine.com/lisboa-invisivel/"
-      },
-      {
-        "icon": "github",
-        "text": "Source code on GitHub",
-        "url": "https://github.com/arturovaine/lisboa-invisivel"
-      },
-      {
-        "icon": "linkedin",
-        "text": "Ana Luisa Souza Melo, researcher",
-        "url": "https://www.linkedin.com/in/ana-luisa-souza-melo/"
-      }
-    ],
-    "stats": {
-      "icon": "map-pin",
-      "text": "Open data, real stories and a map of support services",
-      "note": "Lisbon, Portugal · 2026"
-    },
-    "media": [
-      {
-        "type": "image",
-        "image": "/src/assets/images/lisboa-invisivel/home.webp",
-        "alt": "Lisboa Invisível home page: “Make visible what the city insists on not seeing”",
-        "caption": "Home page",
-        "captionIcon": "home",
-        "link": "https://www.arturovaine.com/lisboa-invisivel/",
-        "linkText": "Open site"
-      },
-      {
-        "type": "image",
-        "image": "/src/assets/images/lisboa-invisivel/servicos.webp",
-        "alt": "Support services page with search and category filters",
-        "caption": "Support services map and directory",
-        "captionIcon": "map",
-        "link": "https://www.arturovaine.com/lisboa-invisivel/servicos.html",
-        "linkText": "Open page"
-      }
-    ]
-  },
-  {
-    "id": "teto-dados",
-    "title": "Software Engineer at TETO Brasil",
-    "period": "Jun 2026 - Present",
-    "url": "https://teto.org.br/",
-    "icon": "/src/assets/icons/teto-icon.png",
-    "color": "emerald",
-    "description": "Ongoing project to consolidate TETO Brasil's socio-economic surveys, the community visits (Mutirão de Visitas) and the resident survey (Escutando Comunidades), into a single data dashboard. The figures are still being reviewed and validated by the team, and the dashboard only shows aggregated numbers, with no personal data.",
-    "experiences": [
-      "Optimization of the data pipeline that consolidates socio-economic surveys",
-      "Development of a new data visualization process to deliver strategic insights faster",
-      "Dashboard covering both surveys, filterable by period, state, municipality and community",
-      "Map of surveys and communities by municipality, with indicators on education, work, health and housing"
-    ],
-    "stats": {
-      "icon": "chart-column",
-      "text": "Ongoing project: figures under review and validation",
-      "note": "Aggregated numbers only, no personal data"
-    },
-    "media": [
-      {
-        "type": "image",
-        "image": "/src/assets/images/teto-dados/painel-eco.webp",
-        "alt": "TETO Brasil data dashboard, “Escutando Comunidades” view, with a map of surveys by municipality and an age and gender pyramid; headline figures blurred",
-        "caption": "Dashboard in progress · headline figures blurred while under review",
-        "captionIcon": "layout-dashboard"
       }
     ]
   }

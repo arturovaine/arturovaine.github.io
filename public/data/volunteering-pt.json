@@ -1,19 +1,163 @@
 [
   {
+    "id": "teto-dados",
+    "title": "Engenheiro de Software na TETO Brasil",
+    "period": "Jun 2026 - Presente",
+    "url": "https://teto.org.br/",
+    "icon": "/src/assets/icons/teto-icon.png",
+    "color": "emerald",
+    "description": "Projeto em andamento para consolidar as <mark class='exp-hl'>pesquisas socioeconômicas</mark> da TETO Brasil, o Mutirão de Visitas e o Escutando Comunidades, num único <mark class='exp-hl'>painel de dados</mark>. Os números ainda estão em revisão e validação pela equipe, e o painel mostra só <mark class='exp-hl'>números agregados</mark>, sem dados pessoais.",
+    "experiences": [
+      "Otimização do <mark class='exp-hl'>pipeline de dados</mark> que consolida as pesquisas socioeconômicas",
+      "Desenvolvimento de um novo processo de <mark class='exp-hl'>visualização de dados</mark> para gerar <mark class='exp-hl'>insights estratégicos</mark> com mais rapidez",
+      "<mark class='exp-hl'>Painel</mark> com as duas pesquisas, filtrável por período, estado, município e comunidade",
+      "Mapa de enquetes e comunidades por município, com <mark class='exp-hl'>indicadores</mark> de educação, trabalho, saúde e moradia"
+    ],
+    "stats": {
+      "icon": "chart-column",
+      "text": "Projeto em andamento: números em revisão e validação",
+      "note": "Só números agregados, sem dados pessoais"
+    },
+    "media": [
+      {
+        "type": "image",
+        "image": "/src/assets/images/teto-dados/painel-eco.webp",
+        "alt": "Painel de dados da TETO Brasil, visão “Escutando Comunidades”, com mapa de enquetes por município e pirâmide etária por gênero; números principais desfocados",
+        "caption": "Painel em desenvolvimento · números principais desfocados durante a revisão",
+        "captionIcon": "layout-dashboard"
+      }
+    ]
+  },
+  {
+    "id": "lisboa-invisivel",
+    "title": "Consultor de Software no Lisboa Invisível",
+    "period": "Mai 2026 - Presente",
+    "url": "https://www.arturovaine.com/lisboa-invisivel/",
+    "icon": "/src/assets/images/lisboa-invisivel/icon.webp",
+    "iconBgColor": "#1D1838",
+    "color": "yellow",
+    "description": "O Lisboa Invisível é um projeto de pesquisa e <mark class='exp-hl'>observatório social digital</mark> criado para combater a desinformação e dar visibilidade à realidade da <mark class='exp-hl'>população em situação de sem-abrigo em Lisboa</mark>. A iniciativa consolida dados dispersos, traduz métricas técnicas e documenta histórias reais. O projeto visa lançar um observatório digital para monitorar a população em situação de sem-abrigo na cidade. Dei suporte ao projeto da pesquisadora Ana Luisa Souza Melo desenvolvendo <mark class='exp-hl'>uma versão do site</mark>.",
+    "experiences": [
+      "Versão de <mark class='exp-hl'>cinco páginas</mark>: início, manifesto, dados, histórias e serviços",
+      "Arquitetura em <mark class='exp-hl'>Web Components</mark> nativos com <mark class='exp-hl'>Shadow DOM</mark>, sem framework",
+      "Mapa de serviços de apoio com <mark class='exp-hl'>Leaflet</mark> e <mark class='exp-hl'>OpenStreetMap</mark>, com filtros por categoria",
+      "<mark class='exp-hl'>Painel de dados abertos</mark> com exportação",
+      "Build com <mark class='exp-hl'>Vite</mark> e deploy automático no GitHub Pages via <mark class='exp-hl'>GitHub Actions</mark>"
+    ],
+    "links": [
+      {
+        "icon": "external-link",
+        "text": "Visitar o Lisboa Invisível",
+        "url": "https://www.arturovaine.com/lisboa-invisivel/"
+      },
+      {
+        "icon": "github",
+        "text": "Código no GitHub",
+        "url": "https://github.com/arturovaine/lisboa-invisivel"
+      },
+      {
+        "icon": "linkedin",
+        "text": "Ana Luisa Souza Melo, pesquisadora",
+        "url": "https://www.linkedin.com/in/ana-luisa-souza-melo/"
+      }
+    ],
+    "stats": {
+      "icon": "map-pin",
+      "text": "Dados abertos, histórias reais e mapa de serviços de apoio",
+      "note": "Lisboa, Portugal · 2026"
+    },
+    "media": [
+      {
+        "type": "image",
+        "image": "/src/assets/images/lisboa-invisivel/home.webp",
+        "alt": "Página inicial do Lisboa Invisível: “Tornar visível o que a cidade insiste em não ver”",
+        "caption": "Página inicial",
+        "captionIcon": "home",
+        "link": "https://www.arturovaine.com/lisboa-invisivel/",
+        "linkText": "Abrir site"
+      },
+      {
+        "type": "image",
+        "image": "/src/assets/images/lisboa-invisivel/servicos.webp",
+        "alt": "Página de serviços de apoio com busca e filtros por categoria",
+        "caption": "Mapa e diretório de serviços de apoio",
+        "captionIcon": "map",
+        "link": "https://www.arturovaine.com/lisboa-invisivel/servicos.html",
+        "linkText": "Abrir página"
+      }
+    ]
+  },
+  {
+    "id": "accef",
+    "title": "Desenvolvedor Voluntário na Freehelper",
+    "period": "Set 2025 - Presente",
+    "url": "https://instituicaoaccef.com.br/sobre-nos/",
+    "icon": "/src/assets/icons/freehelper-icon.jpeg",
+    "iconBgColor": "rgb(128, 223, 255)",
+    "color": "blue",
+    "description": "Freehelper é uma plataforma que <mark class='exp-hl'>conecta ONGs e voluntários</mark>. Atualmente construindo uma plataforma de <mark class='exp-hl'>intranet/backoffice</mark> para a <mark class='exp-hl'>ACCEF</mark> (Associação Centro de Convivência Espaço da Família), uma organização de assistência social que apoia famílias e comunidades vulneráveis.",
+    "experiences": [
+      "Desenvolvimento de <mark class='exp-hl'>plataforma de gestão</mark> abrangente para cadastro e acompanhamento de beneficiários",
+      "Construção de módulos para <mark class='exp-hl'>coordenação de voluntários</mark>, <mark class='exp-hl'>inventário de ativos</mark> e <mark class='exp-hl'>agendamento de programas</mark>",
+      "Implementação de funcionalidades de <mark class='exp-hl'>rastreamento financeiro</mark> e <mark class='exp-hl'>gestão de doações</mark>",
+      "Criação de <mark class='exp-hl'>dashboards de análises</mark> e ferramentas de relatórios"
+    ],
+    "stats": {
+      "icon": "heart",
+      "text": "Freehelper conecta voluntários com 500+ ONGs em todo o Brasil",
+      "note": "Dados de 2025"
+    },
+    "media": [
+      {
+        "type": "image",
+        "image": "/src/assets/images/accef-platform-1.png",
+        "alt": "Interface backoffice da Plataforma ACCEF",
+        "caption": "Construindo ferramentas de gestão para ACCEF",
+        "captionIcon": "code"
+      }
+    ]
+  },
+  {
+    "id": "goodtruck",
+    "title": "Auxiliar de Cozinha no GoodTruck Brasil",
+    "period": "Nov 2019 - Mar 2020 · 5 meses",
+    "url": "https://goodtruck.org.br/",
+    "icon": "/src/assets/icons/goodtruck-icon.svg",
+    "color": "amber",
+    "description": "O GoodTruck foi fundado em 2016 em Curitiba, Paraná, com o objetivo de levar alimentos de onde há <mark class='exp-hl'>excesso</mark> para onde há <mark class='exp-hl'>escassez</mark>. Através de diversos projetos em parceria com distribuidoras e supermercados, a organização promove engajamento voluntário para <mark class='exp-hl'>reduzir o desperdício de alimentos</mark> e <mark class='exp-hl'>combater a fome</mark>.",
+    "experiences": [
+      "Atividades de voluntariado focadas em campanha de <mark class='exp-hl'>redução de desperdício de alimentos</mark> e <mark class='exp-hl'>distribuição de refeições</mark>"
+    ],
+    "stats": {
+      "icon": "utensils",
+      "text": "4.120.000+ pratos complementados • 1.000 famílias atendidas semanalmente • +1.085 toneladas de alimentos resgatados",
+      "note": "Dados de 2025"
+    },
+    "media": [
+      {
+        "type": "image",
+        "image": "/src/assets/images/goodtruck-volunteering.jpg",
+        "alt": "Foto em grupo da equipe voluntária GoodTruck",
+        "caption": "Equipe de voluntários combatendo desperdício de alimentos",
+        "captionIcon": "users"
+      }
+    ]
+  },
+  {
     "id": "teto",
     "title": "Construtor Voluntário na TETO Brasil",
     "period": "Fev 2015 - Abr 2017 · 2 anos 3 meses",
     "url": "https://teto.org.br/",
     "icon": "/src/assets/icons/teto-icon.png",
     "color": "emerald",
-    "description": "A TETO é uma organização sem fins lucrativos que mobiliza jovens voluntários para combater a pobreza extrema na América Latina, construindo moradias de emergência e implementando programas de inclusão social. Em 2023, a TETO alcançou o marco de construção de 500 casas no estado do Paraná.",
+    "description": "A TETO é uma organização sem fins lucrativos que mobiliza <mark class='exp-hl'>jovens voluntários</mark> para combater a <mark class='exp-hl'>pobreza extrema</mark> na América Latina, construindo <mark class='exp-hl'>moradias de emergência</mark> e implementando programas de inclusão social. Em 2023, a TETO alcançou o marco de construção de <mark class='exp-hl'>500 casas</mark> no estado do Paraná.",
     "experiences": [
-      "Atualização de banco de dados e estruturação de compilação de dados de pesquisas socioeconômicas",
-      "Coordenador de Diagnóstico Comunitário, uma espécie de censo local (Maio a Junho, 2016)",
-      "Líder de Grupo na COLETA 2015, campanha de arrecadação de fundos (Maio 2015)",
-      "Líder de Grupo para aplicação da Pesquisa Socioeconômica ECO (Junho 2015)",
-      "Voluntário na Equipe de Construção de Casas de Emergência (Maio e Outubro 2015; Abril 2017)",
-      "Voluntário do Grupo de Detecção e Diagnóstico, análise GIS (Fevereiro 2015 a Julho 2016)"
+      "Atualização de banco de dados e estruturação de compilação de dados de <mark class='exp-hl'>pesquisas socioeconômicas</mark>",
+      "Coordenador de <mark class='exp-hl'>Diagnóstico Comunitário</mark>, uma espécie de censo local (Maio a Junho, 2016)",
+      "Líder de Grupo na <mark class='exp-hl'>COLETA 2015</mark>, campanha de arrecadação de fundos (Maio 2015)",
+      "Líder de Grupo para aplicação da <mark class='exp-hl'>Pesquisa Socioeconômica ECO</mark> (Junho 2015)",
+      "Voluntário na Equipe de <mark class='exp-hl'>Construção de Casas de Emergência</mark> (Maio e Outubro 2015; Abril 2017)",
+      "Voluntário do Grupo de Detecção e Diagnóstico, <mark class='exp-hl'>análise GIS</mark> (Fevereiro 2015 a Julho 2016)"
     ],
     "stats": {
       "icon": "globe",
@@ -69,150 +213,6 @@
         "caption": "Construção de moradias de emergência, 14 a 16 de abril de 2017, 64 horas",
         "alt": "Certificado de participação voluntária da TETO, emitido em Curitiba em 27 de junho de 2017; números de documento ocultados",
         "redacted": true
-      }
-    ]
-  },
-  {
-    "id": "goodtruck",
-    "title": "Auxiliar de Cozinha no GoodTruck Brasil",
-    "period": "Nov 2019 - Mar 2020 · 5 meses",
-    "url": "https://goodtruck.org.br/",
-    "icon": "/src/assets/icons/goodtruck-icon.svg",
-    "color": "amber",
-    "description": "O GoodTruck foi fundado em 2016 em Curitiba, Paraná, com o objetivo de levar alimentos de onde há excesso para onde há escassez. Através de diversos projetos em parceria com distribuidoras e supermercados, a organização promove engajamento voluntário para reduzir o desperdício de alimentos e combater a fome.",
-    "experiences": [
-      "Atividades de voluntariado focadas em campanha de redução de desperdício de alimentos e distribuição de refeições"
-    ],
-    "stats": {
-      "icon": "utensils",
-      "text": "4.120.000+ pratos complementados • 1.000 famílias atendidas semanalmente • +1.085 toneladas de alimentos resgatados",
-      "note": "Dados de 2025"
-    },
-    "media": [
-      {
-        "type": "image",
-        "image": "/src/assets/images/goodtruck-volunteering.jpg",
-        "alt": "Foto em grupo da equipe voluntária GoodTruck",
-        "caption": "Equipe de voluntários combatendo desperdício de alimentos",
-        "captionIcon": "users"
-      }
-    ]
-  },
-  {
-    "id": "accef",
-    "title": "Desenvolvedor Voluntário na Freehelper",
-    "period": "Set 2025 - Presente",
-    "url": "https://instituicaoaccef.com.br/sobre-nos/",
-    "icon": "/src/assets/icons/freehelper-icon.jpeg",
-    "iconBgColor": "rgb(128, 223, 255)",
-    "color": "blue",
-    "description": "Freehelper é uma plataforma que conecta ONGs e voluntários. Atualmente construindo uma plataforma de intranet/backoffice para a ACCEF (Associação Centro de Convivência Espaço da Família), uma organização de assistência social que apoia famílias e comunidades vulneráveis.",
-    "experiences": [
-      "Desenvolvimento de plataforma de gestão abrangente para cadastro e acompanhamento de beneficiários",
-      "Construção de módulos para coordenação de voluntários, inventário de ativos e agendamento de programas",
-      "Implementação de funcionalidades de rastreamento financeiro e gestão de doações",
-      "Criação de dashboards de análises e ferramentas de relatórios"
-    ],
-    "stats": {
-      "icon": "heart",
-      "text": "Freehelper conecta voluntários com 500+ ONGs em todo o Brasil",
-      "note": "Dados de 2025"
-    },
-    "media": [
-      {
-        "type": "image",
-        "image": "/src/assets/images/accef-platform-1.png",
-        "alt": "Interface backoffice da Plataforma ACCEF",
-        "caption": "Construindo ferramentas de gestão para ACCEF",
-        "captionIcon": "code"
-      }
-    ]
-  },
-  {
-    "id": "lisboa-invisivel",
-    "title": "Consultor de Software no Lisboa Invisível",
-    "period": "Mai 2026 - Presente",
-    "url": "https://www.arturovaine.com/lisboa-invisivel/",
-    "icon": "/src/assets/images/lisboa-invisivel/icon.webp",
-    "iconBgColor": "#1D1838",
-    "color": "yellow",
-    "description": "O Lisboa Invisível é um projeto de pesquisa e observatório social digital criado para combater a desinformação e dar visibilidade à realidade da população em situação de sem-abrigo em Lisboa. A iniciativa consolida dados dispersos, traduz métricas técnicas e documenta histórias reais. O projeto visa lançar um observatório digital para monitorar a população em situação de sem-abrigo na cidade. Dei suporte ao projeto da pesquisadora Ana Luisa Souza Melo desenvolvendo uma versão do site.",
-    "experiences": [
-      "Versão de cinco páginas: início, manifesto, dados, histórias e serviços",
-      "Arquitetura em Web Components nativos com Shadow DOM, sem framework",
-      "Mapa de serviços de apoio com Leaflet e OpenStreetMap, com filtros por categoria",
-      "Painel de dados abertos com exportação",
-      "Build com Vite e deploy automático no GitHub Pages via GitHub Actions"
-    ],
-    "links": [
-      {
-        "icon": "external-link",
-        "text": "Visitar o Lisboa Invisível",
-        "url": "https://www.arturovaine.com/lisboa-invisivel/"
-      },
-      {
-        "icon": "github",
-        "text": "Código no GitHub",
-        "url": "https://github.com/arturovaine/lisboa-invisivel"
-      },
-      {
-        "icon": "linkedin",
-        "text": "Ana Luisa Souza Melo, pesquisadora",
-        "url": "https://www.linkedin.com/in/ana-luisa-souza-melo/"
-      }
-    ],
-    "stats": {
-      "icon": "map-pin",
-      "text": "Dados abertos, histórias reais e mapa de serviços de apoio",
-      "note": "Lisboa, Portugal · 2026"
-    },
-    "media": [
-      {
-        "type": "image",
-        "image": "/src/assets/images/lisboa-invisivel/home.webp",
-        "alt": "Página inicial do Lisboa Invisível: “Tornar visível o que a cidade insiste em não ver”",
-        "caption": "Página inicial",
-        "captionIcon": "home",
-        "link": "https://www.arturovaine.com/lisboa-invisivel/",
-        "linkText": "Abrir site"
-      },
-      {
-        "type": "image",
-        "image": "/src/assets/images/lisboa-invisivel/servicos.webp",
-        "alt": "Página de serviços de apoio com busca e filtros por categoria",
-        "caption": "Mapa e diretório de serviços de apoio",
-        "captionIcon": "map",
-        "link": "https://www.arturovaine.com/lisboa-invisivel/servicos.html",
-        "linkText": "Abrir página"
-      }
-    ]
-  },
-  {
-    "id": "teto-dados",
-    "title": "Engenheiro de Software na TETO Brasil",
-    "period": "Jun 2026 - Presente",
-    "url": "https://teto.org.br/",
-    "icon": "/src/assets/icons/teto-icon.png",
-    "color": "emerald",
-    "description": "Projeto em andamento para consolidar as pesquisas socioeconômicas da TETO Brasil, o Mutirão de Visitas e o Escutando Comunidades, num único painel de dados. Os números ainda estão em revisão e validação pela equipe, e o painel mostra só números agregados, sem dados pessoais.",
-    "experiences": [
-      "Otimização do pipeline de dados que consolida as pesquisas socioeconômicas",
-      "Desenvolvimento de um novo processo de visualização de dados para gerar insights estratégicos com mais rapidez",
-      "Painel com as duas pesquisas, filtrável por período, estado, município e comunidade",
-      "Mapa de enquetes e comunidades por município, com indicadores de educação, trabalho, saúde e moradia"
-    ],
-    "stats": {
-      "icon": "chart-column",
-      "text": "Projeto em andamento: números em revisão e validação",
-      "note": "Só números agregados, sem dados pessoais"
-    },
-    "media": [
-      {
-        "type": "image",
-        "image": "/src/assets/images/teto-dados/painel-eco.webp",
-        "alt": "Painel de dados da TETO Brasil, visão “Escutando Comunidades”, com mapa de enquetes por município e pirâmide etária por gênero; números principais desfocados",
-        "caption": "Painel em desenvolvimento · números principais desfocados durante a revisão",
-        "captionIcon": "layout-dashboard"
       }
     ]
   }
