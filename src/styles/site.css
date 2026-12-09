@@ -117,3 +117,29 @@ body.brutalist section h2.h-plain {
 @media (max-width: 480px) {
   body.brutalist .exp-hl { white-space: normal; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
 }
+
+/* ---- Header text ----------------------------------------------------------
+   One style for every nav item (Home included): 14px / 500, soft ink, strong ink on
+   hover, accent + 2px bar only for the current page (redesign.css ::after).
+   "Portfolio" no longer wears the accent permanently — it read as a second active
+   item. Language toggles: readable inactive state, clear active one. */
+body.brutalist header .home-link { margin-left: -0.75rem; }
+body.brutalist header a.home-link.nav-active { color: var(--accent) !important; position: relative; }
+body.brutalist header a.home-link.nav-active::after {
+  content: ""; position: absolute; left: 0.75rem; right: 0.75rem; bottom: 0.25rem; height: 2px; background: var(--accent);
+}
+body.brutalist header .btn-ghost.btn-portfolio:not(.nav-active),
+body.brutalist #mobileNav .btn-ghost.btn-portfolio:not(.nav-active) { color: var(--soft) !important; }
+body.brutalist header .btn-ghost.btn-portfolio:not(.nav-active):hover,
+body.brutalist #mobileNav .btn-ghost.btn-portfolio:not(.nav-active):hover { color: var(--ink-strong) !important; }
+
+body.brutalist header .language-toggle {
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  min-width: 2rem;
+  opacity: 1;
+  color: var(--soft) !important;
+}
+body.brutalist header .language-toggle:hover { color: var(--ink-strong) !important; }
+body.brutalist header .language-toggle.active { color: var(--ink-strong) !important; font-weight: 700; }
