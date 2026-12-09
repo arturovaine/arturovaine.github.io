@@ -107,5 +107,64 @@
         "captionIcon": "code"
       }
     ]
+  },
+  {
+    "id": "lisboa-invisivel",
+    "title": "Consultor de Software no Lisboa Invisível",
+    "period": "Mai 2026 - Presente",
+    "url": "https://www.arturovaine.com/lisboa-invisivel/",
+    "icon": "/src/assets/images/lisboa-invisivel/icon.webp",
+    "iconBgColor": "#1D1838",
+    "color": "yellow",
+    "description": "O Lisboa Invisível é um projeto de pesquisa e observatório social digital criado para combater a desinformação e dar visibilidade à realidade da população em situação de sem-abrigo em Lisboa. A iniciativa consolida dados dispersos, traduz métricas técnicas e documenta histórias reais. O projeto visa lançar um observatório digital para monitorar a população em situação de sem-abrigo na cidade. Dei suporte ao projeto da pesquisadora Ana Luisa Souza Melo desenvolvendo uma versão do site.",
+    "experiences": [
+      "Versão de cinco páginas: início, manifesto, dados, histórias e serviços",
+      "Arquitetura em Web Components nativos com Shadow DOM, sem framework",
+      "Mapa de serviços de apoio com Leaflet e OpenStreetMap, com filtros por categoria",
+      "Painel de dados abertos com exportação",
+      "Build com Vite e deploy automático no GitHub Pages via GitHub Actions"
+    ],
+    "links": [
+      {
+        "icon": "external-link",
+        "text": "Visitar o Lisboa Invisível",
+        "url": "https://www.arturovaine.com/lisboa-invisivel/"
+      },
+      {
+        "icon": "github",
+        "text": "Código no GitHub",
+        "url": "https://github.com/arturovaine/lisboa-invisivel"
+      },
+      {
+        "icon": "linkedin",
+        "text": "Ana Luisa Souza Melo, pesquisadora",
+        "url": "https://www.linkedin.com/in/ana-luisa-souza-melo/"
+      }
+    ],
+    "stats": {
+      "icon": "map-pin",
+      "text": "Dados abertos, histórias reais e mapa de serviços de apoio",
+      "note": "Lisboa, Portugal · 2026"
+    },
+    "media": [
+      {
+        "type": "image",
+        "image": "/src/assets/images/lisboa-invisivel/home.webp",
+        "alt": "Página inicial do Lisboa Invisível: “Tornar visível o que a cidade insiste em não ver”",
+        "caption": "Página inicial",
+        "captionIcon": "home",
+        "link": "https://www.arturovaine.com/lisboa-invisivel/",
+        "linkText": "Abrir site"
+      },
+      {
+        "type": "image",
+        "image": "/src/assets/images/lisboa-invisivel/servicos.webp",
+        "alt": "Página de serviços de apoio com busca e filtros por categoria",
+        "caption": "Mapa e diretório de serviços de apoio",
+        "captionIcon": "map",
+        "link": "https://www.arturovaine.com/lisboa-invisivel/servicos.html",
+        "linkText": "Abrir página"
+      }
+    ]
   }
 ]

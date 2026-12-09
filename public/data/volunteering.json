@@ -107,5 +107,64 @@
         "captionIcon": "code"
       }
     ]
+  },
+  {
+    "id": "lisboa-invisivel",
+    "title": "Software Consultant at Lisboa Invisível",
+    "period": "May 2026 - Present",
+    "url": "https://www.arturovaine.com/lisboa-invisivel/",
+    "icon": "/src/assets/images/lisboa-invisivel/icon.webp",
+    "iconBgColor": "#1D1838",
+    "color": "yellow",
+    "description": "Lisboa Invisível is a research project and digital social observatory created to combat misinformation and shed light on the reality of the homeless population in Lisbon. The initiative consolidates scattered data, translates technical metrics and documents real-life stories. The project aims to launch a digital observatory to monitor the homeless population in the city. I supported researcher Ana Luisa Souza Melo's project by building a version of its website.",
+    "experiences": [
+      "Built a five-page version: home, manifesto, data, stories and services",
+      "Architecture based on native Web Components with Shadow DOM, no framework",
+      "Support services map with Leaflet and OpenStreetMap, filterable by category",
+      "Open data dashboard with data export",
+      "Vite build with automatic deploy to GitHub Pages through GitHub Actions"
+    ],
+    "links": [
+      {
+        "icon": "external-link",
+        "text": "Visit Lisboa Invisível",
+        "url": "https://www.arturovaine.com/lisboa-invisivel/"
+      },
+      {
+        "icon": "github",
+        "text": "Source code on GitHub",
+        "url": "https://github.com/arturovaine/lisboa-invisivel"
+      },
+      {
+        "icon": "linkedin",
+        "text": "Ana Luisa Souza Melo, researcher",
+        "url": "https://www.linkedin.com/in/ana-luisa-souza-melo/"
+      }
+    ],
+    "stats": {
+      "icon": "map-pin",
+      "text": "Open data, real stories and a map of support services",
+      "note": "Lisbon, Portugal · 2026"
+    },
+    "media": [
+      {
+        "type": "image",
+        "image": "/src/assets/images/lisboa-invisivel/home.webp",
+        "alt": "Lisboa Invisível home page: “Make visible what the city insists on not seeing”",
+        "caption": "Home page",
+        "captionIcon": "home",
+        "link": "https://www.arturovaine.com/lisboa-invisivel/",
+        "linkText": "Open site"
+      },
+      {
+        "type": "image",
+        "image": "/src/assets/images/lisboa-invisivel/servicos.webp",
+        "alt": "Support services page with search and category filters",
+        "caption": "Support services map and directory",
+        "captionIcon": "map",
+        "link": "https://www.arturovaine.com/lisboa-invisivel/servicos.html",
+        "linkText": "Open page"
+      }
+    ]
   }
 ]
