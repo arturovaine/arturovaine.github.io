@@ -97,7 +97,21 @@ function initCookieConsent(): void {
   } catch {
     /* ignore */
   }
-  if (!choice) banner.classList.remove('hidden');
+  // The banner is a full-width bottom bar: while it is open, lift the floating
+  // buttons (accessibility, scroll-to-top) above it.
+  const root = document.documentElement;
+  const resize = new ResizeObserver(() => root.style.setProperty('--cookie-h', `${banner.offsetHeight}px`));
+  const show = () => {
+    banner.classList.remove('hidden');
+    root.classList.add('cookie-open');
+    resize.observe(banner);
+  };
+  const hide = () => {
+    banner.classList.add('hidden');
+    root.classList.remove('cookie-open');
+    resize.disconnect();
+  };
+  if (!choice) show();
 
   const decide = (value: 'accepted' | 'rejected') => {
     try {
@@ -105,7 +119,7 @@ function initCookieConsent(): void {
     } catch {
       /* ignore */
     }
-    banner.classList.add('hidden');
+    hide();
     if (value === 'accepted') {
       window.loadAnalytics?.(); // GA, Clarity and PostHog, now (PRIV-03)
       Analytics.init(); // scroll/section/click tracking on this visit too
@@ -118,7 +132,7 @@ function initCookieConsent(): void {
   // PRIV-05: let visitors review their choice (footer button).
   document.querySelectorAll('[data-cookie-settings]').forEach((el) =>
     el.addEventListener('click', () => {
-      banner.classList.remove('hidden');
+      show();
       document.getElementById('cookie-accept')?.focus();
     }),
   );
