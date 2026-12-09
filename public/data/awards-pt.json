@@ -20,6 +20,25 @@
     ]
   },
   {
+    "id": "inovativa",
+    "year": "2021",
+    "title": "Startup Acelerada - InovAtiva Brasil",
+    "description": "A Sagan Bionics foi acelerada no primeiro ciclo de 2021 do InovAtiva Brasil, programa nacional de aceleração de startups",
+    "logo": "/src/assets/images/logos/inovativa-logo.webp",
+    "logoAlt": "InovAtiva Brasil",
+    "url": "https://www.inovativa.online/",
+    "documents": [
+      {
+        "image": "/src/assets/images/certificados/2021-inovativa-sagan-bionics.webp",
+        "width": 1600,
+        "height": 1131,
+        "caption": "InovAtiva Brasil: a Sagan Bionics é uma Startup Acelerada pelo programa no primeiro ciclo de 2021",
+        "alt": "Certificado da InovAtiva Brasil para a Sagan Bionics como startup acelerada",
+        "redacted": false
+      }
+    ]
+  },
+  {
     "id": "global-legal-hackathon",
     "year": "2019",
     "title": "2º Lugar - Global Legal Hackathon",
