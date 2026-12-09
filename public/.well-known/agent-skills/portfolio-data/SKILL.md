@@ -6,12 +6,12 @@ version: 0.1.0
 
 # Skill: Query Arturo Vaine's Portfolio
 
-Arturo Vaine's portfolio (https://arturovaine.github.io) exposes its content as
+Arturo Vaine's portfolio (https://www.arturovaine.com) exposes its content as
 public, read-only JSON. Use these endpoints instead of scraping the rendered HTML.
 
 ## Endpoints
 
-Base: `https://arturovaine.github.io/data/`
+Base: `https://www.arturovaine.com/data/`
 
 | File | Contents |
 |------|----------|

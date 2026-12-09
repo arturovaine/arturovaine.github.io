@@ -5,8 +5,8 @@
       "name": "portfolio-data",
       "type": "text/markdown",
       "description": "Query Arturo Vaine's portfolio — projects, experience, awards, posts, artworks, volunteering, and contact — via public read-only JSON endpoints.",
-      "url": "https://arturovaine.github.io/.well-known/agent-skills/portfolio-data/SKILL.md",
-      "sha256": "d9ccb08b38d3b9eb30bf0889c3ef64257331ae6b7fbdfddf7a2b9f1f38bdc9af"
+      "url": "https://www.arturovaine.com/.well-known/agent-skills/portfolio-data/SKILL.md",
+      "sha256": "72f04bf341bfe2bae16301a825235b1d8acfaf6d88cd743c8386ec65212af97f"
     }
   ]
 }

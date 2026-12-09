@@ -1,91 +1,115 @@
 {
   "linkset": [
     {
-      "anchor": "https://arturovaine.github.io/",
+      "anchor": "https://www.arturovaine.com/",
       "service-doc": [
         {
-          "href": "https://arturovaine.github.io/llms.txt",
+          "href": "https://www.arturovaine.com/llms.txt",
           "type": "text/markdown",
           "title": "Portfolio guide for agents (llms.txt)"
         }
       ],
       "describedby": [
         {
-          "href": "https://arturovaine.github.io/sitemap.xml",
+          "href": "https://www.arturovaine.com/sitemap-index.xml",
           "type": "application/xml",
           "title": "Sitemap"
         }
       ],
       "author": [
-        { "href": "https://github.com/arturovaine", "title": "GitHub" },
-        { "href": "https://linkedin.com/in/arturovaine", "title": "LinkedIn" }
+        {
+          "href": "https://github.com/arturovaine",
+          "title": "GitHub"
+        },
+        {
+          "href": "https://www.linkedin.com/in/arturovaine/",
+          "title": "LinkedIn"
+        }
       ],
       "item": [
         {
-          "href": "https://arturovaine.github.io/data/projects.json",
+          "href": "https://www.arturovaine.com/data/projects.json",
           "type": "application/json",
           "title": "Projects",
           "hreflang": "en"
         },
         {
-          "href": "https://arturovaine.github.io/data/projects-pt.json",
+          "href": "https://www.arturovaine.com/data/projects-pt.json",
           "type": "application/json",
           "title": "Projects",
           "hreflang": "pt"
         },
         {
-          "href": "https://arturovaine.github.io/data/experience.json",
+          "href": "https://www.arturovaine.com/data/experience.json",
           "type": "application/json",
           "title": "Experience",
           "hreflang": "en"
         },
         {
-          "href": "https://arturovaine.github.io/data/experience-pt.json",
+          "href": "https://www.arturovaine.com/data/experience-pt.json",
           "type": "application/json",
           "title": "Experience",
           "hreflang": "pt"
         },
         {
-          "href": "https://arturovaine.github.io/data/awards.json",
+          "href": "https://www.arturovaine.com/data/awards.json",
           "type": "application/json",
           "title": "Awards",
           "hreflang": "en"
         },
         {
-          "href": "https://arturovaine.github.io/data/awards-pt.json",
+          "href": "https://www.arturovaine.com/data/awards-pt.json",
           "type": "application/json",
           "title": "Awards",
           "hreflang": "pt"
         },
         {
-          "href": "https://arturovaine.github.io/data/posts.json",
+          "href": "https://www.arturovaine.com/data/posts.json",
           "type": "application/json",
           "title": "Posts",
           "hreflang": "en"
         },
         {
-          "href": "https://arturovaine.github.io/data/posts-pt.json",
+          "href": "https://www.arturovaine.com/data/posts-pt.json",
           "type": "application/json",
           "title": "Posts",
           "hreflang": "pt"
         },
         {
-          "href": "https://arturovaine.github.io/data/artworks.json",
+          "href": "https://www.arturovaine.com/data/artworks.json",
           "type": "application/json",
           "title": "Artworks",
           "hreflang": "en"
         },
         {
-          "href": "https://arturovaine.github.io/data/volunteering.json",
+          "href": "https://www.arturovaine.com/data/artworks-pt.json",
+          "type": "application/json",
+          "title": "Artworks",
+          "hreflang": "pt"
+        },
+        {
+          "href": "https://www.arturovaine.com/data/volunteering.json",
           "type": "application/json",
           "title": "Volunteering",
           "hreflang": "en"
         },
         {
-          "href": "https://arturovaine.github.io/data/bootstrapping.json",
+          "href": "https://www.arturovaine.com/data/volunteering-pt.json",
+          "type": "application/json",
+          "title": "Volunteering",
+          "hreflang": "pt"
+        },
+        {
+          "href": "https://www.arturovaine.com/data/bootstrapping.json",
           "type": "application/json",
           "title": "Bootstrapping",
           "hreflang": "en"
+        },
+        {
+          "href": "https://www.arturovaine.com/data/bootstrapping-pt.json",
+          "type": "application/json",
+          "title": "Bootstrapping",
+          "hreflang": "pt"
         }
       ]
     }
