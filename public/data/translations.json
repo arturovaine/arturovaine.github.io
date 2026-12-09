@@ -334,7 +334,9 @@
       "change": "You can review your choice at any time. Clearing it shows the banner again on the next page.",
       "reset": "Reset cookie choice",
       "resetDone": "Done — the banner will appear again.",
-      "contact": "Questions: arturo.vaine@gmail.com"
+      "contact": "Questions: arturo.vaine@gmail.com",
+      "vlibrasTitle": "Accessibility: VLibras",
+      "vlibras": "The Portuguese pages load VLibras, the Brazilian federal government’s tool that translates text into Libras (Brazilian Sign Language). Its button is served by vlibras.gov.br; the avatar and translation service are only loaded if you open it. It is an accessibility feature, not analytics, so it does not depend on the cookie banner."
     }
   },
   "pt": {
@@ -672,7 +674,9 @@
       "change": "Você pode rever sua escolha quando quiser. Ao limpá-la, o banner volta a aparecer na próxima página.",
       "reset": "Limpar escolha de cookies",
       "resetDone": "Pronto — o banner vai aparecer de novo.",
-      "contact": "Dúvidas: arturo.vaine@gmail.com"
+      "contact": "Dúvidas: arturo.vaine@gmail.com",
+      "vlibrasTitle": "Acessibilidade: VLibras",
+      "vlibras": "As páginas em português carregam o VLibras, ferramenta do Governo Federal que traduz o texto para Libras (Língua Brasileira de Sinais). O botão é servido por vlibras.gov.br; o avatar e o serviço de tradução só são carregados se você abri-lo. É um recurso de acessibilidade, não de análise, por isso não depende do banner de cookies."
     }
   }
 }

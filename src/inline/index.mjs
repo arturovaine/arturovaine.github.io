@@ -12,6 +12,7 @@ export const inline = {
   consent: read('consent'),
   langEn: read('lang-en'),
   langPt: read('lang-pt'),
+  vlibras: read('vlibras'),
 };
 
 export const inlineHashes = Object.values(inline).map(

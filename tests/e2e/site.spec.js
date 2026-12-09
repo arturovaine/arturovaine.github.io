@@ -120,3 +120,14 @@ test('header fits at tablet width (CSS-02)', async ({ page }) => {
   await expect(page.locator('#menuBtn')).toBeVisible();
   await expect(page.locator('#themeToggle')).toBeInViewport();
 });
+
+test('VLibras button on Portuguese pages only', async ({ page, context }) => {
+  // Don't hit the government servers from CI: serve an empty loader instead.
+  await context.route('https://vlibras.gov.br/**', (r) =>
+    r.fulfill({ contentType: 'text/javascript', body: "window.VLibras={Widget:function(){var d=document.createElement('div');d.id='vlibras-access-wrapper';document.body.appendChild(d);}};" }),
+  );
+  await page.goto('/pt/');
+  await expect(page.locator('#vlibras-access-wrapper')).toHaveCount(1);
+  await page.goto('/');
+  await expect(page.locator('#vlibras-access-wrapper')).toHaveCount(0);
+});
