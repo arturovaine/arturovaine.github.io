@@ -2,7 +2,7 @@
   "title": "Encontro com Ozires Silva",
   "intro": "Tive o privilégio de conhecer Ozires Silva, fundador da Embraer, no ano em que fui honrado com o prêmio que leva o seu nome.",
   "hero": {
-    "image": "./src/assets/images/ozires-silva-arturo.webp",
+    "image": "/src/assets/images/ozires-silva-arturo.webp",
     "alt": "Arturo Vaine com Ozires Silva",
     "role": "Fundador da Embraer",
     "name": "Ozires Silva"

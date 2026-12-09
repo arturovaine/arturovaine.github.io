@@ -4,7 +4,7 @@
     "title": "Construtor Voluntário na TETO Brasil",
     "period": "Fev 2015 - Abr 2017 · 2 anos 3 meses",
     "url": "https://teto.org.br/",
-    "icon": "./src/assets/icons/teto-icon.png",
+    "icon": "/src/assets/icons/teto-icon.png",
     "color": "emerald",
     "description": "A TETO é uma organização sem fins lucrativos que mobiliza jovens voluntários para combater a pobreza extrema na América Latina, construindo moradias de emergência e implementando programas de inclusão social. Em 2023, a TETO alcançou o marco de construção de 500 casas no estado do Paraná.",
     "experiences": [
@@ -23,7 +23,7 @@
     "media": [
       {
         "type": "map",
-        "image": "./src/assets/images/techo-map.jpg",
+        "image": "/src/assets/images/techo-map.jpg",
         "alt": "Mapa de presença da TECHO na América Latina e Caribe",
         "bgColor": "rgb(72, 188, 235)",
         "caption": "TECHO opera em 18 países",
@@ -33,7 +33,7 @@
       },
       {
         "type": "image",
-        "image": "./src/assets/images/teto-timelapse.gif",
+        "image": "/src/assets/images/teto-timelapse.gif",
         "alt": "Timelapse de construção de casa TETO",
         "caption": "500+ casas construídas no Paraná até 2023",
         "captionIcon": "home",
@@ -45,7 +45,7 @@
       },
       {
         "type": "image",
-        "image": "./src/assets/images/teto-1.jpg",
+        "image": "/src/assets/images/teto-1.jpg",
         "alt": "Foto em grupo da equipe voluntária TETO",
         "caption": "Equipe de voluntários construindo casas",
         "captionIcon": "users"
@@ -57,7 +57,7 @@
     "title": "Auxiliar de Cozinha no GoodTruck Brasil",
     "period": "Nov 2019 - Mar 2020 · 5 meses",
     "url": "https://goodtruck.org.br/",
-    "icon": "./src/assets/icons/goodtruck-icon.svg",
+    "icon": "/src/assets/icons/goodtruck-icon.svg",
     "color": "amber",
     "description": "O GoodTruck foi fundado em 2016 em Curitiba, Paraná, com o objetivo de levar alimentos de onde há excesso para onde há escassez. Através de diversos projetos em parceria com distribuidoras e supermercados, a organização promove engajamento voluntário para reduzir o desperdício de alimentos e combater a fome.",
     "experiences": [
@@ -71,7 +71,7 @@
     "media": [
       {
         "type": "image",
-        "image": "./src/assets/images/goodtruck-volunteering.jpg",
+        "image": "/src/assets/images/goodtruck-volunteering.jpg",
         "alt": "Foto em grupo da equipe voluntária GoodTruck",
         "caption": "Equipe de voluntários combatendo desperdício de alimentos",
         "captionIcon": "users"
@@ -81,9 +81,9 @@
   {
     "id": "accef",
     "title": "Desenvolvedor Voluntário na Freehelper",
-    "period": "Sep 2025 - Presente",
+    "period": "Set 2025 - Presente",
     "url": "https://instituicaoaccef.com.br/sobre-nos/",
-    "icon": "./src/assets/icons/freehelper-icon.jpeg",
+    "icon": "/src/assets/icons/freehelper-icon.jpeg",
     "iconBgColor": "rgb(128, 223, 255)",
     "color": "blue",
     "description": "Freehelper é uma plataforma que conecta ONGs e voluntários. Atualmente construindo uma plataforma de intranet/backoffice para a ACCEF (Associação Centro de Convivência Espaço da Família), uma organização de assistência social que apoia famílias e comunidades vulneráveis.",
@@ -101,7 +101,7 @@
     "media": [
       {
         "type": "image",
-        "image": "./src/assets/images/accef-platform-1.png",
+        "image": "/src/assets/images/accef-platform-1.png",
         "alt": "Interface backoffice da Plataforma ACCEF",
         "caption": "Construindo ferramentas de gestão para ACCEF",
         "captionIcon": "code"

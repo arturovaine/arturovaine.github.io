@@ -2,7 +2,7 @@
   "title": "Meeting Ozires Silva",
   "intro": "I had the privilege of meeting Ozires Silva, founder of Embraer, the year I was honored with the award that carries his name.",
   "hero": {
-    "image": "./src/assets/images/ozires-silva-arturo.webp",
+    "image": "/src/assets/images/ozires-silva-arturo.webp",
     "alt": "Arturo Vaine with Ozires Silva",
     "role": "Founder of Embraer",
     "name": "Ozires Silva"

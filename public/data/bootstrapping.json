@@ -7,7 +7,7 @@
       "id": "bionic-hand",
       "title": "3D Bionic Hand",
       "subtitle": "Conceptual design for upper limb prosthesis model (TRL-5)",
-      "heroImage": "./src/assets/images/prosthesis-project.webp",
+      "heroImage": "/src/assets/images/prosthesis-project.webp",
       "heroImageAlt": "Prosthesis project team presentation",
       "background": [
         "This conceptual design represents an upper limb prosthesis developed during a research project focused on creating accessible 3D-printed solutions for people with disabilities.",
@@ -46,13 +46,13 @@
       ],
       "media": [
         {
-          "image": "./src/assets/images/dose-device.jpg",
+          "image": "/src/assets/images/dose-device.jpg",
           "alt": "Medication handling aid device for visually impaired",
           "caption": "Assistive device prototype",
           "captionIcon": "accessibility"
         },
         {
-          "image": "./src/assets/images/dose-device-press-release.jpg",
+          "image": "/src/assets/images/dose-device-press-release.jpg",
           "alt": "Press release coverage of medication handling aid device",
           "caption": "Media coverage",
           "captionIcon": "newspaper"

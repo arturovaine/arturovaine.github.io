@@ -3,9 +3,9 @@
     "id": "teto-emergency-housing",
     "title": "TETO Emergency House",
     "description": "Interactive 3D model of TETO's 18 m² prefab emergency house — assembly sequence, exploded view and technical sheet, all in the browser.",
-    "image": "./src/assets/thumbs/teto-emergency-housing.webp",
+    "image": "/src/assets/thumbs/teto-emergency-housing.webp",
     "alt": "Interactive 3D model of TETO's emergency house with assembly sequence and technical sheet",
-    "url": "https://arturovaine.com/teto-emergency-housing/",
+    "url": "https://www.arturovaine.com/teto-emergency-housing/",
     "branch": [
       "development"
     ],
@@ -32,7 +32,8 @@
         "JavaScript",
         "HTML/CSS"
       ],
-      "status": "Live"
+      "status": "Live",
+      "statusKey": "live"
     },
     "featured": true
   },
@@ -40,9 +41,9 @@
     "id": "preply-ml-deep-dive",
     "title": "Tutor Market ML Deep Dive",
     "description": "Machine-learning analysis of 8,952 online English tutors: KMeans archetypes plus Random Forest pricing and demand models",
-    "image": "./src/assets/thumbs/preply-ml-deep-dive.webp",
+    "image": "/src/assets/thumbs/preply-ml-deep-dive.webp",
     "alt": "Confusion matrices of the premium-price and full-roster Random Forest models",
-    "url": "./global-preply-ml-deep-dive.html",
+    "url": "/global-preply-ml-deep-dive.html",
     "branch": [
       "data"
     ],
@@ -68,7 +69,8 @@
         "scikit-learn",
         "Matplotlib"
       ],
-      "status": "Production"
+      "status": "Production",
+      "statusKey": "production"
     },
     "featured": true
   },
@@ -76,9 +78,9 @@
     "id": "bias-reflector",
     "title": "Bias Reflector",
     "description": "AI-powered cognitive bias analyzer with interactive D3.js visualization",
-    "image": "./src/assets/thumbs/bias-reflector.webp",
+    "image": "/src/assets/thumbs/bias-reflector.webp",
     "alt": "Bias Reflector cognitive bias visualization",
-    "url": "https://bias-reflector.vercel.app/",
+    "url": "https://www.arturovaine.com/bias-reflector/",
     "branch": [
       "development",
       "data"
@@ -106,7 +108,8 @@
         "Groq",
         "Tailwind CSS"
       ],
-      "status": "In Development"
+      "status": "In Development",
+      "statusKey": "in-development"
     },
     "featured": true
   },
@@ -114,7 +117,7 @@
     "id": "telegram-bot-organizze",
     "title": "Organizze Telegram Bot",
     "description": "AI-powered Telegram bot for personal finance insights using Gemini",
-    "image": "./src/assets/thumbs/telegram-bot-organizze.webp",
+    "image": "/src/assets/thumbs/telegram-bot-organizze.webp",
     "alt": "Organizze Telegram Bot with AI financial insights",
     "url": "https://github.com/arturovaine/telegram-bot-organizze",
     "branch": [
@@ -143,16 +146,17 @@
         "Matplotlib",
         "Docker"
       ],
-      "status": "Open Source"
+      "status": "Open Source",
+      "statusKey": "open-source"
     }
   },
   {
     "id": "smart-catalog-reader",
     "title": "Smart Catalog Reader",
     "description": "AI-powered PDF catalog extraction system using Google Gemini Vision for cosmetics product data",
-    "image": "./src/assets/thumbs/smart-catalog-reader.jpg",
+    "image": "/src/assets/thumbs/smart-catalog-reader.jpg",
     "alt": "Smart Catalog Reader CLI interface",
-    "url": "./cosmetics-catalogs.html",
+    "url": "/cosmetics-catalogs.html",
     "branch": [
       "data"
     ],
@@ -184,14 +188,15 @@
         "pdf2image",
         "thefuzz"
       ],
-      "status": "Open Source"
+      "status": "Open Source",
+      "statusKey": "open-source"
     }
   },
   {
     "id": "kaggle-datasets",
     "title": "Kaggle Datasets",
     "description": "Curated public datasets published on Kaggle covering diverse domains and use cases",
-    "image": "./src/assets/thumbs/kaggle.jpg",
+    "image": "/src/assets/thumbs/kaggle.jpg",
     "alt": "Kaggle Datasets profile",
     "imageBg": "white",
     "url": "https://www.kaggle.com/arturovainecwb/datasets",
@@ -218,16 +223,17 @@
         "CSV",
         "Data"
       ],
-      "status": "Open Source"
+      "status": "Open Source",
+      "statusKey": "open-source"
     }
   },
   {
     "id": "social-economic-survey",
     "title": "Social Economic Survey App",
     "description": "Socio-economic data collection platform for field surveys and research in Brazilian communities",
-    "image": "./src/assets/thumbs/social-economic-survey.webp",
+    "image": "/src/assets/thumbs/social-economic-survey.webp",
     "alt": "Social Economic Survey App dashboard",
-    "url": "https://github.com/arturovaine/social-economic-survey-app",
+    "url": null,
     "branch": [
       "development",
       "data"
@@ -258,14 +264,15 @@
         "Dart",
         "Firestore"
       ],
-      "status": "In Development"
+      "status": "In Development",
+      "statusKey": "in-development"
     }
   },
   {
     "id": "uskcuritiba",
     "title": "Urban Sketchers Curitiba",
     "description": "Community website for Urban Sketchers Curitiba, documenting 436+ on-location drawing events",
-    "image": "./src/assets/thumbs/uskcuritiba.webp",
+    "image": "/src/assets/thumbs/uskcuritiba.webp",
     "alt": "Urban Sketchers Curitiba website",
     "url": "https://www.uskcuritiba.org/",
     "branch": [
@@ -292,14 +299,15 @@
         "Web Development",
         "Community Platform"
       ],
-      "status": "In Development"
+      "status": "In Development",
+      "statusKey": "in-development"
     }
   },
   {
     "id": "real-estate-intelligence",
     "title": "Real Estate Intelligence",
     "description": "3D urban modeling platform for real estate market analysis and geospatial insights",
-    "image": "./src/assets/thumbs/real-estate-intelligence.webp",
+    "image": "/src/assets/thumbs/real-estate-intelligence.webp",
     "alt": "3D urban visualization for real estate intelligence",
     "url": null,
     "branch": [
@@ -328,14 +336,15 @@
         "3D Visualization",
         "Geospatial Analytics"
       ],
-      "status": "In Development"
+      "status": "In Development",
+      "statusKey": "in-development"
     }
   },
   {
     "id": "northcraft",
     "title": "Northcraft — Minneapolis",
     "description": "A Minecraft-style browser world of the Minneapolis riverfront — explore, fly, and build in a real-time voxel city.",
-    "image": "./src/assets/thumbs/northcraft.webp",
+    "image": "/src/assets/thumbs/northcraft.webp",
     "alt": "Voxel-style 3D rendering of the Minneapolis riverfront in Northcraft",
     "url": "https://northcraft-brown.vercel.app/",
     "branch": [
@@ -362,14 +371,15 @@
         "JavaScript",
         "Vercel"
       ],
-      "status": "Live"
+      "status": "Live",
+      "statusKey": "live"
     }
   },
   {
     "id": "energy-bill-extractor",
     "title": "Energy Bill Data Extractor",
     "description": "CLI tool for extracting structured data from Brazilian energy bills using LLM with schema validation and guardrails",
-    "image": "./src/assets/thumbs/energy-bill-extractor.webp",
+    "image": "/src/assets/thumbs/energy-bill-extractor.webp",
     "alt": "Energy Bill Data Extractor CLI",
     "url": null,
     "branch": [
@@ -399,14 +409,15 @@
         "Guardrails",
         "CLI"
       ],
-      "status": "In Development"
+      "status": "In Development",
+      "statusKey": "in-development"
     }
   },
   {
     "id": "urban-vulnerability",
     "title": "Urban Vulnerability Detection",
     "description": "Vector search application for identifying urban vulnerable areas using government data and satellite imagery",
-    "image": "./src/assets/thumbs/urban-vulnerability.webp",
+    "image": "/src/assets/thumbs/urban-vulnerability.webp",
     "alt": "Urban Vulnerability Detection System",
     "url": null,
     "branch": [
@@ -436,14 +447,15 @@
         "GIS",
         "Cloud Storage"
       ],
-      "status": "In Development"
+      "status": "In Development",
+      "statusKey": "in-development"
     }
   },
   {
     "id": "accef-platform",
     "title": "ACCEF Platform",
     "description": "Intranet/backoffice platform for a social assistance organization",
-    "image": "./src/assets/thumbs/accef-platform.webp",
+    "image": "/src/assets/thumbs/accef-platform.webp",
     "alt": "ACCEF Platform backoffice system",
     "url": "https://instituicaoaccef.com.br/sobre-nos/",
     "branch": [
@@ -473,14 +485,15 @@
         "Firebase",
         "Firestore"
       ],
-      "status": "In Development"
+      "status": "In Development",
+      "statusKey": "in-development"
     }
   },
   {
     "id": "n8n-nodes-sklearn",
     "title": "n8n-nodes-sklearn",
     "description": "Custom n8n nodes for integrating scikit-learn ML algorithms into workflows",
-    "image": "./src/assets/thumbs/n8n-nodes-sklearn.webp",
+    "image": "/src/assets/thumbs/n8n-nodes-sklearn.webp",
     "alt": "n8n-nodes-sklearn npm package",
     "url": "https://www.npmjs.com/package/n8n-nodes-sklearn",
     "branch": [
@@ -509,14 +522,15 @@
         "Python",
         "npm"
       ],
-      "status": "Open Source"
+      "status": "Open Source",
+      "statusKey": "open-source"
     }
   },
   {
     "id": "dyod",
     "title": "DYOD",
     "description": "`Do Your Own Diligence`: Web extension to automate brief investigation",
-    "image": "./src/assets/thumbs/company-risk-extension.webp",
+    "image": "/src/assets/thumbs/company-risk-extension.webp",
     "alt": "DYOD web extension preview",
     "url": "https://github.com/arturovaine/company-risk-radar_web-extension",
     "branch": [
@@ -547,14 +561,15 @@
         "HTML",
         "CSS"
       ],
-      "status": "Open Source"
+      "status": "Open Source",
+      "statusKey": "open-source"
     }
   },
   {
     "id": "airflow-etl",
     "title": "Airflow Web ETL",
     "description": "Pipeline to scrape data and load it into a Postgres db",
-    "image": "./src/assets/thumbs/airflow-etl.webp",
+    "image": "/src/assets/thumbs/airflow-etl.webp",
     "alt": "Airflow ETL pipeline preview",
     "url": "https://github.com/arturovaine/airflow-web-scraper-etl",
     "branch": [
@@ -586,14 +601,15 @@
         "BeautifulSoup",
         "Docker Compose"
       ],
-      "status": "Open Source"
+      "status": "Open Source",
+      "statusKey": "open-source"
     }
   },
   {
     "id": "pim",
     "title": "Product Info Manager",
     "description": "PIM Platform, work in progress...",
-    "image": "./src/assets/thumbs/pim.webp",
+    "image": "/src/assets/thumbs/pim.webp",
     "alt": "PIM Platform preview",
     "url": "https://github.com/arturovaine",
     "branch": [
@@ -624,14 +640,15 @@
         "Nginx",
         "Docker Compose"
       ],
-      "status": "In Development"
+      "status": "In Development",
+      "statusKey": "in-development"
     }
   },
   {
     "id": "corporate-page",
     "title": "Corporate Page",
     "description": "Demonstration of home page for corporate website",
-    "image": "./src/assets/thumbs/lp-corp.mp4",
+    "image": "/src/assets/thumbs/lp-corp.mp4",
     "alt": "Corporate landing page",
     "url": "https://github.com/arturovaine/landing-page-video-bg",
     "branch": [
@@ -661,14 +678,16 @@
         "CSS",
         "HTML"
       ],
-      "status": "Open Source"
-    }
+      "status": "Open Source",
+      "statusKey": "open-source"
+    },
+    "poster": "/src/assets/thumbs/lp-corp-poster.webp"
   },
   {
     "id": "vtex-integrations",
     "title": "VTEX Integrations",
     "description": "Integration of multiple ERP systems and VTEX e-commerce APIs",
-    "image": "./src/assets/thumbs/vtex.webp",
+    "image": "/src/assets/thumbs/vtex.webp",
     "alt": "VTEX integrations",
     "url": "https://medium.com/@arturovaine/c2f-vs-b2m-a-new-era-in-digital-commerce-for-agriculture-in-brazil-21593a3668ff",
     "branch": [
@@ -699,14 +718,15 @@
         "Node.js",
         "Data Synchronization"
       ],
-      "status": "Production"
+      "status": "Production",
+      "statusKey": "production"
     }
   },
   {
     "id": "dam-monitoring",
     "title": "Water Dam Monitoring",
     "description": "Data collection system for 3,000+ dams safety monitoring in Paraná, Brazil",
-    "image": "./src/assets/thumbs/simepar.webp",
+    "image": "/src/assets/thumbs/simepar.webp",
     "alt": "Dam monitoring system",
     "url": "https://www.parana.pr.gov.br/aen/Noticia/Mais-seguranca-para-populacao-Estado-vai-fechar-2025-com-3-mil-barragens-vistoriadas",
     "branch": [
@@ -735,14 +755,15 @@
         "SQLite",
         "Data Collection"
       ],
-      "status": "Production"
+      "status": "Production",
+      "statusKey": "production"
     }
   },
   {
     "id": "backoffice-crud",
     "title": "Backoffice CRUD",
     "description": "Application for CRUD operations on predefined e-commerce entities",
-    "image": "./src/assets/thumbs/crud-backoffice.mp4",
+    "image": "/src/assets/thumbs/crud-backoffice.mp4",
     "alt": "Backoffice CRUD application",
     "url": "https://github.com/arturovaine/crud_fullstack",
     "branch": [
@@ -776,14 +797,16 @@
         "Swagger",
         "CSS"
       ],
-      "status": "Open Source"
-    }
+      "status": "Open Source",
+      "statusKey": "open-source"
+    },
+    "poster": "/src/assets/thumbs/crud-backoffice-poster.webp"
   },
   {
     "id": "gear-simulator",
     "title": "GEAR_SIM.v1",
     "description": "Interactive 3D involute gear simulator with React and Three.js for real-time mechanical engineering visualization",
-    "image": "./src/assets/thumbs/gear-simulator.mp4",
+    "image": "/src/assets/thumbs/gear-simulator.mp4",
     "alt": "3D gear simulator animation",
     "url": null,
     "branch": [
@@ -814,14 +837,16 @@
         "WebGL",
         "Tailwind CSS"
       ],
-      "status": "Experiment"
-    }
+      "status": "Experiment",
+      "statusKey": "experiment"
+    },
+    "poster": "/src/assets/thumbs/gear-simulator-poster.webp"
   },
   {
     "id": "threejs-fire",
     "title": "Three.js Fire Animation",
     "description": "Dynamic 3D simulation of fire effect using three.js voxels",
-    "image": "./src/assets/thumbs/3d-fire.mp4",
+    "image": "/src/assets/thumbs/3d-fire.mp4",
     "alt": "Three.js fire animation",
     "url": "https://github.com/arturovaine/doom-fire-algorithm",
     "branch": [
@@ -852,7 +877,9 @@
         "WebGL",
         "HTML"
       ],
-      "status": "Open Source"
-    }
+      "status": "Open Source",
+      "statusKey": "open-source"
+    },
+    "poster": "/src/assets/thumbs/3d-fire-poster.webp"
   }
 ]
