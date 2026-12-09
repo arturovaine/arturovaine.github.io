@@ -1,0 +1,97 @@
+/* Logo carousel (was an inline <style> in components/logo-carousel.html). */
+.logo-section {
+  padding: 2rem 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  overflow: hidden;
+}
+.logo-head {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+.logo-title {
+  text-align: center;
+  font-size: 0.875rem;
+  /* A11Y-03: was rgb(115,115,115) = 3.95:1 on the dark background. */
+  color: var(--soft, #8a93a6);
+}
+.logo-slider {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%);
+}
+.logo-track {
+  display: flex;
+  align-items: center;
+  gap: 4rem;
+  width: max-content;
+  will-change: transform;
+}
+.logo-track a,
+.logo-track a:hover,
+body.light-theme .logo-track a,
+body.light-theme .logo-track a:hover {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  background: transparent !important;
+  background-color: transparent !important;
+  text-decoration: none;
+}
+.logo-track img {
+  height: 36px;
+  width: auto;
+  object-fit: contain;
+  filter: grayscale(100%) brightness(0.6);
+  opacity: 0.7;
+  transition: all 0.3s ease;
+  flex-shrink: 0;
+  content-visibility: visible;
+}
+.logo-track img.logo-x2 { height: 72px; }
+.logo-track img.logo-x05 { height: 18px; }
+.logo-track a:hover img,
+.logo-track a:focus-visible img { filter: grayscale(0%) brightness(1); opacity: 1; }
+body.light-theme .logo-track img { filter: grayscale(100%) brightness(0.5); }
+body.light-theme .logo-track a:hover img,
+body.light-theme .logo-track a:focus-visible img { filter: grayscale(0%) brightness(1); opacity: 1; }
+body.light-theme .logo-section { border-color: rgba(0, 0, 0, 0.05); }
+
+/* Theme-specific logo variants: only the visible one is fetched (loading="lazy"). */
+.logo-track .logo-light { display: none; }
+body.light-theme .logo-track .logo-light { display: block; }
+body.light-theme .logo-track .logo-dark { display: none; }
+
+/* A11Y-05: with reduced motion the strip is static and wraps; clones are hidden. */
+.logo-section.is-static .logo-slider { mask-image: none; -webkit-mask-image: none; }
+.logo-section.is-static .logo-track {
+  width: auto;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.5rem 3rem;
+  padding: 0 1rem;
+  transform: none !important;
+}
+.logo-section.is-static .logo-clone { display: none; }
+
+.logo-pause {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  color: var(--soft, #8a93a6);
+  border: 1px solid var(--line, rgba(255, 255, 255, 0.12));
+  background: transparent;
+  cursor: pointer;
+}
+.logo-pause:hover { color: var(--ink-strong, #fff); }
+.logo-pause .icon-play { display: none; }
+.logo-pause[aria-pressed="true"] .icon-play { display: inline; }
+.logo-pause[aria-pressed="true"] .icon-pause { display: none; }
+.logo-section.is-static .logo-pause { display: none; }

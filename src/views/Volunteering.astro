@@ -1,0 +1,137 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import { loadData, useTranslations, fmt, type Lang } from '../lib/i18n';
+import { color } from '../lib/colors';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
+type Media = {
+  type: string; image: string; hoverImage?: string; alt: string; bgColor?: string; caption: string; captionIcon: string;
+  link?: string; linkText?: string; source?: { icon: string; text: string; url: string };
+};
+type Item = {
+  id: string; title: string; period: string; url: string; icon: string; iconBgColor?: string; color: string; description: string;
+  experiences: string[]; stats: { icon: string; text: string; note: string }; media: Media[];
+};
+const items = loadData<Item[]>('volunteering', lang);
+---
+<BaseLayout lang={lang} page="volunteering" title={t.meta.volunteering.title} description={t.meta.volunteering.description}>
+  <section id="volunteering" class="border-t border-white/5">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16 md:py-24">
+      <h1 class="page-title text-3xl sm:text-4xl font-semibold tracking-tight mb-8">{t.sections.volunteering.title}</h1>
+      <div id="volunteering-list">
+        {items.map((item, idx) => {
+          const c = color(item.color);
+          const mainMedia = item.media.find((m) => m.type === 'map') ?? null;
+          const sideMedia = item.media.filter((m) => m !== mainMedia);
+          return (
+            <div class:list={['grid grid-cols-1 lg:grid-cols-12 gap-10 items-start', { 'mb-10': idx < items.length - 1 }]}>
+              <div class="lg:col-span-7 space-y-6 min-w-0">
+                <article class="border border-white/10 bg-neutral-900/60 p-6">
+                  <div class="flex items-center justify-between mb-4 gap-3">
+                    <div class="flex items-center gap-4">
+                      <a href={item.url} target="_blank" rel="noopener" class:list={['p-3 rounded-xl border flex items-center justify-center transition-colors', c.border, c.hoverBg, { [c.bg]: !item.iconBgColor }]} style={item.iconBgColor ? `background-color: ${item.iconBgColor};` : undefined} aria-label={fmt(t.common.visitOrg, { name: item.title })}>
+                        <img src={item.icon} alt="" width="40" height="40" class="w-10 h-10 object-contain" decoding="async" />
+                      </a>
+                      <div>
+                        <h2 class="h-plain text-xl font-semibold tracking-tight">{item.title}</h2>
+                        <p class="text-sm text-neutral-400">{item.period}</p>
+                      </div>
+                    </div>
+                    <a href={item.url} target="_blank" rel="noopener" class="p-1.5 rounded-md text-neutral-300 hover:text-white hover:bg-white/[0.06]" aria-label={t.common.visitWebsite}>
+                      <Icon name="external-link" class="w-4 h-4" />
+                    </a>
+                  </div>
+                  <p class="text-neutral-300 leading-relaxed mb-4">{item.description}</p>
+                  <div class="mt-6">
+                    <h3 class="text-sm font-medium text-neutral-300 mb-3">{item.experiences.length > 1 ? t.common.mainVolunteer : t.common.contributions}</h3>
+                    <ul class="space-y-2">
+                      {item.experiences.map((exp) => (
+                        <li class="flex items-start gap-2 text-sm text-neutral-400">
+                          <Icon name="check" class={`w-4 h-4 mt-0.5 flex-shrink-0 ${c.text}`} />
+                          <span>{exp}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                  <div class="mt-4 p-3 bg-white/[0.02] border border-white/5">
+                    <div class="flex flex-col gap-1">
+                      <div class="flex items-center gap-2 text-sm text-neutral-300">
+                        <Icon name={item.stats.icon} class={`w-4 h-4 ${c.text}`} />
+                        <span class="font-medium">{item.stats.text}</span>
+                      </div>
+                      <div class="text-xs text-neutral-500 ml-6">{item.stats.note}</div>
+                    </div>
+                  </div>
+                </article>
+                {mainMedia && (
+                  <div class="border border-white/10 bg-neutral-900/60 overflow-hidden">
+                    <div class="h-56 flex items-center justify-center" style={mainMedia.bgColor ? `background-color: ${mainMedia.bgColor};` : undefined}>
+                      <img loading="lazy" decoding="async" src={mainMedia.image} alt={mainMedia.alt} class="w-full h-full object-contain" />
+                    </div>
+                    <div class="p-4">
+                      <div class={mainMedia.link ? 'flex items-center justify-between' : 'flex flex-col gap-2'}>
+                        <div class="flex items-center gap-2 text-sm text-neutral-300">
+                          <Icon name={mainMedia.captionIcon} class="w-4 h-4" />
+                          <span>{mainMedia.caption}</span>
+                        </div>
+                        {mainMedia.link && (
+                          <a href={mainMedia.link} target="_blank" rel="noopener" class="inline-flex items-center gap-1 text-xs text-neutral-400 hover:text-neutral-200 transition-colors">
+                            <span>{mainMedia.linkText}</span>
+                            <Icon name="external-link" class="w-3.5 h-3.5" />
+                          </a>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                )}
+              </div>
+              <div class="lg:col-span-5 min-w-0">
+                <div class="space-y-4">
+                  {sideMedia.map((m) => (
+                    <figure class="border border-white/10 bg-neutral-900/60 overflow-hidden">
+                      <div class:list={[m.type === 'map' ? 'h-56 flex items-center justify-center' : 'aspect-[4/3] bg-neutral-950']} style={m.bgColor ? `background-color: ${m.bgColor};` : undefined}>
+                        {m.hoverImage ? (
+                          <div class="hover-swap-container" style="position: relative; width: 100%; height: 100%;">
+                            <img loading="lazy" decoding="async" src={m.image} alt={m.alt} class="hover-swap-img" style="width: 100%; height: 100%; object-fit: cover; transition: opacity 0.3s;" />
+                            <img loading="lazy" decoding="async" src={m.hoverImage} alt="" aria-hidden="true" class="hover-swap-img-alt" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.3s;" />
+                          </div>
+                        ) : (
+                          <img loading="lazy" decoding="async" src={m.image} alt={m.alt} class={m.type === 'map' ? 'w-full h-full object-contain' : 'h-full w-full object-cover'} />
+                        )}
+                      </div>
+                      <figcaption class="p-4">
+                        <div class={m.link ? 'flex items-center justify-between' : 'flex flex-col gap-2'}>
+                          <div class="flex items-center gap-2 text-sm text-neutral-300">
+                            <Icon name={m.captionIcon} class="w-4 h-4" />
+                            <span>{m.caption}</span>
+                          </div>
+                          {m.link && (
+                            <a href={m.link} target="_blank" rel="noopener" class="inline-flex items-center gap-1 text-xs text-neutral-400 hover:text-neutral-200 transition-colors">
+                              <span>{m.linkText}</span>
+                              <Icon name="external-link" class="w-3.5 h-3.5" />
+                            </a>
+                          )}
+                          {m.source && (
+                            <div class="flex items-center gap-2 text-xs text-neutral-500">
+                              <Icon name={m.source.icon} class="w-3.5 h-3.5" />
+                              <a href={m.source.url} target="_blank" rel="noopener" class="hover:text-neutral-300 transition-colors">{m.source.text}</a>
+                            </div>
+                          )}
+                        </div>
+                      </figcaption>
+                    </figure>
+                  ))}
+                </div>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+

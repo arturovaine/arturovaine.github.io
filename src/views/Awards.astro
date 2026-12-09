@@ -1,0 +1,126 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import { loadData, useTranslations, fmt, type Lang } from '../lib/i18n';
+import { color } from '../lib/colors';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
+type Award = { id: string; year: string; title: string; description: string; logo: string; logoAlt: string; logoBg?: string; logoSize?: string; url?: string | null };
+type Highlight = { title: string; subtitle: string; year: string; color: string; video?: string; youtube?: string };
+type Trinity = { title: string; intro: string; hero: { image: string; alt: string; role: string; name: string }; panel: { heading: string; paragraphs: string[] } };
+const awards = loadData<Award[]>('awards', lang);
+const highlights = loadData<Highlight[]>('award-highlights', lang);
+const trinity = loadData<Trinity>('aeronautical-trinity', lang);
+---
+<BaseLayout lang={lang} page="awards" title={t.meta.awards.title} description={t.meta.awards.description}>
+  <section id="awards" class="border-t border-white/5">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16 md:py-24">
+      <div class="mb-8">
+        <h1 class="page-title text-3xl sm:text-4xl font-semibold tracking-tight">{t.sections.awards.title}</h1>
+        <p class="mt-2 text-neutral-400">{t.sections.awards.subtitle}</p>
+      </div>
+      <div id="awards-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6">
+        {awards.map((a) => {
+          const large = a.logoSize === 'large';
+          return (
+            <article class="group border border-white/10 bg-neutral-900/60 hover:border-white/20 transition-colors flex flex-col p-6" style={`min-height: ${large ? 336 : 280}px;`}>
+              <div class="flex items-center justify-between mb-4">
+                <div class="text-xs font-medium text-neutral-400">{a.year}</div>
+                {a.url && (
+                  <a href={a.url} target="_blank" rel="noopener" class="p-1.5 rounded-md text-neutral-300 hover:text-white hover:bg-white/[0.06]" aria-label={`${t.common.viewAward}: ${a.title}`}>
+                    <Icon name="external-link" class="w-4 h-4" />
+                  </a>
+                )}
+              </div>
+              <div class="flex-1 flex flex-col items-center justify-center text-center mb-4">
+                <div class:list={[large ? 'w-24 h-24' : 'w-20 h-20', 'mb-4 flex items-center justify-center', { 'rounded-lg': a.logoBg }]} style={a.logoBg ? `background-color: ${a.logoBg};` : undefined}>
+                  <img src={a.logo} alt={a.logoAlt} loading="lazy" decoding="async" class="max-w-full max-h-full object-contain" />
+                </div>
+                <h2 class="h-plain text-sm font-semibold tracking-tight mb-2">{a.title}</h2>
+                <p class="text-xs text-neutral-400">{a.description}</p>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+
+  <section class="border-t border-white/5" aria-labelledby="highlights-title">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16 md:py-24">
+      <div class="flex items-center gap-2 mb-6">
+        <Icon name="award" class="w-5 h-5 text-emerald-400" />
+        <h2 id="highlights-title" class="h-plain text-xl font-semibold tracking-tight">{t.common.awardHighlights}</h2>
+      </div>
+      <div id="award-highlights-carousel" class="relative overflow-hidden border border-white/10 bg-neutral-900" aria-roledescription="carousel">
+        <button type="button" id="carousel-prev" class="absolute left-4 top-1/2 -translate-y-1/2 z-10 btn btn-carousel" aria-label={t.common.prevVideo}>
+          <Icon name="chevron-left" class="w-6 h-6" />
+        </button>
+        <button type="button" id="carousel-next" class="absolute right-4 top-1/2 -translate-y-1/2 z-10 btn btn-carousel" aria-label={t.common.nextVideo}>
+          <Icon name="chevron-right" class="w-6 h-6" />
+        </button>
+        <div id="video-carousel" class="flex transition-transform duration-500 ease-in-out" aria-live="polite">
+          {highlights.map((h, i) => (
+            <div class="min-w-full" role="group" aria-roledescription="slide" aria-label={`${i + 1} / ${highlights.length}: ${h.title}`} aria-hidden={i === 0 ? undefined : 'true'}>
+              <div class="relative aspect-video">
+                {h.youtube ? (
+                  <iframe class="w-full h-full bg-neutral-950" data-src={h.youtube} title={h.title} allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+                ) : (
+                  <video class="w-full h-full object-contain bg-neutral-950" muted loop playsinline preload="none">
+                    <source data-src={h.video} type="video/mp4" />
+                  </video>
+                )}
+                <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-neutral-950 via-neutral-950/70 to-transparent pt-20 pb-6 px-6 pointer-events-none">
+                  <div class:list={['flex items-center gap-2 text-xs font-medium mb-2', color(h.color).text]}>
+                    <Icon name="award" class="w-4 h-4" />
+                    <span>{h.year}</span>
+                  </div>
+                  <h3 class="text-lg font-semibold tracking-tight mb-1 text-white">{h.title}</h3>
+                  <p class="text-sm text-white">{h.subtitle}</p>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+        <div id="carousel-dots" class="absolute bottom-4 left-1/2 -translate-x-1/2 flex items-center gap-2 z-10">
+          {highlights.map((_, i) => (
+            <button type="button" class:list={['btn btn-dot', { active: i === 0 }]} data-index={i} aria-label={fmt(t.common.goToVideo, { n: i + 1 })} aria-current={i === 0 ? 'true' : undefined}></button>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="aeronautical-trinity" class="border-t border-white/5" aria-labelledby="trinity-title">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16 md:py-24">
+      <div class="flex items-center gap-2 mb-3">
+        <Icon name="plane" class="w-5 h-5 text-amber-400" />
+        <h2 id="trinity-title" class="h-plain text-xl font-semibold tracking-tight">{trinity.title}</h2>
+      </div>
+      <p class="max-w-3xl text-neutral-400 mb-10 leading-relaxed">{trinity.intro}</p>
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8 lg:items-stretch">
+        <figure class="group relative overflow-hidden border-2 border-amber-400/70 ring-2 ring-amber-400/25 shadow-2xl shadow-amber-500/25 bg-neutral-900 min-h-[460px] lg:min-h-0">
+          <img src={trinity.hero.image} alt={trinity.hero.alt} loading="lazy" decoding="async" class="absolute inset-0 w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105" />
+          <figcaption class="absolute inset-x-0 bottom-0 z-10 p-5 bg-gradient-to-t from-black/85 via-black/45 to-transparent">
+            <p class="text-xs uppercase tracking-widest text-amber-300">{trinity.hero.role}</p>
+            <p class="mt-1 text-2xl font-semibold tracking-tight text-white" style="color: #ffffff !important;">{trinity.hero.name}</p>
+          </figcaption>
+        </figure>
+        <div class="border border-white/10 bg-neutral-900/60 p-6 sm:p-8 leading-relaxed flex flex-col justify-center">
+          <h3 class="text-lg font-semibold tracking-tight mb-3">{trinity.panel.heading}</h3>
+          <div class="space-y-3 text-sm text-neutral-400">
+            {trinity.panel.paragraphs.map((p) => <p set:html={p} />)}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  import { initVideoCarousel } from '../scripts/videoCarousel';
+  initVideoCarousel();
+</script>

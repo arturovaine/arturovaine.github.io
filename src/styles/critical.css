@@ -1,0 +1,21 @@
+/* Formerly the inline "critical" <style> in index.html's <head>. */
+:root { --transition-duration: 0.2s; }
+body { min-height: 100vh; }
+body, header, .backdrop-radial, button, a, section {
+  transition: background-color var(--transition-duration) ease, border-color var(--transition-duration) ease, color var(--transition-duration) ease !important;
+}
+body.brutalist { background-color: #15181F !important; color: #C3CAD8 !important; }
+body.brutalist.light-theme { background-color: #EEF1F5 !important; color: #3C4557 !important; }
+body.brutalist .backdrop-radial { background: none !important; }
+body.preload * { transition: none !important; }
+img { content-visibility: auto; }
+#image-slider-container { min-height: 400px; }
+#model-viewer-container { min-height: 600px; }
+@media (max-width: 600px) {
+  #image-slider-container { min-height: 250px; }
+  #model-viewer-container { min-height: 400px; }
+}
+@media (min-width: 601px) and (max-width: 1024px) {
+  #image-slider-container { min-height: 320px; }
+  #model-viewer-container { min-height: 500px; }
+}

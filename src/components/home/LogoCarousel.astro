@@ -1,0 +1,117 @@
+---
+import Icon from '../Icon.astro';
+import { useTranslations, type Lang } from '../../lib/i18n';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
+const L = '/src/assets/images/logos/';
+// PERF-03: WebP at 2× display height; width/height are the display size (36px tall).
+type Logo = { src: string; srcLight?: string; alt: string; url: string; w?: number; h: number; cls?: string };
+const logos: Logo[] = [
+  { src: L + 'supercampo.webp', alt: 'Supercampo', w: 129, h: 36, url: 'https://vtex.com/pt-br/casos-de-clientes/supercampo-digitaliza-operacao-de-11-das-20-maiores-cooperativas-da-agroindustria-brasileira/' },
+  { src: L + 'simepar-dark.webp', srcLight: L + 'simepar.webp', alt: 'SIMEPAR', w: 108, h: 72, cls: 'logo-x2', url: 'https://www.simepar.br/simepar' },
+  { src: L + 'techteems-dark.webp', srcLight: L + 'techteems-light.webp', alt: 'TechTeems', w: 112, h: 18, cls: 'logo-x05', url: 'https://techteems.com/' },
+  { src: L + 'nilgai-logo.svg', alt: 'Nilgai', h: 36, url: 'https://nilg.ai/' },
+  { src: L + 'brg.webp', alt: 'BRG', w: 83, h: 36, url: 'https://brggeradores.com.br/' },
+  { src: L + 'meros.webp', alt: 'Meros', w: 60, h: 36, url: 'https://merosdobrasil.org/' },
+  { src: L + 'accef.webp', alt: 'ACCEF', w: 113, h: 36, url: 'https://instituicaoaccef.com.br/' },
+  { src: L + 'icoop-logo.webp', alt: 'iCoop', w: 82, h: 36, url: 'https://icoop.com.br/' },
+  { src: L + 'lar-logo.svg', alt: 'LAR', h: 36, url: 'https://www.lar.ind.br/' },
+  { src: L + 'copacol-logo.webp', alt: 'Copacol', w: 138, h: 36, url: 'https://www.copacol.com.br/' },
+  { src: L + 'inovativa-logo.webp', alt: 'Inovativa', w: 93, h: 36, url: 'https://www.inovativa.online/' },
+  { src: L + 'rae-logo-dark.webp', srcLight: L + 'rae-logo-light.webp', alt: 'Royal Academy of Engineering', w: 132, h: 36, url: 'https://raeng.org.uk/programmes-and-prizes/programmes/international-programmes/lif/' },
+  { src: L + 'fundacao-araucaria-logo.webp', alt: 'Fundação Araucária', w: 56, h: 36, url: 'https://www.fappr.pr.gov.br/' },
+  { src: L + 'certi-logo.webp', alt: 'CERTI', w: 82, h: 36, url: 'https://certi.org.br/' },
+];
+// The strip loops by translating one copy's width; copies 2 and 3 are visual clones,
+// hidden from assistive tech and the tab order (A11Y-05).
+const copies = [0, 1, 2];
+---
+<section class="logo-section" id="logo-carousel" aria-labelledby="logo-title">
+  <div class="logo-head">
+    <p class="logo-title" id="logo-title">{t.logoCarousel.title}</p>
+    <button type="button" class="logo-pause" aria-pressed="false" aria-label={t.common.pauseCarousel} data-label-pause={t.common.pauseCarousel} data-label-play={t.common.playCarousel}>
+      <Icon name="pause" class="w-3.5 h-3.5 icon-pause" />
+      <Icon name="play" class="w-3.5 h-3.5 icon-play" />
+    </button>
+  </div>
+  <div class="logo-slider" id="logoCarousel">
+    <div class="logo-track" id="logoTrack">
+      {copies.map((copy) =>
+        logos.map((logo) => {
+          const clone = copy > 0;
+          const imgClass = [logo.cls, logo.srcLight ? 'logo-dark' : ''].filter(Boolean).join(' ');
+          return (
+            <a href={logo.url} target="_blank" rel="noopener noreferrer" class:list={{ 'logo-clone': clone }} aria-hidden={clone ? 'true' : undefined} tabindex={clone ? -1 : undefined}>
+              <img src={logo.src} alt={clone ? '' : logo.alt} width={logo.w} height={logo.h} class={imgClass || undefined} loading={copy === 0 ? undefined : 'lazy'} decoding="async" />
+              {logo.srcLight && (
+                <img src={logo.srcLight} alt={clone ? '' : logo.alt} width={logo.w} height={logo.h} class:list={[logo.cls, 'logo-light']} loading="lazy" decoding="async" />
+              )}
+            </a>
+          );
+        }),
+      )}
+    </div>
+  </div>
+</section>
+
+<script>
+  const section = document.getElementById('logo-carousel');
+  const track = document.getElementById('logoTrack');
+  const slider = document.getElementById('logoCarousel');
+  const pauseBtn = section?.querySelector<HTMLButtonElement>('.logo-pause');
+  if (section && track && slider) {
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let hover = false;
+    let focus = false;
+    let userPaused = false;
+    let offscreen = false;
+    let x = 0;
+    let setWidth = 0;
+    let raf = 0;
+
+    const measure = () => {
+      const links = track.querySelectorAll<HTMLElement>(':scope > a');
+      const perSet = links.length / 3;
+      setWidth = links[perSet] ? links[perSet].offsetLeft - links[0].offsetLeft : 0;
+    };
+    const paused = () => hover || focus || userPaused || offscreen;
+    const tick = () => {
+      if (!paused() && setWidth > 0) {
+        x = (x + 0.8) % setWidth;
+        track.style.transform = `translateX(${-x}px)`;
+      }
+      raf = requestAnimationFrame(tick);
+    };
+    const start = () => {
+      if (reduce.matches) {
+        section.classList.add('is-static');
+        cancelAnimationFrame(raf);
+        raf = 0;
+        return;
+      }
+      section.classList.remove('is-static');
+      measure();
+      if (!raf) raf = requestAnimationFrame(tick);
+    };
+
+    slider.addEventListener('mouseenter', () => (hover = true));
+    slider.addEventListener('mouseleave', () => (hover = false));
+    slider.addEventListener('focusin', () => (focus = true));
+    slider.addEventListener('focusout', () => (focus = false));
+    pauseBtn?.addEventListener('click', () => {
+      userPaused = !userPaused;
+      pauseBtn.setAttribute('aria-pressed', String(userPaused));
+      const label = userPaused ? pauseBtn.dataset.labelPlay : pauseBtn.dataset.labelPause;
+      if (label) pauseBtn.setAttribute('aria-label', label);
+    });
+    new IntersectionObserver(([e]) => (offscreen = !e.isIntersecting)).observe(section);
+    reduce.addEventListener('change', start);
+    window.addEventListener('themechange', () => requestAnimationFrame(measure));
+    window.addEventListener('resize', measure, { passive: true });
+    window.addEventListener('load', measure);
+    start();
+  }
+</script>

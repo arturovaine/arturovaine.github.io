@@ -55,8 +55,9 @@ stylelintcache/
 storybook-static/
 docs-build/
 
-# Local development scripts & tools
-scripts/
+# Local-only scripts (DX-05: scripts/ itself is versioned now). The old page generator
+# (gen-pages.mjs) was replaced by the Astro build and lives here.
+scripts/local/
 *.local.js
 *.dev.js
 
@@ -64,6 +65,7 @@ scripts/
 notes.md
 NOTES.md
 dev-notes.md
+ANALISE-PROJETO.md
 
 # Backup files (versions managed via git tags)
 *.backup
@@ -74,11 +76,10 @@ dev-notes.md
 *.processing
 
 # Large video files (stored in cloud bucket)
-src/assets/videos/
+# Local-only media (1.5 GB of award footage), never published
+local-assets/
 *.mov
 *.avi
-# Allow MP4 thumbnails (converted from GIFs)
-!src/assets/thumbs/*.mp4
 
 # Large files (>10MB)
 *.zip
@@ -95,6 +96,14 @@ src/assets/videos/
 # src/assets/thumbs/*.gif
 
 .vercel
+
+# Astro
+.astro/
+
+# DX-09: loose screenshots at the repo root, Playwright MCP output, Blender backups
+/*.png
+.playwright-mcp/
+*.blend1
 
 # Test outputs
 test-results/

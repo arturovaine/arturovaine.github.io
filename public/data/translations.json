@@ -86,7 +86,7 @@
         }
       },
       "techStack": [
-        "Vanilla JS (ES6)",
+        "Astro",
         "Tailwind CSS",
         "Three.js",
         "Lucide Icons",
@@ -139,6 +139,202 @@
       "experience": "Experience",
       "artworks": "Artworks",
       "github": "GitHub"
+    },
+    "meta": {
+      "positioning": "Software and AI Developer building AI systems and data pipelines that drive real business outcomes.",
+      "home": {
+        "title": "Arturo Vaine — Software and AI Developer",
+        "description": "Arturo Vaine — Software and AI Developer building AI systems and data pipelines that drive real business outcomes."
+      },
+      "work": {
+        "title": "Portfolio — Arturo Vaine",
+        "description": "Selected projects by Arturo Vaine across AI, data and full-stack engineering."
+      },
+      "experience": {
+        "title": "Experience — Arturo Vaine",
+        "description": "Professional experience of Arturo Vaine: software, data and AI roles across industries."
+      },
+      "awards": {
+        "title": "Awards — Arturo Vaine",
+        "description": "Awards, recognitions and hackathon highlights of Arturo Vaine."
+      },
+      "posts": {
+        "title": "Posts — Arturo Vaine",
+        "description": "Technical articles by Arturo Vaine."
+      },
+      "volunteering": {
+        "title": "Volunteering — Arturo Vaine",
+        "description": "Social impact and volunteering work by Arturo Vaine."
+      },
+      "bootstrapping": {
+        "title": "Bootstrapping — Arturo Vaine",
+        "description": "Hardware, prototyping and bootstrapping projects by Arturo Vaine."
+      },
+      "artworks": {
+        "title": "Artworks — Arturo Vaine",
+        "description": "Traditional drawing, murals and pixel art by Arturo Vaine."
+      },
+      "privacy": {
+        "title": "Privacy & cookies — Arturo Vaine",
+        "description": "Which analytics tools this site uses, and how to change your choice."
+      },
+      "notFound": {
+        "title": "Page not found — Arturo Vaine",
+        "description": "Page not found."
+      }
+    },
+    "ui": {
+      "skip": "Skip to content",
+      "home": "Home",
+      "openMenu": "Open menu",
+      "closeMenu": "Close menu",
+      "toggleTheme": "Toggle theme",
+      "switchToDark": "Switch to dark theme",
+      "switchToLight": "Switch to light theme",
+      "cv": "View CV",
+      "cvTooltip": "Download CV",
+      "email": "Email",
+      "sendEmail": "Send email",
+      "langEN": "English",
+      "langPT": "Português",
+      "scrollTop": "Scroll to top",
+      "mainNav": "Main",
+      "footerNav": "Footer",
+      "externalLink": "opens in a new tab"
+    },
+    "cta": {
+      "eyebrow": "Get in touch",
+      "title": "Let's build something that ships.",
+      "sub": "Available for selective engineering & AI projects.",
+      "emailMe": "Email me"
+    },
+    "cookie": {
+      "text": "With your consent, this site uses Google Analytics, Microsoft Clarity (session recording) and PostHog to understand how it is used.",
+      "accept": "Accept",
+      "reject": "Reject",
+      "more": "Privacy details",
+      "manage": "Cookie settings",
+      "label": "Cookie consent"
+    },
+    "a11y": {
+      "open": "Accessibility options",
+      "title": "Accessibility",
+      "close": "Close accessibility menu",
+      "note": "This website is designed to be accessible to everyone.",
+      "features": {
+        "large-text": [
+          "Larger Text",
+          "Increases base font size for easier reading"
+        ],
+        "high-contrast": [
+          "High Contrast",
+          "Strengthens color contrast for better visibility"
+        ],
+        "readable-font": [
+          "Readable Font",
+          "Switches to a highly legible sans-serif typeface"
+        ],
+        "line-spacing": [
+          "Wider Line Spacing",
+          "Adds extra space between lines of text"
+        ],
+        "word-spacing": [
+          "Word Spacing",
+          "Adds extra space between words for clarity"
+        ],
+        "focus": [
+          "Focus Indicators",
+          "Shows outlines around all interactive elements"
+        ],
+        "highlight-links": [
+          "Highlight Links",
+          "Underlines and colors all links for visibility"
+        ],
+        "tap-targets": [
+          "Bigger Tap Targets",
+          "Increases clickable area of buttons and links"
+        ],
+        "reduce-motion": [
+          "Reduce Motion",
+          "Minimizes animations throughout the site"
+        ],
+        "reading-guide": [
+          "Reading Guide",
+          "Shows a horizontal line that follows your cursor"
+        ],
+        "image-desc": [
+          "Image Descriptions",
+          "Shows descriptive labels on all images"
+        ]
+      }
+    },
+    "common": {
+      "keyFeatures": "Key Features",
+      "projectBackground": "Project Background",
+      "projectOverview": "Project Overview",
+      "loading3d": "Loading 3D model...",
+      "model3d": "3D Model",
+      "viewer3dUnavailable": "3D viewer unavailable",
+      "mainVolunteer": "Main experiences as volunteer",
+      "contributions": "Contributions",
+      "visitWebsite": "Visit website",
+      "visitOrg": "Visit {name} website",
+      "orgIcon": "{name} icon",
+      "awardHighlights": "Award Highlights",
+      "prevVideo": "Previous video",
+      "nextVideo": "Next video",
+      "goToVideo": "Go to video {n}",
+      "viewAward": "View award details",
+      "readArticle": "Read article",
+      "viewArtwork": "View artwork",
+      "viewDetails": "View details for {title}",
+      "close": "Close",
+      "statusUnknown": "Status not informed",
+      "pause": "Pause animation",
+      "play": "Play animation",
+      "pauseCarousel": "Pause logo carousel",
+      "playCarousel": "Play logo carousel",
+      "playInterview": "Play interview with sound",
+      "interviewAlt": "Arturo Vaine interviewed at the 11º Prêmio Ozires Silva",
+      "pixelAlt": "Animated pixel art self-portrait"
+    },
+    "status": {
+      "in-development": "In Development",
+      "open-source": "Open Source",
+      "production": "Production",
+      "live": "Live",
+      "experiment": "Experiment"
+    },
+    "notFound": {
+      "title": "Page not found",
+      "text": "The page you're looking for doesn't exist or has moved.",
+      "back": "Back to home"
+    },
+    "privacy": {
+      "title": "Privacy & cookies",
+      "intro": "This is a personal portfolio. It does not have accounts, forms or ads. Analytics only run if you click “Accept” in the cookie banner.",
+      "toolsTitle": "Tools loaded only after consent",
+      "tools": [
+        [
+          "Google Analytics 4",
+          "Aggregate page views and traffic sources."
+        ],
+        [
+          "Microsoft Clarity",
+          "Session recordings and heatmaps, used to find layout and usability problems."
+        ],
+        [
+          "PostHog",
+          "Product analytics: scroll depth, section views, clicks on social links and project details."
+        ]
+      ],
+      "alwaysTitle": "Stored in your browser without consent",
+      "always": "Your choices for language, theme, accessibility options and cookie consent are saved in your browser’s local storage so the site remembers them. They are never sent anywhere.",
+      "changeTitle": "Changing your choice",
+      "change": "You can review your choice at any time. Clearing it shows the banner again on the next page.",
+      "reset": "Reset cookie choice",
+      "resetDone": "Done — the banner will appear again.",
+      "contact": "Questions: arturo.vaine@gmail.com"
     }
   },
   "pt": {
@@ -228,7 +424,7 @@
         }
       },
       "techStack": [
-        "Vanilla JS (ES6)",
+        "Astro",
         "Tailwind CSS",
         "Three.js",
         "Lucide Icons",
@@ -281,6 +477,202 @@
       "experience": "Experiência",
       "artworks": "Obras",
       "github": "GitHub"
+    },
+    "meta": {
+      "positioning": "Desenvolvedor de Software e IA que constrói sistemas de IA e pipelines de dados que geram resultados reais de negócio.",
+      "home": {
+        "title": "Arturo Vaine — Desenvolvedor de Software e IA",
+        "description": "Arturo Vaine — Desenvolvedor de Software e IA que constrói sistemas de IA e pipelines de dados que geram resultados reais de negócio."
+      },
+      "work": {
+        "title": "Portfólio — Arturo Vaine",
+        "description": "Projetos selecionados de Arturo Vaine em IA, dados e engenharia full-stack."
+      },
+      "experience": {
+        "title": "Experiência — Arturo Vaine",
+        "description": "Experiência profissional de Arturo Vaine: software, dados e IA em diversos setores."
+      },
+      "awards": {
+        "title": "Prêmios — Arturo Vaine",
+        "description": "Prêmios, reconhecimentos e destaques em hackathons de Arturo Vaine."
+      },
+      "posts": {
+        "title": "Posts — Arturo Vaine",
+        "description": "Artigos técnicos de Arturo Vaine."
+      },
+      "volunteering": {
+        "title": "Voluntariado — Arturo Vaine",
+        "description": "Trabalho voluntário e de impacto social de Arturo Vaine."
+      },
+      "bootstrapping": {
+        "title": "Bootstrapping — Arturo Vaine",
+        "description": "Projetos de hardware, prototipagem e bootstrapping de Arturo Vaine."
+      },
+      "artworks": {
+        "title": "Obras — Arturo Vaine",
+        "description": "Desenho tradicional, murais e pixel art de Arturo Vaine."
+      },
+      "privacy": {
+        "title": "Privacidade e cookies — Arturo Vaine",
+        "description": "Quais ferramentas de análise este site usa e como mudar sua escolha."
+      },
+      "notFound": {
+        "title": "Página não encontrada — Arturo Vaine",
+        "description": "Página não encontrada."
+      }
+    },
+    "ui": {
+      "skip": "Pular para o conteúdo",
+      "home": "Início",
+      "openMenu": "Abrir menu",
+      "closeMenu": "Fechar menu",
+      "toggleTheme": "Alternar tema",
+      "switchToDark": "Mudar para o tema escuro",
+      "switchToLight": "Mudar para o tema claro",
+      "cv": "Ver CV",
+      "cvTooltip": "Baixar CV",
+      "email": "E-mail",
+      "sendEmail": "Enviar e-mail",
+      "langEN": "English",
+      "langPT": "Português",
+      "scrollTop": "Voltar ao topo",
+      "mainNav": "Principal",
+      "footerNav": "Rodapé",
+      "externalLink": "abre em nova aba"
+    },
+    "cta": {
+      "eyebrow": "Contato",
+      "title": "Vamos construir algo que vá para produção.",
+      "sub": "Disponível para projetos selecionados de engenharia e IA.",
+      "emailMe": "Enviar e-mail"
+    },
+    "cookie": {
+      "text": "Com o seu consentimento, este site usa Google Analytics, Microsoft Clarity (gravação de sessão) e PostHog para entender como é usado.",
+      "accept": "Aceitar",
+      "reject": "Recusar",
+      "more": "Detalhes de privacidade",
+      "manage": "Preferências de cookies",
+      "label": "Consentimento de cookies"
+    },
+    "a11y": {
+      "open": "Opções de acessibilidade",
+      "title": "Acessibilidade",
+      "close": "Fechar menu de acessibilidade",
+      "note": "Este site foi pensado para ser acessível a todas as pessoas.",
+      "features": {
+        "large-text": [
+          "Texto maior",
+          "Aumenta o tamanho base da fonte para facilitar a leitura"
+        ],
+        "high-contrast": [
+          "Alto contraste",
+          "Reforça o contraste das cores para melhor visibilidade"
+        ],
+        "readable-font": [
+          "Fonte legível",
+          "Troca para uma fonte sem serifa de alta legibilidade"
+        ],
+        "line-spacing": [
+          "Entrelinhas maior",
+          "Adiciona espaço extra entre as linhas do texto"
+        ],
+        "word-spacing": [
+          "Espaço entre palavras",
+          "Adiciona espaço extra entre as palavras"
+        ],
+        "focus": [
+          "Indicadores de foco",
+          "Mostra contornos em todos os elementos interativos"
+        ],
+        "highlight-links": [
+          "Destacar links",
+          "Sublinha e colore todos os links"
+        ],
+        "tap-targets": [
+          "Áreas de toque maiores",
+          "Aumenta a área clicável de botões e links"
+        ],
+        "reduce-motion": [
+          "Reduzir movimento",
+          "Minimiza as animações do site"
+        ],
+        "reading-guide": [
+          "Guia de leitura",
+          "Mostra uma linha horizontal que acompanha o cursor"
+        ],
+        "image-desc": [
+          "Descrição das imagens",
+          "Mostra o texto alternativo de todas as imagens"
+        ]
+      }
+    },
+    "common": {
+      "keyFeatures": "Principais funcionalidades",
+      "projectBackground": "Contexto do projeto",
+      "projectOverview": "Visão geral do projeto",
+      "loading3d": "Carregando modelo 3D...",
+      "model3d": "Modelo 3D",
+      "viewer3dUnavailable": "Visualizador 3D indisponível",
+      "mainVolunteer": "Principais experiências como voluntário",
+      "contributions": "Contribuições",
+      "visitWebsite": "Visitar site",
+      "visitOrg": "Visitar o site de {name}",
+      "orgIcon": "Ícone de {name}",
+      "awardHighlights": "Destaques de premiações",
+      "prevVideo": "Vídeo anterior",
+      "nextVideo": "Próximo vídeo",
+      "goToVideo": "Ir para o vídeo {n}",
+      "viewAward": "Ver detalhes do prêmio",
+      "readArticle": "Ler artigo",
+      "viewArtwork": "Ver obra",
+      "viewDetails": "Ver detalhes de {title}",
+      "close": "Fechar",
+      "statusUnknown": "Status não informado",
+      "pause": "Pausar animação",
+      "play": "Reproduzir animação",
+      "pauseCarousel": "Pausar carrossel de logos",
+      "playCarousel": "Reproduzir carrossel de logos",
+      "playInterview": "Reproduzir entrevista com som",
+      "interviewAlt": "Arturo Vaine entrevistado no 11º Prêmio Ozires Silva",
+      "pixelAlt": "Autorretrato animado em pixel art"
+    },
+    "status": {
+      "in-development": "Em Desenvolvimento",
+      "open-source": "Código Aberto",
+      "production": "Produção",
+      "live": "No ar",
+      "experiment": "Experimento"
+    },
+    "notFound": {
+      "title": "Página não encontrada",
+      "text": "A página que você procura não existe ou mudou de endereço.",
+      "back": "Voltar ao início"
+    },
+    "privacy": {
+      "title": "Privacidade e cookies",
+      "intro": "Este é um portfólio pessoal. Não há contas, formulários nem anúncios. As ferramentas de análise só rodam se você clicar em “Aceitar” no banner de cookies.",
+      "toolsTitle": "Ferramentas carregadas só após o consentimento",
+      "tools": [
+        [
+          "Google Analytics 4",
+          "Visualizações de página e origens de tráfego, de forma agregada."
+        ],
+        [
+          "Microsoft Clarity",
+          "Gravações de sessão e mapas de calor, usados para encontrar problemas de layout e usabilidade."
+        ],
+        [
+          "PostHog",
+          "Análise de produto: profundidade de rolagem, seções vistas, cliques em redes sociais e em detalhes de projetos."
+        ]
+      ],
+      "alwaysTitle": "Salvo no seu navegador sem consentimento",
+      "always": "Suas escolhas de idioma, tema, opções de acessibilidade e consentimento de cookies ficam salvas no armazenamento local do navegador para que o site se lembre delas. Elas nunca são enviadas a lugar nenhum.",
+      "changeTitle": "Mudar sua escolha",
+      "change": "Você pode rever sua escolha quando quiser. Ao limpá-la, o banner volta a aparecer na próxima página.",
+      "reset": "Limpar escolha de cookies",
+      "resetDone": "Pronto — o banner vai aparecer de novo.",
+      "contact": "Dúvidas: arturo.vaine@gmail.com"
     }
   }
 }

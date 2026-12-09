@@ -1,0 +1,32 @@
+---
+import Icon from './Icon.astro';
+import { pagePath, useTranslations, type Lang } from '../lib/i18n';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const year = new Date().getFullYear();
+const link = 'text-sm text-neutral-300 hover:text-white px-2 py-1 rounded-md hover:bg-white/[0.04]';
+---
+<footer class="border-t border-white/5">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10">
+    <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+      <div class="flex items-center gap-3">
+        <div class="h-8 w-8 rounded-md border border-white/10 bg-neutral-900 flex items-center justify-center text-sm font-semibold tracking-tight text-white" aria-hidden="true">AV</div>
+        <p class="text-sm text-neutral-400">© {year} Arturo Vaine. {t.footer.copyright}</p>
+      </div>
+      <nav class="flex flex-wrap items-center gap-3" aria-label={t.ui.footerNav}>
+        <a href={pagePath(lang, 'work')} class={link}>{t.footer.portfolio}</a>
+        <a href={pagePath(lang, 'awards')} class={link}>{t.footer.awards}</a>
+        <a href={pagePath(lang, 'experience')} class={link}>{t.footer.experience}</a>
+        <a href={pagePath(lang, 'artworks')} class={link}>{t.footer.artworks}</a>
+        <a href={pagePath(lang, 'privacy')} class={link}>{t.privacy.title}</a>
+        <button type="button" class:list={[link, 'footer-cookie-btn']} data-cookie-settings>{t.cookie.manage}</button>
+        <a href="https://github.com/arturovaine" target="_blank" rel="noopener" class="inline-flex items-center gap-1 px-2 py-1 rounded-md text-neutral-300 hover:text-white hover:bg-white/[0.04]">
+          <Icon name="github" class="w-4 h-4" />
+          <span class="text-sm">{t.footer.github}</span>
+        </a>
+      </nav>
+    </div>
+  </div>
+</footer>

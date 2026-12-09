@@ -1,0 +1,85 @@
+---
+import Icon from './Icon.astro';
+import { NAV, localePath, pagePath, useTranslations, type Lang, type PageKey } from '../lib/i18n';
+
+interface Props {
+  lang: Lang;
+  page?: PageKey;
+  /** English path of the current page, used for the EN/PT switch. */
+  enPath: string;
+}
+const { lang, page, enPath } = Astro.props;
+const t = useTranslations(lang);
+const bilingual = Boolean(page);
+const enHref = bilingual ? localePath('en', enPath) : '/';
+const ptHref = bilingual ? localePath('pt', enPath) : '/pt/';
+---
+<header class="fixed top-0 left-0 right-0 z-50 backdrop-blur supports-[backdrop-filter]:bg-neutral-950/70 border-b border-white/5">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="flex h-16 items-center justify-between gap-2">
+      <a href={pagePath(lang, 'home')} class="flex items-center gap-2 group" aria-current={page === 'home' ? 'page' : undefined}>
+        <span class="text-sm text-neutral-400 group-hover:text-neutral-200 transition-colors">{t.ui.home}</span>
+      </a>
+
+      <!-- CSS-02: desktop nav only from lg (it needs ~990px). -->
+      <nav id="desktopNav" class="hidden lg:flex items-center gap-1" aria-label={t.ui.mainNav}>
+        {NAV.map((item, i) => (
+          <a
+            href={pagePath(lang, item.key)}
+            class:list={['btn btn-ghost btn-md', { 'btn-portfolio': i === 0, 'nav-active': page === item.key }]}
+            aria-current={page === item.key ? 'page' : undefined}
+          >{t.nav[item.label]}</a>
+        ))}
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <a href="/src/assets/CV_ArturoVaine.pdf" target="_blank" rel="noopener" id="cv-btn" style="min-width: 32px; max-width: 32px; min-height: 32px; max-height: 32px; font-size: 10px; font-weight: 700;" class="relative group flex items-center justify-center bg-neutral-800 border border-white/5 transition-all" aria-label={t.ui.cv}>
+          CV
+          <span class="language-tooltip" aria-hidden="true">{t.ui.cvTooltip}</span>
+        </a>
+        <div class="flex items-center gap-1">
+          <a href={enHref} hreflang="en" lang="en" data-lang="en" class:list={['btn btn-ghost btn-icon language-toggle relative group', { active: lang === 'en' }]} aria-current={lang === 'en' ? 'true' : undefined} aria-label={t.ui.langEN}>
+            <span aria-hidden="true">EN</span>
+            <span class="language-tooltip" aria-hidden="true">{t.ui.langEN}</span>
+          </a>
+          <a href={ptHref} hreflang="pt-BR" lang="pt-BR" data-lang="pt" class:list={['btn btn-ghost btn-icon language-toggle relative group', { active: lang === 'pt' }]} aria-current={lang === 'pt' ? 'true' : undefined} aria-label={t.ui.langPT}>
+            <span aria-hidden="true">PT</span>
+            <span class="language-tooltip" aria-hidden="true">{t.ui.langPT}</span>
+          </a>
+        </div>
+        <button type="button" id="themeToggle" class="btn btn-ghost btn-icon relative group" aria-label={t.ui.toggleTheme} data-label-dark={t.ui.switchToDark} data-label-light={t.ui.switchToLight}>
+          <Icon name="moon" class="w-5 h-5 icon-moon" />
+          <Icon name="sun" class="w-5 h-5 icon-sun" />
+          <span class="language-tooltip" aria-hidden="true">{t.ui.toggleTheme}</span>
+        </button>
+        <a href="https://github.com/arturovaine" target="_blank" rel="noopener" class="hidden xl:inline-flex btn btn-ghost btn-icon relative group" aria-label="GitHub">
+          <Icon name="github" class="w-5 h-5" />
+          <span class="language-tooltip" aria-hidden="true">GitHub</span>
+        </a>
+        <a href="mailto:arturo.vaine@gmail.com" class="hidden xl:inline-flex btn btn-primary btn-md relative group">
+          <span>{t.ui.email}</span>
+          <span class="language-tooltip" aria-hidden="true">{t.ui.sendEmail}</span>
+        </a>
+        <button type="button" id="menuBtn" class="lg:hidden btn btn-ghost btn-icon" aria-label={t.ui.openMenu} data-label-open={t.ui.openMenu} data-label-close={t.ui.closeMenu} aria-expanded="false" aria-controls="mobileNav">
+          <Icon name="menu" class="w-5 h-5 icon-open" />
+          <Icon name="x" class="w-5 h-5 icon-close" />
+        </button>
+      </div>
+    </div>
+    <nav id="mobileNav" class="lg:hidden hidden border-t border-white/5" aria-label={t.ui.mainNav}>
+      <div class="py-2 flex flex-col">
+        {NAV.map((item, i) => (
+          <a
+            href={pagePath(lang, item.key)}
+            class:list={['btn btn-ghost btn-md w-full justify-start', { 'btn-portfolio': i === 0, 'nav-active': page === item.key }]}
+            aria-current={page === item.key ? 'page' : undefined}
+          >{t.nav[item.label]}</a>
+        ))}
+        <a href="https://github.com/arturovaine" target="_blank" rel="noopener" class="btn btn-ghost btn-md w-full justify-start xl:hidden">
+          <Icon name="github" class="w-4 h-4" /> GitHub
+        </a>
+        <a href="mailto:arturo.vaine@gmail.com" class="btn btn-ghost btn-md w-full justify-start xl:hidden">{t.ui.sendEmail}</a>
+      </div>
+    </nav>
+  </div>
+</header>

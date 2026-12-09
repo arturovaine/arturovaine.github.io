@@ -1,0 +1,84 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import { loadData, useTranslations, type Lang } from '../lib/i18n';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+type Artwork = { id: string; title: string; description: string; image: string; alt: string; url: string; tags: string[] };
+const artworks = loadData<Artwork[]>('artworks', lang);
+const PX = '/src/assets/images/pxart/';
+---
+<BaseLayout lang={lang} page="artworks" title={t.meta.artworks.title} description={t.meta.artworks.description}>
+  <section id="artworks" class="border-t border-white/5">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16 md:py-24">
+      <div class="mb-8">
+        <h1 class="page-title text-3xl sm:text-4xl font-semibold tracking-tight">{t.sections.artworks.title}</h1>
+        <p class="mt-2 text-neutral-400">{t.sections.artworks.subtitle}</p>
+      </div>
+
+      <!-- PERF-05 / A11Y-11: one animated WebP (was 75 files), pausable, static with reduced motion. -->
+      <div class="pixel-feature">
+        <div id="image-slider-container" class="pixel-stage">
+          <img id="slider-center" src={`${PX}pxart-static.webp`} data-animated={`${PX}pxart-animated.webp`} data-static={`${PX}pxart-static.webp`} width="270" height="270" class="pixel-frame" alt={t.common.pixelAlt} />
+          <button type="button" class="pixel-toggle" aria-pressed="false" aria-label={t.common.pause} data-label-pause={t.common.pause} data-label-play={t.common.play}>
+            <Icon name="pause" class="w-4 h-4 icon-pause" />
+            <Icon name="play" class="w-4 h-4 icon-play" />
+          </button>
+        </div>
+        <div class="pixel-caption">
+          <div class="flex items-center justify-center gap-2">
+            <Icon name="palette" class="w-4 h-4" />
+            <span class="pixel-art-title font-medium">{t.hero.pixelArt.title}</span>
+          </div>
+          <p class="pixel-art-description">{t.hero.pixelArt.description}</p>
+        </div>
+      </div>
+
+      <div id="artworks-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {artworks.map((a) => (
+          <article class="group border border-white/10 bg-neutral-900/60 overflow-hidden hover:border-white/20 transition-colors">
+            <a href={a.url} target="_blank" rel="noopener" class="block aspect-[4/3] overflow-hidden bg-neutral-950" tabindex="-1" aria-hidden="true">
+              <img loading="lazy" decoding="async" src={a.image} alt={a.alt} class="h-full w-full object-cover group-hover:scale-[1.02] transition-transform duration-300" />
+            </a>
+            <div class="p-4">
+              <div class="flex items-center justify-between gap-2">
+                <h2 class="h-plain text-lg font-semibold tracking-tight">{a.title}</h2>
+                <a href={a.url} target="_blank" rel="noopener" class="p-1.5 rounded-md text-neutral-300 hover:text-white hover:bg-white/[0.06]" aria-label={`${t.common.viewArtwork}: ${a.title}`}>
+                  <Icon name="external-link" class="w-4 h-4" />
+                </a>
+              </div>
+              <p class="mt-2 text-sm text-neutral-400">{a.description}</p>
+              <div class="mt-3 flex flex-wrap gap-2 text-[11px] text-neutral-300">
+                {a.tags.map((tag) => <span class="rounded-md border border-white/10 bg-white/[0.02] px-2 py-1">{tag}</span>)}
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const img = document.getElementById('slider-center') as HTMLImageElement | null;
+  const btn = document.querySelector<HTMLButtonElement>('.pixel-toggle');
+  if (img && btn) {
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let userPaused = reduce.matches;
+    let visible = false;
+    const render = () => {
+      const animate = !userPaused && visible;
+      const want = animate ? img.dataset.animated! : img.dataset.static!;
+      if (!img.src.endsWith(want)) img.src = want;
+      btn.setAttribute('aria-pressed', String(userPaused));
+      const label = userPaused ? btn.dataset.labelPlay : btn.dataset.labelPause;
+      if (label) btn.setAttribute('aria-label', label);
+    };
+    btn.addEventListener('click', () => { userPaused = !userPaused; render(); });
+    reduce.addEventListener('change', () => { userPaused = reduce.matches; render(); });
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; render(); }).observe(img);
+    render();
+  }
+</script>
