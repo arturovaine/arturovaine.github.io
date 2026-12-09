@@ -166,5 +166,34 @@
         "linkText": "Abrir página"
       }
     ]
+  },
+  {
+    "id": "teto-dados",
+    "title": "Engenheiro de Software na TETO Brasil",
+    "period": "Jun 2026 - Presente",
+    "url": "https://teto.org.br/",
+    "icon": "/src/assets/icons/teto-icon.png",
+    "color": "emerald",
+    "description": "Projeto em andamento para consolidar as pesquisas socioeconômicas da TETO Brasil, o Mutirão de Visitas e o Escutando Comunidades, num único painel de dados. Os números ainda estão em revisão e validação pela equipe, e o painel mostra só números agregados, sem dados pessoais.",
+    "experiences": [
+      "Otimização do pipeline de dados que consolida as pesquisas socioeconômicas",
+      "Desenvolvimento de um novo processo de visualização de dados para gerar insights estratégicos com mais rapidez",
+      "Painel com as duas pesquisas, filtrável por período, estado, município e comunidade",
+      "Mapa de enquetes e comunidades por município, com indicadores de educação, trabalho, saúde e moradia"
+    ],
+    "stats": {
+      "icon": "chart-column",
+      "text": "Projeto em andamento: números em revisão e validação",
+      "note": "Só números agregados, sem dados pessoais"
+    },
+    "media": [
+      {
+        "type": "image",
+        "image": "/src/assets/images/teto-dados/painel-eco.webp",
+        "alt": "Painel de dados da TETO Brasil, visão “Escutando Comunidades”, com mapa de enquetes por município e pirâmide etária por gênero; números principais desfocados",
+        "caption": "Painel em desenvolvimento · números principais desfocados durante a revisão",
+        "captionIcon": "layout-dashboard"
+      }
+    ]
   }
 ]

@@ -166,5 +166,34 @@
         "linkText": "Open page"
       }
     ]
+  },
+  {
+    "id": "teto-dados",
+    "title": "Software Engineer at TETO Brasil",
+    "period": "Jun 2026 - Present",
+    "url": "https://teto.org.br/",
+    "icon": "/src/assets/icons/teto-icon.png",
+    "color": "emerald",
+    "description": "Ongoing project to consolidate TETO Brasil's socio-economic surveys, the community visits (Mutirão de Visitas) and the resident survey (Escutando Comunidades), into a single data dashboard. The figures are still being reviewed and validated by the team, and the dashboard only shows aggregated numbers, with no personal data.",
+    "experiences": [
+      "Optimization of the data pipeline that consolidates socio-economic surveys",
+      "Development of a new data visualization process to deliver strategic insights faster",
+      "Dashboard covering both surveys, filterable by period, state, municipality and community",
+      "Map of surveys and communities by municipality, with indicators on education, work, health and housing"
+    ],
+    "stats": {
+      "icon": "chart-column",
+      "text": "Ongoing project: figures under review and validation",
+      "note": "Aggregated numbers only, no personal data"
+    },
+    "media": [
+      {
+        "type": "image",
+        "image": "/src/assets/images/teto-dados/painel-eco.webp",
+        "alt": "TETO Brasil data dashboard, “Escutando Comunidades” view, with a map of surveys by municipality and an age and gender pyramid; headline figures blurred",
+        "caption": "Dashboard in progress · headline figures blurred while under review",
+        "captionIcon": "layout-dashboard"
+      }
+    ]
   }
 ]
