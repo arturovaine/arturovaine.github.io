@@ -296,7 +296,11 @@
       "playCarousel": "Play logo carousel",
       "playInterview": "Play interview with sound",
       "interviewAlt": "Arturo Vaine interviewed at the 11º Prêmio Ozires Silva",
-      "pixelAlt": "Animated pixel art self-portrait"
+      "pixelAlt": "Animated pixel art self-portrait",
+      "viewCertificates": "View certificates ({n})",
+      "certificatesTitle": "{name}: certificates",
+      "certificatesNote": "Personal ID numbers redacted.",
+      "viewCertificate": "View certificate"
     },
     "status": {
       "in-development": "In Development",
@@ -636,7 +640,11 @@
       "playCarousel": "Reproduzir carrossel de logos",
       "playInterview": "Reproduzir entrevista com som",
       "interviewAlt": "Arturo Vaine entrevistado no 11º Prêmio Ozires Silva",
-      "pixelAlt": "Autorretrato animado em pixel art"
+      "pixelAlt": "Autorretrato animado em pixel art",
+      "viewCertificates": "Ver certificados ({n})",
+      "certificatesTitle": "{name}: certificados",
+      "certificatesNote": "Números de documento pessoais ocultados.",
+      "viewCertificate": "Ver certificado"
     },
     "status": {
       "in-development": "Em Desenvolvimento",

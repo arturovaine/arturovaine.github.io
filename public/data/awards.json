@@ -7,7 +7,17 @@
     "logo": "/src/assets/images/raeng-logo.svg",
     "logoAlt": "Royal Academy of Engineering",
     "logoBg": "rgb(249,249,249)",
-    "url": "https://raeng.org.uk/programmes-and-prizes/programmes/international-programmes/lif/"
+    "url": "https://raeng.org.uk/programmes-and-prizes/programmes/international-programmes/lif/",
+    "documents": [
+      {
+        "image": "/src/assets/images/certificados/2021-lif-7-raeng.webp",
+        "width": 1286,
+        "height": 909,
+        "caption": "Royal Academy of Engineering, Leaders in Innovation Fellowships Programme: certificate of participation, 1 February – 25 November 2021",
+        "alt": "Leaders in Innovation Fellowships Programme certificate of participation awarded to Arturo Vaine",
+        "redacted": false
+      }
+    ]
   },
   {
     "id": "global-legal-hackathon",
@@ -36,7 +46,17 @@
     "logoAlt": "ISAE-FGV",
     "logoBg": "rgb(249,249,249)",
     "logoSize": "large",
-    "url": "https://www.youtube.com/watch?v=KVn5fkNrAQs&t=1800s"
+    "url": "https://www.youtube.com/watch?v=KVn5fkNrAQs&t=1800s",
+    "documents": [
+      {
+        "image": "/src/assets/images/certificados/2018-premio-ozires-silva.webp",
+        "width": 1600,
+        "height": 1131,
+        "caption": "ISAE certificate: winner in Social Entrepreneurship (individual), 11th Ozires Silva Award for Sustainable Entrepreneurship, with the project “Santiago Tecnologias em Saúde”. Curitiba, 7 February 2018",
+        "alt": "11th Ozires Silva Award certificate issued by ISAE to Arturo Vaine",
+        "redacted": false
+      }
+    ]
   },
   {
     "id": "perfumathon",
@@ -45,7 +65,17 @@
     "description": "Developed innovative perfumery solution with Epic Team at O Boticário's first-ever fragrance and cosmetics hackathon",
     "logo": "/src/assets/images/boticario-logo.webp",
     "logoAlt": "O Boticário",
-    "url": "https://www.youtube.com/watch?v=YVSlHFDyucg"
+    "url": "https://www.youtube.com/watch?v=YVSlHFDyucg",
+    "documents": [
+      {
+        "image": "/src/assets/images/certificados/2017-perfumathon.webp",
+        "width": 1600,
+        "height": 1116,
+        "caption": "Aldeia and O Boticário certificate: Perfumathon, 21–22 October 2017, 20 hours, 100% attendance; awarded 3rd place in the challenge",
+        "alt": "Perfumathon certificate issued by Aldeia and O Boticário to Arturo Vaine, 3rd place",
+        "redacted": false
+      }
+    ]
   },
   {
     "id": "sendi-copel",

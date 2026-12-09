@@ -7,7 +7,17 @@
     "logo": "/src/assets/images/raeng-logo.svg",
     "logoAlt": "Royal Academy of Engineering",
     "logoBg": "rgb(249,249,249)",
-    "url": "https://raeng.org.uk/programmes-and-prizes/programmes/international-programmes/lif/"
+    "url": "https://raeng.org.uk/programmes-and-prizes/programmes/international-programmes/lif/",
+    "documents": [
+      {
+        "image": "/src/assets/images/certificados/2021-lif-7-raeng.webp",
+        "width": 1286,
+        "height": 909,
+        "caption": "Royal Academy of Engineering, Leaders in Innovation Fellowships Programme: certificado de participação, 1º de fevereiro a 25 de novembro de 2021",
+        "alt": "Certificado de participação no Leaders in Innovation Fellowships Programme concedido a Arturo Vaine",
+        "redacted": false
+      }
+    ]
   },
   {
     "id": "global-legal-hackathon",
@@ -36,7 +46,17 @@
     "logoAlt": "ISAE-FGV",
     "logoBg": "rgb(249,249,249)",
     "logoSize": "large",
-    "url": "https://www.youtube.com/watch?v=KVn5fkNrAQs&t=1800s"
+    "url": "https://www.youtube.com/watch?v=KVn5fkNrAQs&t=1800s",
+    "documents": [
+      {
+        "image": "/src/assets/images/certificados/2018-premio-ozires-silva.webp",
+        "width": 1600,
+        "height": 1131,
+        "caption": "Certificado do ISAE: vencedor na categoria Empreendedorismo Social, modalidade Pessoa Física, do 11º Prêmio Ozires Silva de Empreendedorismo Sustentável, com o projeto “Santiago Tecnologias em Saúde”. Curitiba, 7 de fevereiro de 2018",
+        "alt": "Certificado do 11º Prêmio Ozires Silva emitido pelo ISAE para Arturo Vaine",
+        "redacted": false
+      }
+    ]
   },
   {
     "id": "perfumathon",
@@ -45,7 +65,17 @@
     "description": "Desenvolvimento de solução inovadora de perfumaria com o Time Epic no primeiro hackathon de fragrâncias e cosméticos d'O Boticário",
     "logo": "/src/assets/images/boticario-logo.webp",
     "logoAlt": "O Boticário",
-    "url": "https://www.youtube.com/watch?v=YVSlHFDyucg"
+    "url": "https://www.youtube.com/watch?v=YVSlHFDyucg",
+    "documents": [
+      {
+        "image": "/src/assets/images/certificados/2017-perfumathon.webp",
+        "width": 1600,
+        "height": 1116,
+        "caption": "Certificado da Aldeia e O Boticário: Perfumathon, 21 e 22 de outubro de 2017, 20 horas, 100% de frequência; premiado com o 3º lugar do desafio",
+        "alt": "Certificado do Perfumathon emitido pela Aldeia e O Boticário para Arturo Vaine, 3º lugar",
+        "redacted": false
+      }
+    ]
   },
   {
     "id": "sendi-copel",

@@ -3,12 +3,13 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from '../components/Icon.astro';
 import { loadData, useTranslations, fmt, type Lang } from '../lib/i18n';
 import { color } from '../lib/colors';
+import CertificatesButton, { type Doc } from '../components/CertificatesButton.astro';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = useTranslations(lang);
 
-type Award = { id: string; year: string; title: string; description: string; logo: string; logoAlt: string; logoBg?: string; logoSize?: string; url?: string | null };
+type Award = { id: string; year: string; title: string; description: string; logo: string; logoAlt: string; logoBg?: string; logoSize?: string; url?: string | null; documents?: Doc[] };
 type Highlight = { title: string; subtitle: string; year: string; color: string; video?: string; youtube?: string };
 type Trinity = { title: string; intro: string; hero: { image: string; alt: string; role: string; name: string }; panel: { heading: string; paragraphs: string[] } };
 const awards = loadData<Award[]>('awards', lang);
@@ -42,6 +43,11 @@ const trinity = loadData<Trinity>('aeronautical-trinity', lang);
                 <h2 class="h-plain text-sm font-semibold tracking-tight mb-2">{a.title}</h2>
                 <p class="text-xs text-neutral-400">{a.description}</p>
               </div>
+              {a.documents && a.documents.length > 0 && (
+                <div class="flex justify-center">
+                  <CertificatesButton lang={lang} id={a.id} title={a.title} docs={a.documents} compact />
+                </div>
+              )}
             </article>
           );
         })}
