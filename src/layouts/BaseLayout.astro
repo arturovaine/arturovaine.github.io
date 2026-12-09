@@ -1,0 +1,126 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import CookieBanner from '../components/CookieBanner.astro';
+import AccessibilityMenu from '../components/AccessibilityMenu.astro';
+import Icon from '../components/Icon.astro';
+import { SITE } from '../lib/site.mjs';
+import { inline } from '../inline/index.mjs';
+import { HTML_LANG, OG_LOCALE, localePath, useTranslations, type Lang, type PageKey, PAGES } from '../lib/i18n';
+
+interface Props {
+  lang: Lang;
+  /** Bilingual page key. Omit for single-language pages (metaproject, 404). */
+  page?: PageKey;
+  /** Explicit path for single-language pages, e.g. '/metaproject.html'. */
+  path?: string;
+  title: string;
+  description: string;
+  image?: string;
+  noindex?: boolean;
+  /** Extra JSON-LD object for this page. */
+  jsonLd?: Record<string, unknown>;
+}
+
+const { lang, page, path, title, description, image = '/og-image.png', noindex = false, jsonLd } = Astro.props;
+const t = useTranslations(lang);
+
+const enPath = page ? PAGES[page] : (path ?? '/');
+const ownPath = page ? localePath(lang, enPath) : enPath;
+const canonical = new URL(ownPath, SITE).href;
+const alternates = page
+  ? [
+      { hreflang: 'en', href: new URL(localePath('en', enPath), SITE).href },
+      { hreflang: 'pt-BR', href: new URL(localePath('pt', enPath), SITE).href },
+      { hreflang: 'x-default', href: new URL(localePath('en', enPath), SITE).href },
+    ]
+  : [];
+const imageUrl = new URL(image, SITE).href;
+const ptUrl = page ? localePath('pt', enPath) : null;
+
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Arturo Vaine',
+  url: SITE + '/',
+  jobTitle: lang === 'pt' ? 'Desenvolvedor de Software e IA' : 'Software and AI Developer',
+  description: t.meta.positioning,
+  image: SITE + '/src/assets/images/pxart/pxArt.png',
+  sameAs: ['https://github.com/arturovaine', 'https://www.linkedin.com/in/arturovaine/'],
+  knowsAbout: ['Artificial Intelligence', 'Data Engineering', 'Software Engineering', 'Python', 'TypeScript'],
+  email: 'arturo.vaine@gmail.com',
+};
+---
+<!doctype html>
+<html lang={HTML_LANG[lang]} data-pt-path={lang === 'en' && ptUrl ? ptUrl : undefined}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#F6F5F1" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#101216" media="(prefers-color-scheme: dark)" />
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="canonical" href={canonical} />
+    {alternates.map((a) => <link rel="alternate" hreflang={a.hreflang} href={a.href} />)}
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Arturo Vaine" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={imageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content={OG_LOCALE[lang]} />
+    {page && <meta property="og:locale:alternate" content={OG_LOCALE[lang === 'en' ? 'pt' : 'en']} />}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={imageUrl} />
+    <meta name="author" content="Arturo Vaine" />
+
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" href="/src/assets/images/pxart/pxArt.png" type="image/png" />
+    <link rel="apple-touch-icon" href="/icons/icon-192.png" />
+    <link rel="manifest" href="/manifest.json" />
+    <!-- Agent discovery (GitHub Pages can't set HTTP Link headers) -->
+    <link rel="service-doc" href="/llms.txt" type="text/markdown" title="Portfolio guide for agents" />
+    <link rel="service-desc" href="/.well-known/api-catalog" type="application/linkset+json" title="API catalog" />
+    <link rel="author" href="https://github.com/arturovaine" />
+    <script type="application/ld+json" set:html={JSON.stringify(person)} />
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+
+    {lang === 'en' && ptUrl && <script is:inline set:html={inline.langEn} />}
+    {lang === 'pt' && <script is:inline set:html={inline.langPt} />}
+
+    <!-- PRIV-01..04: no third-party analytics before consent. One entry point, called
+         here when consent was already given and by the "Accept" button. -->
+    <script is:inline set:html={inline.consent} />
+    <slot name="head" />
+  </head>
+  <body class="brutalist light-theme bg-neutral-950 text-neutral-200 antialiased selection:bg-neutral-800 selection:text-neutral-100">
+    <!-- BUG-02 / A11Y-10: apply the saved theme (or the system preference on a first
+         visit) before the first paint. -->
+    <script is:inline set:html={inline.theme} />
+    <div aria-hidden="true" class="pointer-events-none fixed inset-0 overflow-hidden">
+      <div class="backdrop-radial absolute -top-40 left-1/2 -translate-x-1/2 h-96 w-[48rem] rounded-full blur-3xl opacity-30" style="background: radial-gradient(1200px 400px at 50% 0%, rgba(59,130,246,0.10), rgba(16,185,129,0.06) 50%, transparent 70%);"></div>
+    </div>
+    <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[100] focus:bg-neutral-900 focus:text-white focus:px-4 focus:py-2 focus:outline-none">{t.ui.skip}</a>
+    <Header lang={lang} page={page} enPath={enPath} />
+    <main id="main-content" class="pt-16" tabindex="-1">
+      <slot />
+    </main>
+    <button id="scrollToTop" type="button" class="fixed bottom-6 right-6 z-40 p-3 rounded-full bg-neutral-800 border border-white/10 text-white opacity-0 invisible translate-y-4 transition-all duration-300 hover:bg-neutral-700 hover:border-white/20" aria-label={t.ui.scrollTop}>
+      <Icon name="arrow-up" class="w-5 h-5" />
+    </button>
+    <Footer lang={lang} />
+    <CookieBanner lang={lang} />
+    <AccessibilityMenu lang={lang} />
+    <script>
+      import '../scripts/site';
+    </script>
+    <slot name="scripts" />
+  </body>
+</html>

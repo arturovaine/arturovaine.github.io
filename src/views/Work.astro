@@ -1,0 +1,128 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import { loadData, useTranslations, fmt, type Lang } from '../lib/i18n';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
+type Project = {
+  id: string; title: string; description: string; image: string; poster?: string; alt: string;
+  url?: string | null; branch: string[] | string; category: string; tags: string[]; featured?: boolean; imageBg?: string;
+  modal?: { subtitle?: string; fullDescription?: string; status?: string; statusKey?: string; features?: string[]; techStack?: string[] };
+};
+const projects = loadData<Project[]>('projects', lang);
+const LIMIT = 6;
+const branches = (p: Project) => (Array.isArray(p.branch) ? p.branch : [p.branch]).filter(Boolean);
+const FILTERS = ['all', 'development', 'data'] as const;
+const count = (f: string) => (f === 'all' ? projects.length : projects.filter((p) => branches(p).includes(f)).length);
+
+// Client-side modal data: only what the dialog shows. "<" escaped so the JSON can't close the tag.
+const modalData = projects.map((p) => ({
+  id: p.id, title: p.title, description: p.description, image: p.poster ?? p.image, alt: p.alt, url: p.url ?? null,
+  subtitle: p.modal?.subtitle ?? '', fullDescription: p.modal?.fullDescription ?? '',
+  status: p.modal?.status ?? '', statusKey: p.modal?.statusKey ?? '',
+  features: p.modal?.features ?? [], techStack: p.modal?.techStack ?? [],
+}));
+const json = JSON.stringify(modalData).replace(/</g, '\\u003c');
+---
+<BaseLayout lang={lang} page="work" title={t.meta.work.title} description={t.meta.work.description}>
+  <section id="work" class="border-t border-white/5">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16 md:py-24">
+      <div class="flex flex-col gap-6 xl:flex-row xl:items-end xl:justify-between">
+        <div class="max-w-2xl">
+          <h1 class="page-title text-3xl sm:text-4xl font-semibold tracking-tight">{t.nav.portfolio}</h1>
+          <p class="mt-2 text-neutral-400">{t.projects.heading}</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 xl:flex-nowrap" role="group" aria-label={t.nav.portfolio}>
+          {FILTERS.map((f) => (
+            <button type="button" data-filter={f} aria-pressed={f === 'all' ? 'true' : 'false'} class:list={['btn btn-chip whitespace-nowrap', { active: f === 'all' }]}>
+              {t.projects.filters[f]} ({count(f)})
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div id="projects" class="mt-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 md:gap-4">
+        {projects.map((p, i) => {
+          const isVideo = p.image.endsWith('.mp4');
+          const text = p.featured && p.modal?.fullDescription ? p.modal.fullDescription : p.description;
+          return (
+            <button
+              type="button"
+              class:list={['card group project project-card', { 'project-card-featured': p.featured }]}
+              hidden={i >= LIMIT}
+              data-branch={branches(p).join(' ')}
+              data-index={i}
+              aria-label={fmt(t.common.viewDetails, { title: p.title })}
+              aria-haspopup="dialog"
+            >
+              <div class="card-image project-card-image" style={p.imageBg ? `background-color: ${p.imageBg};` : undefined}>
+                {isVideo ? (
+                  <video muted loop playsinline preload="none" poster={p.poster} data-autoplay data-src={p.image} aria-hidden="true"></video>
+                ) : (
+                  <img loading={i < 3 ? 'eager' : 'lazy'} decoding="async" src={p.image} alt={p.alt} />
+                )}
+              </div>
+              <div class="card-overlay project-card-overlay">
+                <h3 class="card-title project-card-title">{p.title}</h3>
+                {p.featured && p.modal?.subtitle && <p class="project-card-subtitle">{p.modal.subtitle}</p>}
+                <p class="card-description project-card-description">{text}</p>
+                <div class="card-tags project-card-tags">{p.tags.map((tag) => <span class="card-tag">{tag}</span>)}</div>
+              </div>
+            </button>
+          );
+        })}
+      </div>
+
+      <div id="projects-more-wrap" class="mt-8 flex justify-center" hidden={projects.length <= LIMIT}>
+        <button id="projects-more-btn" type="button" class="btn btn-secondary btn-lg" aria-expanded="false" aria-controls="projects" data-more={t.projects.viewMore} data-less={t.projects.viewLess}>{t.projects.viewMore}</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- A11Y-06: native dialog gives focus handling, Esc and an inert background. -->
+  <dialog id="project-modal" class="modal" aria-labelledby="project-modal-title">
+    <div class="modal-header">
+      <img class="modal-image" src="data:," alt="" />
+      <button type="button" class="modal-close" aria-label={t.common.close} data-close>
+        <Icon name="x" class="w-5 h-5" />
+      </button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-title-row">
+        <h2 class="modal-title" id="project-modal-title"></h2>
+        <div class="modal-actions">
+          <a class="btn btn-primary btn-sm modal-link" href="#" target="_blank" rel="noopener">
+            <Icon name="external-link" class="w-4 h-4" />
+            <span>{t.projects.modal.viewProject}</span>
+          </a>
+        </div>
+      </div>
+      <p class="modal-subtitle"></p>
+      <span class="modal-status"></span>
+      <p class="modal-description"></p>
+      <div class="modal-features-section">
+        <h3 class="modal-section-title">{t.projects.modal.keyFeatures}</h3>
+        <ul class="modal-features"></ul>
+      </div>
+      <div class="modal-tech-section">
+        <h3 class="modal-section-title">{t.projects.modal.techStack}</h3>
+        <div class="modal-tech-stack"></div>
+      </div>
+    </div>
+  </dialog>
+  <script type="application/json" id="projects-data" set:html={json} />
+  <script type="application/json" id="status-labels" set:html={JSON.stringify({ ...t.status, unknown: t.common.statusUnknown })} />
+</BaseLayout>
+
+<script>
+  import { initProjectFilter } from '../scripts/projectFilter';
+  import { initProjectModal } from '../scripts/projectModal';
+  import { initAutoplayVideos } from '../scripts/autoplayVideos';
+
+  initProjectFilter();
+  initProjectModal();
+  initAutoplayVideos();
+</script>

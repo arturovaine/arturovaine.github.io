@@ -1,0 +1,33 @@
+---
+import { useTranslations, type Lang } from '../lib/i18n';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const features = Object.entries(t.a11y.features) as [string, [string, string]][];
+---
+<button id="a11y-toggle" type="button" aria-label={t.a11y.open} aria-haspopup="dialog" aria-expanded="false" aria-controls="a11y-panel" title={t.a11y.title}>
+  <img src="/src/assets/images/icons/accessibility-icon.png" alt="" aria-hidden="true" width="26" height="26" class="a11y-icon-img" decoding="async" />
+</button>
+<div id="a11y-panel" role="dialog" aria-modal="false" aria-labelledby="a11y-panel-title" hidden>
+  <div class="a11y-panel-head">
+    <h2 id="a11y-panel-title">{t.a11y.title}</h2>
+    <button type="button" id="a11y-close" class="a11y-close" aria-label={t.a11y.close}>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" width="18" height="18" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+    </button>
+  </div>
+  <ul class="a11y-list">
+    {features.map(([key, [label, desc]]) => (
+      <li class="a11y-row">
+        <div class="a11y-row-text">
+          <span class="a11y-row-title">{label}</span>
+          <span class="a11y-row-desc">{desc}</span>
+        </div>
+        <button type="button" role="switch" aria-checked="false" class="a11y-switch" data-key={key} aria-label={label}>
+          <span class="a11y-switch-track"><span class="a11y-switch-thumb"></span></span>
+        </button>
+      </li>
+    ))}
+  </ul>
+  <p class="a11y-note">{t.a11y.note}</p>
+</div>

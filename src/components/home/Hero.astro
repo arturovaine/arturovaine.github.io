@@ -1,0 +1,134 @@
+---
+import Icon from '../Icon.astro';
+import { pagePath, useTranslations, type Lang } from '../../lib/i18n';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const h = t.hero;
+const stack: [string, string][] = [
+  ['brain', 'LLMs & RAG'], ['code-2', 'Python'], ['file-code-2', 'Node.js'], ['layout', 'React'],
+  ['database', 'PostgreSQL'], ['database', 'MongoDB'], ['cloud', 'AWS'], ['cloud', 'GCP'], ['workflow', 'ETL Pipelines'],
+];
+---
+<section class="hero relative">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-6 pb-8 md:pt-10 md:pb-10">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-20 items-start">
+      <div class="lg:col-span-6">
+        <h1 class="hero-name">
+          <span class="hero-name-first">Arturo</span>
+          <span class="hero-name-last">Vaine</span>
+        </h1>
+        <p class="hero-role">{h.role}</p>
+        <p class="hero-paragraph hero-lead mt-8 text-xl text-neutral-300 leading-relaxed" set:html={h.paragraph1} />
+        <p class="hero-paragraph mt-5 text-base text-neutral-300 leading-relaxed" set:html={h.paragraph2} />
+        <p class="hero-paragraph mt-5 text-base text-neutral-300 leading-relaxed" set:html={h.paragraph3} />
+        <div class="hero-stats mt-9">
+          <div class="hero-stat"><div class="hero-stat-num">6+</div><div class="stat-label">{h.stats.experience}</div></div>
+          <div class="hero-stat"><div class="hero-stat-num">12</div><div class="stat-label">{h.stats.companies}</div></div>
+          <div class="hero-stat"><div class="hero-stat-num">7</div><div class="stat-label">{h.stats.acknowledgements}</div></div>
+        </div>
+      </div>
+      <div class="lg:col-span-6 hero-media-col">
+        <div class="hero-media-row">
+          <!-- Interview (MacBook): plays muted on hover, with sound on click. -->
+          <figure class="hero-media macbook-standalone" aria-label={t.common.interviewAlt}>
+            <div class="hero-macbook">
+              <video class="hero-video" poster="/src/assets/images/ozires-hero.webp" muted playsinline preload="none" width="1280" height="720" crossorigin="anonymous">
+                <source data-src="/src/assets/video/ozires-interview.mp4" type="video/mp4" />
+                <track kind="captions" src="/src/assets/video/ozires-interview-en.vtt" srclang="en" label="English" default={lang === 'en'} />
+                <track kind="captions" src="/src/assets/video/ozires-interview.vtt" srclang="pt" label="Português" default={lang === 'pt'} />
+              </video>
+              <img class="hero-screen-poster" src="/src/assets/images/ozires-hero.webp" alt={t.common.interviewAlt} />
+              <button type="button" class="hero-video-toggle" aria-label={t.common.playInterview}>
+                <Icon name="play" class="w-4 h-4" />
+              </button>
+              <!-- PERF-01: this frame is the real LCP image on desktop. -->
+              <img class="hero-macbook-frame" src="/src/assets/images/macbook-mockup.webp" alt="" width="1312" height="1199" fetchpriority="high" />
+              <a class="mb-shift-link" href={pagePath(lang, 'awards')} aria-label={t.nav.awards}>
+                <span class="mb-shift-ring" aria-hidden="true"></span>
+              </a>
+            </div>
+            <figcaption class="hero-macbook-caption">{h.macbookCaption}</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-stack">
+      {stack.map(([icon, label]) => <span class="tag"><Icon name={icon} class="w-4 h-4" /> {label}</span>)}
+      <a href="https://www.linkedin.com/in/arturovaine/" target="_blank" rel="noopener" class="btn btn-secondary btn-md"><Icon name="linkedin" class="w-4 h-4" /> LinkedIn</a>
+      <a href="https://github.com/arturovaine" target="_blank" rel="noopener" class="btn btn-secondary btn-md"><Icon name="github" class="w-4 h-4" /> GitHub</a>
+    </div>
+  </div>
+</section>
+
+<script>
+  // Hero video: muted on hover (desktop) or with sound on click. Plays the highlight
+  // segments once, then restores the poster. Captions follow the page language.
+  const fig = document.querySelector<HTMLElement>('.hero-media');
+  const video = fig?.querySelector<HTMLVideoElement>('.hero-video');
+  if (fig && video) {
+    const source = video.querySelector<HTMLSourceElement>('source[data-src]');
+    const toggle = fig.querySelector('.hero-video-toggle');
+    const SEGMENTS: [number, number][] = [[6, 16], [32, Infinity]];
+    let seg = 0;
+    let loaded = false;
+    let withSound = false;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const lang = document.documentElement.lang.startsWith('pt') ? 'pt' : 'en';
+
+    const goTo = (i: number) => {
+      seg = i;
+      try { video.currentTime = SEGMENTS[i][0]; } catch { /* not seekable yet */ }
+    };
+    const showCaptions = () => {
+      const tracks = video.textTracks;
+      let matched = false;
+      for (let i = 0; i < tracks.length; i++) {
+        const on = tracks[i].language === lang;
+        tracks[i].mode = on ? 'showing' : 'disabled';
+        matched ||= on;
+      }
+      if (!matched && tracks.length) tracks[0].mode = 'showing';
+    };
+    const ensure = () => {
+      if (loaded || !source) return;
+      source.src = source.dataset.src!;
+      video.load();
+      loaded = true;
+      video.addEventListener('loadedmetadata', () => goTo(0), { once: true });
+    };
+    const play = (sound: boolean) => {
+      ensure();
+      withSound = sound;
+      video.muted = !sound;
+      if (video.readyState >= 1) goTo(0);
+      fig.classList.add('is-playing');
+      showCaptions();
+      video.play().catch(() => {
+        if (sound) { video.muted = true; video.play().catch(() => {}); }
+      });
+    };
+    const finish = () => {
+      video.pause();
+      fig.classList.remove('is-playing');
+      withSound = false;
+      seg = 0;
+      try { if (video.readyState >= 1) video.currentTime = SEGMENTS[0][0]; } catch { /* ignore */ }
+    };
+    video.addEventListener('timeupdate', () => {
+      if (video.currentTime >= SEGMENTS[seg][1]) {
+        if (seg >= SEGMENTS.length - 1) finish();
+        else goTo(seg + 1);
+      }
+    });
+    video.addEventListener('ended', finish);
+    if (!reduce) {
+      fig.addEventListener('mouseenter', () => { if (!withSound) play(false); });
+      fig.addEventListener('mouseleave', () => { if (loaded && !withSound) finish(); });
+    }
+    toggle?.addEventListener('click', (e) => { e.preventDefault(); play(true); });
+    video.addEventListener('click', (e) => { e.preventDefault(); play(true); });
+  }
+</script>

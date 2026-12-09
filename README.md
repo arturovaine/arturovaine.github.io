@@ -1,381 +1,75 @@
-# Portfolio Website
+# Arturo Vaine — Portfolio
 
-A modern, component-based portfolio website showcasing professional experience, projects, and technical skills.
+Personal portfolio of Arturo Vaine, Software and AI Developer.
 
-## Live Site
+**Live site:** [www.arturovaine.com](https://www.arturovaine.com) · Portuguese: [www.arturovaine.com/pt/](https://www.arturovaine.com/pt/)
 
-Visit: [arturovaine.github.io](https://arturovaine.github.io)
+## Stack
 
-## Features
+- [Astro](https://astro.build) 7, static output. Every page is pre-rendered, so the HTML holds the full content.
+- Tailwind CSS 4 through `@tailwindcss/vite`, plus the site's own stylesheets in `src/styles/`.
+- A little TypeScript for interactivity: theme, filters, the project dialog, carousels and accessibility options.
+- Three.js, loaded only on the Bootstrapping page when the 3D viewer scrolls into view.
+- Icons are inlined as SVG at build time from `lucide-static`. No icon library is shipped to the browser.
+- Fonts are self-hosted (`src/assets/fonts/`), so no request goes to Google Fonts.
+- Vitest for unit tests and Playwright for end-to-end tests. GitHub Actions builds the site and publishes `dist/` to GitHub Pages.
 
-- **Component Architecture** - Modular HTML components loaded dynamically
-- **Data-Driven Rendering** - JSON data files with JavaScript renderers
-- **Responsive Design** - Optimized for all devices (desktop, tablet, mobile)
-- **Dark/Light Theme** - Toggle between themes with smooth transitions
-- **3D Model Viewer** - Interactive Three.js integration for STL model visualization
-- **Project Modal** - Detailed project information with features and tech stack
-- **Video Carousel** - Award highlights with smooth navigation
-- **Image Slider** - Pixel art collection with lazy loading
-- **Button & Card Systems** - Reusable CSS component classes
-- **Performance Optimized** - Lazy loading, skeleton placeholders, optimized assets
-- **Internationalization (i18n)** - English/Portuguese with auto-detect browser language
-- **SEO & AEO** - Structured data (JSON-LD), Open Graph, Twitter Cards, sitemap, robots.txt, hreflang
-- **PWA Ready** - Service Worker with cache strategies, Web App Manifest
-- **Modern Stack** - Vanilla JavaScript (ES6 Modules), Tailwind CSS, Lucide icons
-
-## Technologies
-
-- HTML5
-- CSS3 with Tailwind CSS
-- Vanilla JavaScript (ES6 Modules)
-- Three.js for 3D rendering
-- Lucide icons
-- Google Cloud Storage for video hosting
-
-## Architecture
-
-The site uses a component-based architecture where HTML components are loaded dynamically and data is rendered from JSON files:
-
-```javascript
-// Component loader manages sections in groups
-headerComponents: ['backdrop', 'header']
-mainComponents: ['hero', 'hero-cards', 'work', 'experience', 'awards', 'award-highlights', 'posts', 'volunteering', 'bootstrapping', 'artworks']
-footerComponents: ['footer']
-
-// Data-driven renderers
-ProjectRenderer       -> data/projects.json
-AwardRenderer         -> data/awards.json
-ExperienceRenderer    -> data/experience.json
-HeroCardRenderer      -> data/hero-cards.json
-PostRenderer          -> data/posts.json
-ArtworkRenderer       -> data/artworks.json
-VolunteeringRenderer  -> data/volunteering.json
-BootstrappingRenderer -> data/bootstrapping.json
-```
-
-## Project Structure
+## Structure
 
 ```
-arturovaine.github.io/
-├── components/              # HTML component files
-│   ├── header.html
-│   ├── footer.html
-│   ├── backdrop.html
-│   ├── hero.html
-│   ├── hero-cards.html
-│   ├── work.html
-│   ├── experience.html
-│   ├── awards.html
-│   ├── award-highlights.html
-│   └── ...
-├── data/                    # JSON data files
-│   ├── projects.json
-│   ├── awards.json
-│   ├── experience.json
-│   ├── hero-cards.json
-│   ├── posts.json
-│   ├── artworks.json
-│   ├── volunteering.json
-│   └── bootstrapping.json
-├── js/                      # JavaScript modules
-│   ├── componentLoader.js
-│   ├── main.js
-│   ├── components/
-│   │   ├── ThemeManager.js
-│   │   ├── ProjectModal.js
-│   │   ├── ModelViewer.js
-│   │   ├── ImageSlider.js
-│   │   ├── VideoCarousel.js
-│   │   └── ...
-│   └── renderers/
-│       ├── ProjectRenderer.js
-│       ├── AwardRenderer.js
-│       ├── ExperienceRenderer.js
-│       ├── HeroCardRenderer.js
-│       ├── PostRenderer.js
-│       ├── ArtworkRenderer.js
-│       ├── VolunteeringRenderer.js
-│       └── BootstrappingRenderer.js
-├── src/
-│   ├── assets/
-│   │   ├── images/
-│   │   ├── thumbs/
-│   │   └── 3d/
-│   └── data/
-│       └── pixelart-frames.json
-├── css/                     # Modular CSS files
-│   ├── theme.css            # Main entry (imports all)
-│   ├── base.css             # Variables, layout, responsive
-│   ├── buttons.css          # Button components
-│   ├── cards.css            # Card components
-│   ├── modal.css            # Modal & cookie banner
-│   └── light-theme.css      # Light theme overrides
-├── index.html
-├── metaproject.html
-├── sitemap.xml
-├── robots.txt
-├── manifest.json
-└── README.md
+src/
+  pages/            Routes. English at the root, Portuguese under pt/, plus metaproject, 404 and sw.js
+  views/            One component per page, rendered for each language (prop `lang`)
+  layouts/          BaseLayout: the single <head> (SEO, hreflang, CSP), header, footer and banners
+  components/       Header, Footer, CookieBanner, AccessibilityMenu, Icon, home/*, metaproject/*
+  scripts/          Client-side modules (bundled by Astro)
+  inline/           Scripts inlined in <head>/<body> and hashed for the CSP (theme, consent, language)
+  lib/              i18n, icons, colours, site URL
+  styles/           global.css (entry) and the theme stylesheets
+public/
+  data/             Content as JSON, EN + *-pt.json. Read at build time and also served for agents
+  src/assets/       Images, videos, CV and 3D model (URLs kept as /src/assets/...)
+  .well-known/, llms.txt, robots.txt, manifest.json, CNAME
+  *.html, bias-reflector/, teto-emergency-housing/, reports-assets/, css-pages/   Standalone pages, served as-is
+tests/
+  unit/             Vitest, importing the production modules
+  e2e/              Playwright, run against dist/
+  serve-dist.mjs    Static server for dist/ used by the e2e tests
 ```
 
-## Getting Started
+## Content
 
-### Local Development
+To change content, edit `public/data/*.json`, keeping the English file and its `-pt.json` twin in sync. Interface strings live in `public/data/translations.json`; the unit tests fail if the EN and PT keys diverge.
 
-1. Clone the repository:
-```bash
-git clone https://github.com/arturovaine/arturovaine.github.io.git
-cd arturovaine.github.io
-```
+Asset paths in the JSON must be absolute (`/src/assets/...`). Relative paths break under `/pt/`, and a test checks this too.
 
-2. Serve using a local HTTP server:
-```bash
-# Using Python 3
-python -m http.server 8000
+## Development
 
-# Using Node.js
-npx serve .
-
-# Using PHP
-php -S localhost:8000
-```
-
-3. Open `http://localhost:8000` in your browser
-
-### Important Note
-
-Components must be served via HTTP(S) - opening `index.html` directly in a browser will not work due to CORS restrictions when loading component files.
-
-## Version Management
-
-This project uses git tags for version management:
-
-- `v1.0.0` - Data-driven architecture with JSON renderers, modal system, and CSS components (Feb 2026) - Current
-- `v6` - Component-based architecture (Nov 2025)
-- `v5` - Redesign with Tailwind CSS (Nov 2025)
-- `v2` - Web Components refactor (May 2025)
-- `v1` - Initial version (March 2022)
-
-### Viewing Previous Versions
+Requires Node ≥ 22.23.4. `.nvmrc` pins 24.
 
 ```bash
-# List all versions
-git tag -l
-
-# Checkout a specific version
-git checkout v5.0
-
-# Return to current version
-git checkout main
-
-# View archive branch
-git checkout archive/v5
+npm ci
+npm run dev        # dev server
+npm test           # unit tests (Vitest)
+npm run build      # static build in dist/
+npm run test:e2e   # Playwright against dist/ (run build first)
 ```
 
-## Architecture Diagram
+The CSP is only applied in `build` (Astro limitation). Use `dist/` to check it.
 
-```
-┌─────────────────────────────────────────────────────────────────────────────┐
-│                              index.html                                     │
-│                                  │                                          │
-│                           ┌──────┴──────┐                                   │
-│                           │   main.js   │                                   │
-│                           └──────┬──────┘                                   │
-│                                  │                                          │
-│              ┌───────────────────┼───────────────────┐                      │
-│              │                   │                   │                      │
-│              ▼                   ▼                   ▼                      │
-│    ┌─────────────────┐  ┌───────────────┐  ┌─────────────────┐              │
-│    │ ComponentLoader │  │ ThemeManager  │  │    Renderers    │              │
-│    └────────┬────────┘  └───────────────┘  └────────┬────────┘              │
-│             │                                       │                       │
-│             ▼                                       ▼                       │
-│    ┌─────────────────┐                    ┌─────────────────┐               │
-│    │   components/   │                    │      data/      │               │
-│    │    *.html       │                    │     *.json      │               │
-│    └─────────────────┘                    └─────────────────┘               │
-└─────────────────────────────────────────────────────────────────────────────┘
+## Deploy
 
-┌─────────────────────────────────────────────────────────────────────────────┐
-│                           Data Flow (Renderers)                             │
-├─────────────────────────────────────────────────────────────────────────────┤
-│                                                                             │
-│   ┌──────────────┐      fetch()      ┌──────────────┐      innerHTML        │
-│   │  *Renderer   │ ───────────────►  │  data/*.json │ ───────────────►  DOM │
-│   └──────────────┘                   └──────────────┘                       │
-│                                                                             │
-│   Renderers:                         JSON Data:                             │
-│   ├── ProjectRenderer.js      ◄────► projects.json                          │
-│   ├── AwardRenderer.js        ◄────► awards.json                            │
-│   ├── ExperienceRenderer.js   ◄────► experience.json                        │
-│   ├── HeroCardRenderer.js     ◄────► hero-cards.json                        │
-│   ├── PostRenderer.js         ◄────► posts.json                             │
-│   ├── ArtworkRenderer.js      ◄────► artworks.json                          │
-│   ├── VolunteeringRenderer.js ◄────► volunteering.json                      │
-│   └── BootstrappingRenderer.js◄────► bootstrapping.json                     │
-│                                                                             │
-└─────────────────────────────────────────────────────────────────────────────┘
+The `Deploy` workflow (`.github/workflows/deploy.yml`) runs on every push to `main`. It runs the tests, builds, runs the e2e tests and publishes `dist/` to GitHub Pages. Pull requests run the same checks without publishing.
 
-┌─────────────────────────────────────────────────────────────────────────────┐
-│                         Component Loading Strategy                          │
-├─────────────────────────────────────────────────────────────────────────────┤
-│                                                                             │
-│   1. Header (immediate)     2. Critical (immediate)    3. Lazy (on scroll)  │
-│   ┌─────────────────┐       ┌─────────────────┐        ┌─────────────────┐  │
-│   │ backdrop        │       │ hero            │        │ work            │  │
-│   │ header          │       │ hero-cards      │        │ experience      │  │
-│   └─────────────────┘       └─────────────────┘        │ awards          │  │
-│                                                        │ award-highlights│  │
-│   4. Footer (after main)                               │ posts           │  │
-│   ┌─────────────────┐                                  │ volunteering    │  │
-│   │ footer          │                                  │ bootstrapping   │  │
-│   │ cookie-banner   │                                  │ artworks        │  │
-│   └─────────────────┘                                  └─────────────────┘  │
-│                                                                             │
-│   IntersectionObserver (rootMargin: 300px) triggers lazy component loading  │
-│                                                                             │
-└─────────────────────────────────────────────────────────────────────────────┘
+One-time setup on GitHub:
 
-┌─────────────────────────────────────────────────────────────────────────────┐
-│                              CSS Architecture                               │
-├─────────────────────────────────────────────────────────────────────────────┤
-│                                                                             │
-│   theme.css (entry point)                                                   │
-│       │                                                                     │
-│       ├── @import base.css        → Variables, layout, responsive           │
-│       ├── @import buttons.css     → .btn-*, .tag, .badge-status             │
-│       ├── @import cards.css       → .card, .card-image, .card-overlay       │
-│       ├── @import modal.css       → .modal, .cookie-banner-*                │
-│       └── @import light-theme.css → body.light-theme overrides              │
-│                                                                             │
-└─────────────────────────────────────────────────────────────────────────────┘
-```
+1. Settings → Pages → Build and deployment → Source: **GitHub Actions**.
+2. Settings → Pages → Custom domain: `www.arturovaine.com`, with **Enforce HTTPS** checked.
 
-## Key Components
+## Privacy
 
-### Component Loader
-Dynamically loads HTML components with lazy loading via IntersectionObserver. Components are grouped by priority: header (immediate), critical (immediate), lazy (on scroll), footer (after main).
-
-### Data Renderers
-JavaScript modules that fetch JSON data and render HTML dynamically using `.map()`. Each renderer uses IntersectionObserver with 200px rootMargin for lazy initialization.
-
-### Project Modal
-Displays detailed project information including features, tech stack, and status badges with keyboard support. Fully internationalized with EN/PT translations.
-
-### Theme Manager
-Handles dark/light theme switching with localStorage persistence and smooth transitions.
-
-### Model Viewer
-Three.js-powered STL file viewer with orbit controls and responsive rendering.
-
-### Image Slider
-Pixel art collection slider with lazy loading and skeleton placeholder.
-
-### Video Carousel
-Award highlights carousel with navigation controls and video playback.
-
-## Browser Support
-
-- Chrome (latest)
-- Firefox (latest)
-- Safari (latest)
-- Edge (latest)
-
-## Performance
-
-- Lazy loading for images and components
-- Videos hosted on Google Cloud Storage
-- Optimized WebP images with fallbacks
-- Minimal JavaScript bundle size
-
-## Deployment
-
-The site is automatically deployed to GitHub Pages from the `main` branch. Any push to main triggers a new deployment.
-
-## Roadmap
-
-### Completed
-
-#### Performance (McMaster-Carr inspired optimizations)
-- [x] Lazy loading for images and components via IntersectionObserver
-- [x] ImageSlider optimized to preload only 5 images ahead (reduced from 237 requests / 8.8 MB)
-- [x] WebP image format for optimized assets
-- [x] Component-based lazy loading with 300px rootMargin
-- [x] Skeleton placeholders for loading states
-- [x] CLS optimization with fixed aspect ratios and min-heights
-- [x] Skeleton loading for PortfolioSection and ProfileSection (CLS: 0.16 → 0.00)
-- [x] Explicit image dimensions to prevent layout shifts
-- [x] GIF thumbnails converted to MP4 (46MB → 5.5MB lp-corp, 13MB → 776KB 3d-fire)
-- [x] PNG thumbnails converted to WebP (3.5MB → 448KB uskcuritiba, etc.)
-- [x] Removed duplicate preconnect/dns-prefetch hints
-- [x] Pinned Lucide icons to version 0.469.0 (was @latest)
-
-#### Architecture
-- [x] Data-driven rendering with JSON + JavaScript renderers (8 renderers)
-- [x] Modular CSS split into 5 files (base, buttons, cards, modal, light-theme)
-- [x] Component-based HTML architecture (17 components)
-- [x] Dark/Light theme with localStorage persistence
-
-#### Features
-- [x] SEO meta tags - Open Graph for social sharing
-- [x] Cookie consent banner with GA4 integration
-- [x] Cloudflare Web Analytics + Google Analytics 4
-- [x] 3D Model Viewer (Three.js)
-- [x] Video carousel for award highlights
-- [x] Project modal with keyboard support
-- [x] Internationalization (i18n) - EN/PT with auto-detect
-- [x] Tooltips for UI buttons (theme-aware)
-
-#### SEO & AEO
-- [x] JSON-LD structured data (Person schema on index, Article schema on metaproject)
-- [x] Twitter Cards meta tags on all pages
-- [x] Open Graph meta tags on all pages
-- [x] `sitemap.xml` with hreflang annotations
-- [x] `robots.txt` with sitemap reference
-- [x] `hreflang` alternate links (EN/PT/x-default)
-- [x] Dynamic `<html lang>` attribute on language switch
-- [x] Canonical URLs on all pages
-- [x] Web App Manifest (`manifest.json`)
-- [x] Favicon with proper icon reference
-- [x] `og:image:width/height` dimensions
-- [x] `meta author` tag
-
-#### Accessibility
-- [x] Skip navigation link for screen readers
-- [x] Custom `404.html` page
-- [x] Semantic `<main>` element for main content
-- [x] `<video>` elements for animated project thumbnails (replacing GIFs)
-
-#### Performance
-- [x] Tailwind CSS build pipeline — CDN replaced with purged CSS (`npm run css`)
-- [x] PostHog deferred with `requestIdleCallback`
-- [x] Original GIF files removed from repo (~64MB freed)
-
-#### Code Quality
-- [x] Componentized `award-highlights.html` — data-driven via JSON + AwardHighlightsRenderer
-
-#### Accessibility
-- [x] Light theme contrast improved (buttons, tags, badges: `#525252` → `#404040`)
-- [x] Focus-visible outline on buttons (replaced invalid `ring` property)
-
-#### Analytics
-- [x] Web Vitals tracking (LCP, CLS, INP) via PerformanceObserver → GA4
-
-### Pending
-
-#### Performance
-- [ ] Critical CSS inline for above-the-fold content
-
-#### Code Quality
-- [ ] Componentize `hero.html` (72 lines)
+No analytics script loads before consent. Google Analytics, Microsoft Clarity and PostHog load only after "Accept", and the choice can be changed from the footer or from `/privacy.html`.
 
 ## License
 
-This project is open source and available under the MIT License.
-
-## Contact
-
-- LinkedIn: [linkedin.com/in/arturovaine](https://linkedin.com/in/arturovaine)
-- GitHub: [@arturovaine](https://github.com/arturovaine)
-- Email: arturo.vaine@gmail.com
-- Website: [arturovaine.github.io](https://arturovaine.github.io)
+Content and images © Arturo Vaine. Code may be reused with attribution.

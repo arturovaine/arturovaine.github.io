@@ -1,0 +1,37 @@
+---
+import { loadData, pagePath, useTranslations, PAGES, type Lang, type PageKey } from '../../lib/i18n';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+type Card = { id: keyof typeof t.heroCards; image: string; href: string };
+const cards = loadData<Card[]>('hero-cards', lang);
+
+const pageFor = (href: string): string => {
+  const key = (Object.keys(PAGES) as PageKey[]).find((k) => PAGES[k] === '/' + href.replace(/^\.?\//, ''));
+  return key ? pagePath(lang, key) : href;
+};
+// PERF-04: responsive variants exist for the heaviest card.
+const srcset = (src: string) =>
+  src.endsWith('2nd-herocard.webp') ? `${src.replace('.webp', '-480.webp')} 480w, ${src} 800w` : undefined;
+---
+<section class="border-t border-white/5" aria-label={t.heroCards.software.label + ', ' + t.heroCards.hardware.label + ', ' + t.heroCards.volunteering.label}>
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16">
+    <div id="hero-cards-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      {cards.map((card) => {
+        const c = t.heroCards[card.id];
+        return (
+          <a href={pageFor(card.href)} class="card group">
+            <div class="card-image aspect-[3/4]">
+              <img loading="lazy" decoding="async" src={card.image} srcset={srcset(card.image)} sizes={srcset(card.image) ? '(min-width: 768px) 33vw, 100vw' : undefined} alt={c.title} />
+            </div>
+            <div class="card-overlay">
+              <h3 class="card-title">{c.label}</h3>
+              <p class="card-description">{c.description}</p>
+            </div>
+          </a>
+        );
+      })}
+    </div>
+  </div>
+</section>

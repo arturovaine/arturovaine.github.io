@@ -1,0 +1,28 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/home/Hero.astro';
+import LogoCarousel from '../components/home/LogoCarousel.astro';
+import HeroCards from '../components/home/HeroCards.astro';
+import { useTranslations, type Lang } from '../lib/i18n';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+<BaseLayout lang={lang} page="home" title={t.meta.home.title} description={t.meta.home.description}>
+  <Hero lang={lang} />
+  <LogoCarousel lang={lang} />
+  <section class="home-cta border-t border-white/5" aria-labelledby="cta-title">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-20 md:py-28 text-center">
+      <p class="section-eyebrow">{t.cta.eyebrow}</p>
+      <h2 class="home-cta-title" id="cta-title">{t.cta.title}</h2>
+      <p class="home-cta-sub">{t.cta.sub}</p>
+      <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
+        <a href="mailto:arturo.vaine@gmail.com" class="btn btn-primary btn-lg">{t.cta.emailMe}</a>
+        <a href="https://www.linkedin.com/in/arturovaine/" target="_blank" rel="noopener" class="btn btn-secondary btn-lg">LinkedIn</a>
+        <a href="https://github.com/arturovaine" target="_blank" rel="noopener" class="btn btn-secondary btn-lg">GitHub</a>
+      </div>
+    </div>
+  </section>
+  <HeroCards lang={lang} />
+</BaseLayout>

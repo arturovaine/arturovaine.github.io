@@ -1,0 +1,12 @@
+---
+import { iconSvg } from '../lib/icons';
+
+interface Props {
+  name: string;
+  class?: string;
+  /** Accessible label; omit for decorative icons. */
+  label?: string;
+}
+const { name, class: cls = 'w-4 h-4', label } = Astro.props;
+---
+<Fragment set:html={iconSvg(name, cls, label)} />

@@ -1,0 +1,119 @@
+/* Styles for the Astro rewrite (new markup that the old stylesheets didn't cover). */
+
+/* Theme toggle: both icons are in the markup; CSS shows the right one (no JS icon swap). */
+#themeToggle .icon-sun { display: none; }
+#themeToggle .icon-moon { display: inline; }
+body.light-theme #themeToggle .icon-sun { display: inline; }
+body.light-theme #themeToggle .icon-moon { display: none; }
+
+/* Mobile menu icon swap. */
+#menuBtn .icon-close { display: none; }
+#menuBtn[aria-expanded="true"] .icon-open { display: none; }
+#menuBtn[aria-expanded="true"] .icon-close { display: inline; }
+
+/* Language toggles are links now (EN / PT text, A11Y-08). */
+
+
+/* ---- Project modal as a native <dialog> (A11Y-06) ----------------------- */
+dialog.modal {
+  position: fixed;
+  /* centre in the viewport (modal.css positions .modal with top/left 50%) */
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  margin: auto;
+  height: fit-content;
+  transform: scale(0.95);
+  padding: 0;
+  color: inherit;
+}
+dialog.modal[open] { opacity: 1; visibility: visible; }
+dialog.modal.active { transform: scale(1); }
+dialog.modal::backdrop {
+  background-color: rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(4px);
+}
+body.modal-open { overflow: hidden; }
+
+/* BUG-04: statuses that had no style in any language. */
+.modal-status.live {
+  background-color: rgba(16, 185, 129, 0.1);
+  color: #10b981;
+  border: 1px solid rgba(16, 185, 129, 0.3);
+}
+.modal-status.experiment {
+  background-color: rgba(168, 85, 247, 0.1);
+  color: #a855f7;
+  border: 1px solid rgba(168, 85, 247, 0.3);
+}
+.modal-status.unknown { color: var(--soft, #a3a3a3); border: 1px solid var(--line, rgba(255,255,255,.12)); }
+
+/* Project cards: keyboard focus ring (cards are <button>s now). */
+.project-card { text-align: left; width: 100%; font: inherit; color: inherit; }
+.project-card:focus-visible { outline: 2px solid var(--accent, #e0a44a); outline-offset: 3px; }
+.project-card video,
+.project-card img { width: 100%; height: 100%; object-fit: cover; }
+
+/* ---- Pixel art (PERF-05, A11Y-11) ---------------------------------------- */
+.pixel-stage { position: relative; }
+.pixel-frame { image-rendering: pixelated; }
+.pixel-toggle {
+  position: absolute;
+  right: 0.5rem;
+  bottom: 0.5rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border: 1px solid var(--line, rgba(255,255,255,.12));
+  background: var(--surface, rgba(0,0,0,.4));
+  color: var(--ink-strong, #fff);
+  cursor: pointer;
+}
+.pixel-toggle .icon-play { display: none; }
+.pixel-toggle[aria-pressed="true"] .icon-play { display: inline; }
+.pixel-toggle[aria-pressed="true"] .icon-pause { display: none; }
+
+/* ---- Cookie banner (A11Y-02: clear of the accessibility button on mobile) - */
+.cookie-banner-inner a { text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---- Footer extras -------------------------------------------------------- */
+.footer-cookie-btn {
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+/* ---- Simple text pages (privacy, 404) ------------------------------------- */
+.prose-page { max-width: 46rem; }
+.prose-page h1 { font-family: var(--font-display); font-size: clamp(2rem, 5vw, 3rem); line-height: 1.1; color: var(--ink-strong); }
+.prose-page h2 { font-size: 1.125rem; font-weight: 600; margin-top: 2.5rem; color: var(--ink-strong); }
+.prose-page p, .prose-page li { margin-top: 0.75rem; line-height: 1.7; }
+.prose-page ul { list-style: disc; padding-left: 1.25rem; }
+.prose-page strong { color: var(--ink-strong); }
+
+/* Video thumbnails paused until visible (PERF-11). */
+video[data-autoplay] { background: var(--surface-2, #111); }
+
+/* SEO-02: each subpage's main title is now an <h1>; keep the look of the old <h2>. */
+body.brutalist h1.page-title {
+  color: var(--ink-strong) !important;
+  font-family: var(--font-display) !important;
+  font-weight: 400 !important;
+  letter-spacing: -0.015em;
+}
+
+/* Headings promoted to <h2> for a correct outline (h1 > h2) but styled like the
+   old <h3> card titles, not like section headings. */
+body.brutalist section h2.h-plain {
+  font-family: var(--font-body) !important;
+  font-weight: 600 !important;
+}
+
+/* Long highlighted phrases ("spreadsheet-based and legacy workflows") overflowed the
+   card at 375px because the marker never wraps; allow it on narrow screens. */
+@media (max-width: 480px) {
+  body.brutalist .exp-hl { white-space: normal; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+}

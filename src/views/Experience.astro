@@ -1,0 +1,88 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import { loadData, useTranslations, type Lang } from '../lib/i18n';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+type Exp = { id: string; period: string; location: string; title: string; description: string | string[]; logo?: string };
+const items = loadData<Exp[]>('experience', lang);
+
+// Highlights the company name (after "at" / "na" / "no") as a marker chip; keeps a
+// trailing work-type tag (e.g. "· Contract") outside the chip.
+function splitTitle(title: string): { head: string; company: string; suffix: string } | null {
+  const seps = lang === 'pt' ? [' no ', ' na '] : [' at '];
+  let at = -1;
+  let sep = '';
+  for (const s of seps) {
+    const i = title.lastIndexOf(s);
+    if (i > at) { at = i; sep = s; }
+  }
+  if (at === -1) return null;
+  let company = title.slice(at + sep.length);
+  let suffix = '';
+  const dot = company.indexOf(' · ');
+  if (dot !== -1) { suffix = company.slice(dot); company = company.slice(0, dot); }
+  return { head: title.slice(0, at + sep.length), company, suffix };
+}
+---
+<BaseLayout lang={lang} page="experience" title={t.meta.experience.title} description={t.meta.experience.description}>
+  <section id="experience" class="border-t border-white/5">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16 md:py-24">
+      <h1 class="page-title text-3xl sm:text-4xl font-semibold tracking-tight">{t.sections.experience.title}</h1>
+      <div class="mt-8 grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <div class="lg:col-span-2 min-w-0">
+          <ol id="experience-timeline" class="relative border-l border-white/10">
+            {items.map((exp, i) => {
+              const parts = splitTitle(exp.title);
+              return (
+                <li class:list={['ml-6', { 'mb-10': i < items.length - 1 }]}>
+                  <span class="absolute -left-[7px] mt-1.5 h-3.5 w-3.5 rounded-full bg-white" aria-hidden="true"></span>
+                  <div class="border border-white/10 bg-neutral-900/60 p-4">
+                    <div class="flex gap-4">
+                      {exp.logo
+                        ? <img src={exp.logo} alt="" width="48" height="48" loading="lazy" decoding="async" class="w-12 h-12 rounded-full object-cover border border-white/10 flex-shrink-0" />
+                        : <div class="w-12 h-12 flex-shrink-0" aria-hidden="true"></div>}
+                      <div class="flex-1 min-w-0">
+                        <div class="flex items-center justify-between flex-wrap gap-2">
+                          <h2 class="h-plain text-lg font-semibold tracking-tight exp-title">
+                            {parts ? <>{parts.head}<span class="exp-company">{parts.company}</span>{parts.suffix}</> : exp.title}
+                          </h2>
+                          <div class="text-sm text-neutral-300">{exp.location}</div>
+                        </div>
+                        <div class="text-sm text-neutral-400 mt-1">{exp.period}</div>
+                        {Array.isArray(exp.description) ? (
+                          <ul class="mt-2 space-y-1">
+                            {exp.description.map((d) => (
+                              <li class="flex items-start gap-2 text-sm text-neutral-400">
+                                <span class="text-neutral-500 mt-1" aria-hidden="true">•</span>
+                                <span set:html={d} />
+                              </li>
+                            ))}
+                          </ul>
+                        ) : <p class="mt-2 text-sm text-neutral-400" set:html={exp.description} />}
+                      </div>
+                    </div>
+                  </div>
+                </li>
+              );
+            })}
+          </ol>
+        </div>
+        <div class="lg:col-span-1">
+          <div class="border border-white/10 bg-neutral-900/60 p-5">
+            <div class="flex items-center gap-2 text-sm text-neutral-300">
+              <Icon name="trophy" class="w-4 h-4" /> {t.sections.experience.highlights.title}
+            </div>
+            <ul class="mt-4 space-y-3 text-sm text-neutral-400">
+              {t.sections.experience.highlights.items.map((item) => (
+                <li class="flex items-start gap-2"><Icon name="check-circle-2" class="w-4 h-4 mt-0.5 text-emerald-400 flex-shrink-0" /> {item}</li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

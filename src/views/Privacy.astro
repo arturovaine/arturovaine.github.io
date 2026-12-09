@@ -1,0 +1,41 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { useTranslations, type Lang } from '../lib/i18n';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const p = t.privacy;
+---
+<BaseLayout lang={lang} page="privacy" title={t.meta.privacy.title} description={t.meta.privacy.description}>
+  <section class="border-t border-white/5">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16 md:py-24">
+      <article class="prose-page">
+        <h1>{p.title}</h1>
+        <p>{p.intro}</p>
+        <h2>{p.toolsTitle}</h2>
+        <ul>
+          {p.tools.map(([name, what]) => <li><strong>{name}</strong> — {what}</li>)}
+        </ul>
+        <h2>{p.alwaysTitle}</h2>
+        <p>{p.always}</p>
+        <h2>{p.changeTitle}</h2>
+        <p>{p.change}</p>
+        <p>
+          <button type="button" id="reset-consent" class="btn btn-secondary btn-md" data-done={p.resetDone}>{p.reset}</button>
+          <span id="reset-status" role="status" class="ml-3 text-sm"></span>
+        </p>
+        <p>{p.contact}</p>
+      </article>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const btn = document.getElementById('reset-consent');
+  const status = document.getElementById('reset-status');
+  btn?.addEventListener('click', () => {
+    try { localStorage.removeItem('cookieConsent'); } catch { /* ignore */ }
+    if (status) status.textContent = btn.dataset.done || '';
+  });
+</script>

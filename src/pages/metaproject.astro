@@ -1,0 +1,70 @@
+---
+// The "Metaproject" deep dive (English only). Its sections are kept as HTML
+// fragments and inlined at build time, icons included.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import { iconize } from '../lib/icons';
+import { perfTemplates } from '../scripts/perfTemplates/index.js';
+import architecture from '../components/metaproject/architecture.html?raw';
+import techstack from '../components/metaproject/techstack.html?raw';
+import performance from '../components/metaproject/performance.html?raw';
+
+const sections = [
+  architecture,
+  techstack.replace(/<div id="performance-placeholder"[^>]*><\/div>/, performance),
+].map(iconize);
+const templates = Object.entries(perfTemplates as Record<string, string>).map(([key, html]) => ({ key, html: iconize(html) }));
+const description = 'A deep dive into the architecture, tech stack, and evolution of this portfolio website.';
+const anchors = [
+  ['#architecture', 'Architecture'],
+  ['#diagrams', 'Diagrams'],
+  ['#tech-stack', 'Tech Stack'],
+  ['#performance', 'Performance'],
+];
+---
+<BaseLayout
+  lang="en"
+  path="/metaproject.html"
+  title="Metaproject — Arturo Vaine"
+  description={description}
+  image="/src/assets/images/metaproject.webp"
+  jsonLd={{
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: 'Metaproject — Arturo Vaine',
+    description,
+    image: 'https://www.arturovaine.com/src/assets/images/metaproject.webp',
+    author: { '@type': 'Person', name: 'Arturo Vaine', url: 'https://www.arturovaine.com/' },
+    mainEntityOfPage: 'https://www.arturovaine.com/metaproject.html',
+  }}
+>
+  <nav class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-8 flex flex-wrap gap-1" aria-label="Metaproject sections" id="metaproject-nav">
+    {anchors.map(([href, label]) => <a href={href} class="btn btn-ghost btn-md text-neutral-400 transition-colors">{label}</a>)}
+  </nav>
+  <section class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12">
+    <div class="max-w-3xl">
+      <h1 class="page-title text-4xl sm:text-5xl font-semibold tracking-tight">Metaproject</h1>
+      <p class="mt-4 text-xl text-neutral-400">The portfolio itself is a project. A deep dive into its architecture, technology choices, and evolution.</p>
+    </div>
+  </section>
+  {sections.map((html) => <Fragment set:html={html} />)}
+  <section class="border-t border-white/5">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16 text-center">
+      <h2 class="text-2xl font-semibold">Explore the source</h2>
+      <p class="mt-2 text-neutral-400">The entire codebase is open source and available on GitHub.</p>
+      <div class="mt-6">
+        <a href="https://github.com/arturovaine/arturovaine.github.io" target="_blank" rel="noopener noreferrer" class="group inline-flex items-center gap-2 px-6 py-3 rounded-full border border-white/10 bg-white/5 text-neutral-200 hover:bg-white hover:text-neutral-900 hover:border-white transition-all duration-200">
+          <Icon name="github" class="w-5 h-5" />
+          <span>View on GitHub</span>
+          <Icon name="arrow-up-right" class="w-4 h-4 opacity-50 group-hover:opacity-100 transition-opacity" />
+        </a>
+      </div>
+    </div>
+  </section>
+  {templates.map((tpl) => <template data-perf-tpl={tpl.key} set:html={tpl.html} />)}
+</BaseLayout>
+
+<script>
+  import { initMetaproject } from '../scripts/metaproject';
+  initMetaproject();
+</script>
