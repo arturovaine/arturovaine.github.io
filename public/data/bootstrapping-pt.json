@@ -7,7 +7,7 @@
       "id": "bionic-hand",
       "title": "Mão Biônica 3D",
       "subtitle": "Design conceitual para modelo de prótese de membro superior (TRL-5)",
-      "heroImage": "./src/assets/images/prosthesis-project.webp",
+      "heroImage": "/src/assets/images/prosthesis-project.webp",
       "heroImageAlt": "Apresentação da equipe do projeto de prótese",
       "background": [
         "Este design conceitual representa uma prótese de membro superior desenvolvida durante um projeto de pesquisa focado em criar soluções acessíveis impressas em 3D para pessoas com deficiência.",
@@ -46,13 +46,13 @@
       ],
       "media": [
         {
-          "image": "./src/assets/images/dose-device.jpg",
+          "image": "/src/assets/images/dose-device.jpg",
           "alt": "Dispositivo de auxílio para manuseio de medicamentos para deficientes visuais",
           "caption": "Protótipo do dispositivo assistivo",
           "captionIcon": "accessibility"
         },
         {
-          "image": "./src/assets/images/dose-device-press-release.jpg",
+          "image": "/src/assets/images/dose-device-press-release.jpg",
           "alt": "Cobertura de imprensa do dispositivo de auxílio para medicamentos",
           "caption": "Cobertura na mídia",
           "captionIcon": "newspaper"

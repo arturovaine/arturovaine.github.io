@@ -9,7 +9,7 @@
       "Deployment of <mark class='exp-hl'>ETL pipelines</mark> and <mark class='exp-hl'>RAG system</mark> to consolidate reports and enable querying of Knowledge Base",
       "Management of <mark class='exp-hl'>Google Admin Workspace</mark> console to support all sort of team members needs"
     ],
-    "logo": "./src/assets/icons/instituto_meros_do_brasil_logo.jpeg",
+    "logo": "/src/assets/icons/instituto_meros_do_brasil_logo.jpeg",
     "current": true
   },
   {
@@ -22,7 +22,7 @@
       "Migrated <mark class='exp-hl'>spreadsheet-based and legacy workflows</mark> into a maintainable web application",
       "Translated existing <mark class='exp-hl'>business rules</mark> and operational processes into application logic"
     ],
-    "logo": "./src/assets/icons/colorado_industrial_packaging_logo.jpeg"
+    "logo": "/src/assets/icons/colorado_industrial_packaging_logo.jpeg"
   },
   {
     "id": "main-street-ai",
@@ -37,7 +37,7 @@
       "Developed <mark class='exp-hl'>pricing tool</mark> for retail client (<mark class='exp-hl'>Apify</mark> integration) improving vendor assertiveness",
       "Deployed <mark class='exp-hl'>ops assistant</mark> for C-level executive: inbox-triage agent and daily ops-reporting"
     ],
-    "logo": "./src/assets/icons/main_street_ai_advisors_logo.jpeg"
+    "logo": "/src/assets/icons/main_street_ai_advisors_logo.jpeg"
   },
   {
     "id": "nilg-ai",
@@ -49,7 +49,7 @@
       "Achieved relevant <mark class='exp-hl'>time savings</mark> by automating docs processing with <mark class='exp-hl'>ETLs</mark> and <mark class='exp-hl'>vision-language models</mark>",
       "Developed <mark class='exp-hl'>RAG agents</mark> and chatbots (front-end <mark class='exp-hl'>React</mark>) for multiple industries, including tourism and healthcare"
     ],
-    "logo": "./src/assets/icons/nilg_ai_logo.jpeg"
+    "logo": "/src/assets/icons/nilg_ai_logo.jpeg"
   },
   {
     "id": "litboat",
@@ -61,7 +61,7 @@
       "Integration of data pipelines and Analytics, <mark class='exp-hl'>GCP</mark> (Buckets, Postgres, BigQuery), <mark class='exp-hl'>Retool</mark> and <mark class='exp-hl'>Metabase</mark>",
       "Building dataviz on <mark class='exp-hl'>Metabase</mark> to provide strategic <mark class='exp-hl'>KPIs</mark> for <mark class='exp-hl'>thousands of clients</mark> (restaurants)"
     ],
-    "logo": "./src/assets/icons/stealth_startup_51_logo.jpeg"
+    "logo": "/src/assets/icons/stealth_startup_51_logo.jpeg"
   },
   {
     "id": "rise-layers",
@@ -73,7 +73,7 @@
       "Developed integration and applications: portfolio management, broadcast messages, etc. (<mark class='exp-hl'>NoSQL</mark>, <mark class='exp-hl'>Firebase</mark>)",
       "Deployed <mark class='exp-hl'>ETLs</mark> for: CRM sync, portfolio enrichment, data analysis - <mark class='exp-hl'>RFM matrix</mark>, <mark class='exp-hl'>ABC curve</mark>, etc. (<mark class='exp-hl'>Python</mark>)"
     ],
-    "logo": "./src/assets/icons/riselayers_logo.jpeg"
+    "logo": "/src/assets/icons/riselayers_logo.jpeg"
   },
   {
     "id": "supercampo",
@@ -87,7 +87,7 @@
       "Deployment of workflows for integration of <mark class='exp-hl'>180k+ SKUs</mark>, <mark class='exp-hl'>80k+ customers</mark>, and other multiple data",
       "Gathered requirements and integrated <mark class='exp-hl'>ERP systems (12 businesses)</mark> and <mark class='exp-hl'>VTEX</mark> ecommerce APIs"
     ],
-    "logo": "./src/assets/icons/supercampo_sa_logo.jpeg"
+    "logo": "/src/assets/icons/supercampo_sa_logo.jpeg"
   },
   {
     "id": "brg",
@@ -99,7 +99,7 @@
       "Refactored and modernized legacy <mark class='exp-hl'>Express.js</mark> codebase into a <mark class='exp-hl'>multi-layer REST API</mark>",
       "Documented APIs using <mark class='exp-hl'>OpenAPI</mark> notation, <mark class='exp-hl'>Swagger</mark> and markdown docs"
     ],
-    "logo": "./src/assets/icons/brggeradores_logo.jpeg"
+    "logo": "/src/assets/icons/brggeradores_logo.jpeg"
   },
   {
     "id": "simepar",
@@ -112,7 +112,7 @@
       "Delivered data analysis process to check inconsistencies and generate <mark class='exp-hl'>~900 reports</mark> (<mark class='exp-hl'>Python-Pandas</mark>)",
       "Designed <mark class='exp-hl'>PowerBI</mark> decision tool for monitoring KPIs: team's productivity, deliverables and scheduling"
     ],
-    "logo": "./src/assets/icons/simeparpr_logo.jpeg",
+    "logo": "/src/assets/icons/simeparpr_logo.jpeg",
     "last": true
   }
 ]

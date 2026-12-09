@@ -9,7 +9,7 @@
       "Deploy de <mark class='exp-hl'>pipelines ETL</mark> e <mark class='exp-hl'>sistema RAG</mark> para consolidar relatórios e permitir consultas à Base de Conhecimento",
       "Gerenciamento do console <mark class='exp-hl'>Google Admin Workspace</mark> para suportar todas as necessidades dos membros da equipe"
     ],
-    "logo": "./src/assets/icons/instituto_meros_do_brasil_logo.jpeg",
+    "logo": "/src/assets/icons/instituto_meros_do_brasil_logo.jpeg",
     "current": true
   },
   {
@@ -22,7 +22,7 @@
       "Migração de <mark class='exp-hl'>fluxos baseados em planilhas e legados</mark> para uma aplicação web sustentável",
       "Tradução de <mark class='exp-hl'>regras de negócio</mark> e processos operacionais existentes em lógica de aplicação"
     ],
-    "logo": "./src/assets/icons/colorado_industrial_packaging_logo.jpeg"
+    "logo": "/src/assets/icons/colorado_industrial_packaging_logo.jpeg"
   },
   {
     "id": "main-street-ai",
@@ -37,7 +37,7 @@
       "Desenvolvimento de <mark class='exp-hl'>ferramenta de precificação</mark> para cliente de varejo (integração <mark class='exp-hl'>Apify</mark>) melhorando assertividade de fornecedores",
       "Deploy de <mark class='exp-hl'>assistente de operações</mark> para executivo C-level: agente de triagem de inbox e relatórios diários"
     ],
-    "logo": "./src/assets/icons/main_street_ai_advisors_logo.jpeg"
+    "logo": "/src/assets/icons/main_street_ai_advisors_logo.jpeg"
   },
   {
     "id": "nilg-ai",
@@ -49,7 +49,7 @@
       "<mark class='exp-hl'>Economia relevante de tempo</mark> ao automatizar processamento de docs com <mark class='exp-hl'>ETLs</mark> e <mark class='exp-hl'>modelos de visão-linguagem</mark>",
       "Desenvolvimento de <mark class='exp-hl'>agentes RAG</mark> e chatbots (front-end <mark class='exp-hl'>React</mark>) para múltiplas indústrias, incluindo turismo e saúde"
     ],
-    "logo": "./src/assets/icons/nilg_ai_logo.jpeg"
+    "logo": "/src/assets/icons/nilg_ai_logo.jpeg"
   },
   {
     "id": "litboat",
@@ -61,7 +61,7 @@
       "Integração de pipelines de dados e Analytics, <mark class='exp-hl'>GCP</mark> (Buckets, Postgres, BigQuery), <mark class='exp-hl'>Retool</mark> e <mark class='exp-hl'>Metabase</mark>",
       "Construção de dataviz no <mark class='exp-hl'>Metabase</mark> para fornecer <mark class='exp-hl'>KPIs estratégicos</mark> para <mark class='exp-hl'>milhares de clientes</mark> (restaurantes)"
     ],
-    "logo": "./src/assets/icons/stealth_startup_51_logo.jpeg"
+    "logo": "/src/assets/icons/stealth_startup_51_logo.jpeg"
   },
   {
     "id": "rise-layers",
@@ -73,7 +73,7 @@
       "Desenvolvimento de integrações e aplicações: gestão de portfólio, mensagens broadcast, etc. (<mark class='exp-hl'>NoSQL</mark>, <mark class='exp-hl'>Firebase</mark>)",
       "Deploy de <mark class='exp-hl'>ETLs</mark> para: sincronização CRM, enriquecimento de portfólio, análise de dados - <mark class='exp-hl'>matriz RFM</mark>, <mark class='exp-hl'>curva ABC</mark>, etc. (<mark class='exp-hl'>Python</mark>)"
     ],
-    "logo": "./src/assets/icons/riselayers_logo.jpeg"
+    "logo": "/src/assets/icons/riselayers_logo.jpeg"
   },
   {
     "id": "supercampo",
@@ -87,7 +87,7 @@
       "Deploy de workflows para integração de <mark class='exp-hl'>180k+ SKUs</mark>, <mark class='exp-hl'>80k+ clientes</mark> e outros múltiplos dados",
       "Levantamento de requisitos e integração de <mark class='exp-hl'>sistemas ERP (12 negócios)</mark> e APIs de e-commerce <mark class='exp-hl'>VTEX</mark>"
     ],
-    "logo": "./src/assets/icons/supercampo_sa_logo.jpeg"
+    "logo": "/src/assets/icons/supercampo_sa_logo.jpeg"
   },
   {
     "id": "brg",
@@ -99,7 +99,7 @@
       "Refatoração e modernização de codebase legado <mark class='exp-hl'>Express.js</mark> para <mark class='exp-hl'>REST API de arquitetura multi-camada</mark>",
       "Documentação de APIs usando notação <mark class='exp-hl'>OpenAPI</mark>, <mark class='exp-hl'>Swagger</mark> e docs markdown"
     ],
-    "logo": "./src/assets/icons/brggeradores_logo.jpeg"
+    "logo": "/src/assets/icons/brggeradores_logo.jpeg"
   },
   {
     "id": "simepar",
@@ -112,7 +112,7 @@
       "Entrega de processo de análise de dados para checar inconsistências e gerar <mark class='exp-hl'>~900 relatórios</mark> (<mark class='exp-hl'>Python-Pandas</mark>)",
       "Design de ferramenta de decisão <mark class='exp-hl'>PowerBI</mark> para monitorar KPIs: produtividade da equipe, entregas e agendamentos"
     ],
-    "logo": "./src/assets/icons/simeparpr_logo.jpeg",
+    "logo": "/src/assets/icons/simeparpr_logo.jpeg",
     "last": true
   }
 ]
