@@ -50,6 +50,26 @@
         "caption": "Volunteer team building homes",
         "captionIcon": "users"
       }
+    ],
+    "documents": [
+      {
+        "image": "/src/assets/images/teto-certificados/2015-construcao-e-eco.webp",
+        "caption": "May 2015 house build and ECO – Escutando Comunidades (June 2015), 40 hours each; regular volunteer since August 2014",
+        "alt": "TETO certificate of volunteer participation, issued in Curitiba on 3 October 2015; ID numbers redacted",
+        "redacted": true
+      },
+      {
+        "image": "/src/assets/images/teto-certificados/2015-coleta.webp",
+        "caption": "COLETA 2015 fundraising event, 22–23 May 2015, 18 hours",
+        "alt": "TETO certificate of volunteer participation in COLETA 2015; ID numbers redacted",
+        "redacted": true
+      },
+      {
+        "image": "/src/assets/images/teto-certificados/2017-construcao.webp",
+        "caption": "Emergency housing construction, 14–16 April 2017, 64 hours",
+        "alt": "TETO certificate of volunteer participation, issued in Curitiba on 27 June 2017; ID numbers redacted",
+        "redacted": true
+      }
     ]
   },
   {

@@ -1,0 +1,72 @@
+---
+// Button + native <dialog> listing certificate images (Volunteering, Awards).
+import Icon from './Icon.astro';
+import { fmt, useTranslations, type Lang } from '../lib/i18n';
+
+export type Doc = { image: string; caption: string; alt: string; width?: number; height?: number; redacted?: boolean };
+interface Props {
+  lang: Lang;
+  id: string;
+  title: string;
+  docs: Doc[];
+  /** Compact variant for small cards: icon + short label. */
+  compact?: boolean;
+}
+const { lang, id, title, docs, compact = false } = Astro.props;
+const t = useTranslations(lang);
+const redacted = docs.some((d) => d.redacted);
+const label = docs.length === 1 ? t.common.viewCertificate : fmt(t.common.viewCertificates, { n: docs.length });
+---
+<button
+  type="button"
+  class:list={[
+    'inline-flex items-center gap-2 rounded-md border border-white/10 bg-white/[0.02] text-neutral-200 hover:bg-white/[0.05]',
+    compact ? 'px-2.5 py-1.5 text-xs' : 'px-3 py-2 text-sm',
+  ]}
+  data-open-docs={`docs-${id}`}
+  aria-haspopup="dialog"
+>
+  <Icon name="file-text" class={compact ? 'w-3.5 h-3.5' : 'w-4 h-4'} /> {label}
+</button>
+<dialog id={`docs-${id}`} class="modal docs-modal" aria-labelledby={`docs-${id}-title`}>
+  <div class="docs-modal-head">
+    <div>
+      <h2 id={`docs-${id}-title`} class="h-plain text-lg font-semibold tracking-tight">{fmt(t.common.certificatesTitle, { name: title })}</h2>
+      {redacted && <p class="text-xs text-neutral-400 mt-1">{t.common.certificatesNote}</p>}
+    </div>
+    <button type="button" class="modal-close docs-close" aria-label={t.common.close} data-close>
+      <Icon name="x" class="w-5 h-5" />
+    </button>
+  </div>
+  <div class="docs-modal-body">
+    {docs.map((doc) => (
+      <figure>
+        <img src={doc.image} alt={doc.alt} width={doc.width ?? 1000} height={doc.height ?? 1414} loading="lazy" decoding="async" />
+        <figcaption>{doc.caption}</figcaption>
+      </figure>
+    ))}
+  </div>
+</dialog>
+
+<script>
+  // Open from its button; close on Esc, the close button or a backdrop click;
+  // focus returns to the opener. Bundled once, wires every instance on the page.
+  document.querySelectorAll<HTMLButtonElement>('[data-open-docs]').forEach((btn) => {
+    const dialog = document.getElementById(btn.dataset.openDocs!) as HTMLDialogElement | null;
+    if (!dialog || dialog.dataset.wired) return;
+    dialog.dataset.wired = '1';
+    btn.addEventListener('click', () => {
+      dialog.showModal();
+      document.body.classList.add('modal-open');
+      requestAnimationFrame(() => dialog.classList.add('active'));
+    });
+    dialog.addEventListener('click', (e) => {
+      if (e.target === dialog || (e.target as Element).closest('[data-close]')) dialog.close();
+    });
+    dialog.addEventListener('close', () => {
+      dialog.classList.remove('active');
+      document.body.classList.remove('modal-open');
+      btn.focus();
+    });
+  });
+</script>

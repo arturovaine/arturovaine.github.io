@@ -50,6 +50,26 @@
         "caption": "Equipe de voluntários construindo casas",
         "captionIcon": "users"
       }
+    ],
+    "documents": [
+      {
+        "image": "/src/assets/images/teto-certificados/2015-construcao-e-eco.webp",
+        "caption": "Construção de maio de 2015 e ECO – Escutando Comunidades (junho de 2015), 40 horas cada; voluntário fixo desde agosto de 2014",
+        "alt": "Certificado de participação voluntária da TETO, emitido em Curitiba em 3 de outubro de 2015; números de documento ocultados",
+        "redacted": true
+      },
+      {
+        "image": "/src/assets/images/teto-certificados/2015-coleta.webp",
+        "caption": "Evento COLETA 2015, 22 e 23 de maio de 2015, 18 horas",
+        "alt": "Certificado de participação voluntária da TETO no COLETA 2015; números de documento ocultados",
+        "redacted": true
+      },
+      {
+        "image": "/src/assets/images/teto-certificados/2017-construcao.webp",
+        "caption": "Construção de moradias de emergência, 14 a 16 de abril de 2017, 64 horas",
+        "alt": "Certificado de participação voluntária da TETO, emitido em Curitiba em 27 de junho de 2017; números de documento ocultados",
+        "redacted": true
+      }
     ]
   },
   {
