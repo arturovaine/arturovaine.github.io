@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html lang="en"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
 <title>Gold Ring Engraver</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -77,12 +77,26 @@ input[type=range]{grid-column:1/-1;width:100%;accent-color:var(--gold);margin:0}
 }
 @media (prefers-reduced-motion: reduce){ .chip,.tone{transition:none} }
 </style>
+<meta name="description" content="Interactive 3D gold ring configurator: set the band size, thickness, width and gold colour, and preview an engraving inside the band in a choice of fonts.">
+<link rel="canonical" href="https://www.arturovaine.com/gold-ring-engraver.html">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Arturo Vaine">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Gold Ring Engraver">
+<meta property="og:description" content="Interactive 3D gold ring configurator: set the band size, thickness, width and gold colour, and preview an engraving inside the band in a choice of fonts.">
+<meta property="og:url" content="https://www.arturovaine.com/gold-ring-engraver.html">
+<meta property="og:image" content="https://www.arturovaine.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
 
 <div class="app">
   <section class="stage" aria-label="3D ring preview">
     <canvas id="gl"></canvas>
     <div class="stage-head">
       <div>
+        <a href="/" data-backlink style="pointer-events:auto;display:inline-block;margin-bottom:6px;font-size:12px;color:var(--muted);text-decoration:none">&larr; Arturo Vaine</a>
         <h1>Gold ring <em>engraver</em></h1>
         <p class="sub">Drag to turn the ring, scroll or pinch to zoom.</p>
       </div>
