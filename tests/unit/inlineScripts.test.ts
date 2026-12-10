@@ -3,6 +3,8 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { inline, inlineHashes } from '../../src/inline/index.mjs';
 
 const run = (src: string) => new Function(src)();
+// Runs a script with `location.hostname` set to the given host (jsdom itself sits on localhost).
+const runAt = (host: string, src: string) => new Function('location', src)({ hostname: host });
 
 describe('theme script — BUG-02 / A11Y-10', () => {
   beforeEach(() => {
@@ -49,9 +51,16 @@ describe('consent gate — PRIV-01..04', () => {
     expect(thirdParty()).toEqual([]);
   });
 
+  it('loads nothing off the production domain, even with consent', () => {
+    localStorage.setItem('cookieConsent', 'accepted');
+    runAt('127.0.0.1', inline.consent);
+    (window as any).loadAnalytics();
+    expect(thirdParty()).toEqual([]);
+  });
+
   it('loads GA, Clarity and PostHog once consent exists, and only once', () => {
     localStorage.setItem('cookieConsent', 'accepted');
-    run(inline.consent);
+    runAt('www.arturovaine.com', inline.consent);
     (window as any).loadAnalytics();
     const srcs = thirdParty().join(' ');
     expect(srcs).toContain('googletagmanager.com');
