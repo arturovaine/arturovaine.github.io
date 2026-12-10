@@ -109,3 +109,4 @@ local-assets/
 test-results/
 playwright-report/
 playwright/.cache/
+.vitest/
