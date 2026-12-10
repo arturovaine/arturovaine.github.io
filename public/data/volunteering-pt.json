@@ -136,7 +136,7 @@
     "media": [
       {
         "type": "image",
-        "image": "/src/assets/images/goodtruck-volunteering.jpg",
+        "image": "/src/assets/images/goodtruck-volunteering.webp",
         "alt": "Foto em grupo da equipe voluntária GoodTruck",
         "caption": "Equipe de voluntários combatendo desperdício de alimentos",
         "captionIcon": "users"
@@ -177,7 +177,8 @@
       },
       {
         "type": "image",
-        "image": "/src/assets/images/teto-timelapse.gif",
+        "image": "/src/assets/images/teto-timelapse-poster.webp",
+        "video": "/src/assets/images/teto-timelapse.mp4",
         "alt": "Timelapse de construção de casa TETO",
         "caption": "500+ casas construídas no Paraná até 2023",
         "captionIcon": "home",
@@ -189,7 +190,7 @@
       },
       {
         "type": "image",
-        "image": "/src/assets/images/teto-1.jpg",
+        "image": "/src/assets/images/teto-1.webp",
         "alt": "Foto em grupo da equipe voluntária TETO",
         "caption": "Equipe de voluntários construindo casas",
         "captionIcon": "users"

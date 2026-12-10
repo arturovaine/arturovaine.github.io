@@ -81,7 +81,15 @@ test('project filter, "view more" and modal dialog', async ({ page }) => {
 test('no analytics requests before consent; accepting loads them on this visit (PRIV-01..03)', async ({ page }) => {
   const thirdParty = [];
   page.on('request', (r) => /clarity\.ms|googletagmanager|posthog/.test(r.url()) && thirdParty.push(r.url()));
-  await page.goto('/');
+  // Analytics only run on the production host, so serve the local build under it.
+  const local = new URL(test.info().project.use.baseURL);
+  await page.route('https://www.arturovaine.com/**', async (route) => {
+    const url = new URL(route.request().url());
+    url.protocol = local.protocol;
+    url.host = local.host;
+    route.fulfill({ response: await route.fetch({ url: url.href }) });
+  });
+  await page.goto('https://www.arturovaine.com/');
   await page.locator('#cookie-reject').click();
   await page.reload();
   await page.waitForTimeout(500);

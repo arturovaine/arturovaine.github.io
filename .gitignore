@@ -110,3 +110,6 @@ test-results/
 playwright-report/
 playwright/.cache/
 .vitest/
+
+# Blender autosave backups
+*.blend1
