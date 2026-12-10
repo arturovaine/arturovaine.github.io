@@ -10,7 +10,7 @@ const { lang } = Astro.props;
 const t = useTranslations(lang);
 
 type Media = {
-  type: string; image: string; hoverImage?: string; alt: string; bgColor?: string; caption: string; captionIcon: string;
+  type: string; image: string; video?: string; hoverImage?: string; alt: string; bgColor?: string; caption: string; captionIcon: string;
   link?: string; linkText?: string; source?: { icon: string; text: string; url: string };
 };
 type Item = {
@@ -114,6 +114,8 @@ const items = loadData<Item[]>('volunteering', lang);
                             <img loading="lazy" decoding="async" src={m.image} alt={m.alt} class="hover-swap-img" style="width: 100%; height: 100%; object-fit: cover; transition: opacity 0.3s;" />
                             <img loading="lazy" decoding="async" src={m.hoverImage} alt="" aria-hidden="true" class="hover-swap-img-alt" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.3s;" />
                           </div>
+                        ) : m.video ? (
+                          <video muted loop playsinline preload="none" poster={m.image} data-autoplay data-src={m.video} role="img" aria-label={m.alt} class="h-full w-full object-cover"></video>
                         ) : (
                           <img loading="lazy" decoding="async" src={m.image} alt={m.alt} class={m.type === 'map' ? 'w-full h-full object-contain' : 'h-full w-full object-cover'} />
                         )}
@@ -150,3 +152,9 @@ const items = loadData<Item[]>('volunteering', lang);
   </section>
 </BaseLayout>
 
+
+<script>
+  import { initAutoplayVideos } from '../scripts/autoplayVideos';
+
+  initAutoplayVideos();
+</script>

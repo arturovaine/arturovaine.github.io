@@ -9,25 +9,25 @@
     {
       "title": "DYOD",
       "description": "`Do Your Own Diligence`: Web extension to automate brief investigation",
-      "image": "src/assets/thumbs/company-risk-extension.png",
+      "image": "src/assets/thumbs/company-risk-extension.webp",
       "link": "https://github.com/arturovaine/company-risk-radar_web-extension"
     },
     {
       "title": "Urban Sketchers Curitiba",
       "description": "Community website documenting 436+ on-location drawing events",
-      "image": "src/assets/thumbs/uskcuritiba.png",
+      "image": "src/assets/thumbs/uskcuritiba.webp",
       "link": "https://www.uskcuritiba.org/"
     },
     {
       "title": "Airflow Web ETL",
       "description": "Pipeline to scrape data and load it into a Postgres db",
-      "image": "src/assets/thumbs/airflow-etl.jpeg",
+      "image": "src/assets/thumbs/airflow-etl.webp",
       "link": "https://github.com/arturovaine/airflow-web-scraper-etl"
     },
     {
       "title": "Product Info Manager",
       "description": "PIM Platform, work in progress...",
-      "image": "src/assets/thumbs/pim.png",
+      "image": "src/assets/thumbs/pim.webp",
       "link": "https://github.com/arturovaine"
     },
     {
