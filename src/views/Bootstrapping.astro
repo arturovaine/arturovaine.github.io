@@ -75,7 +75,7 @@ const aid = data.projects.find((p) => p.id === 'medication-aid');
                     <Icon name="box" class="w-3.5 h-3.5" /><span>{t.common.model3d}</span>
                   </div>
                 </div>
-                <div id="model-viewer-container" class="w-full h-[500px] md:h-[600px] relative bg-neutral-950" data-model="/src/assets/3d/3d-model.stl" data-unavailable={t.common.viewer3dUnavailable} role="img" aria-label={`${hand.title} — ${mv.title}`}>
+                <div id="model-viewer-container" class="w-full h-[500px] md:h-[600px] relative bg-neutral-950" data-model="/src/assets/3d/3d-model.glb" data-unavailable={t.common.viewer3dUnavailable} role="img" aria-label={`${hand.title} — ${mv.title}`}>
                   <div data-loading class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-sm text-neutral-400 z-10 flex flex-col items-center gap-3">
                     <Icon name="loader-2" class="w-6 h-6 animate-spin" />
                     <span>{t.common.loading3d}</span>

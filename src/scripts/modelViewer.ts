@@ -1,4 +1,4 @@
-// Interactive STL viewer. Three.js is bundled from npm (PERF-07, SEC-01) and only
+// Interactive 3D model viewer (indexed GLB converted from the original STL). Three.js is bundled from npm (PERF-07, SEC-01) and only
 // downloaded when the viewer scrolls into view.
 export async function initModelViewer(container: HTMLElement): Promise<void> {
   const loading = container.querySelector<HTMLElement>('[data-loading]');
@@ -7,9 +7,9 @@ export async function initModelViewer(container: HTMLElement): Promise<void> {
   };
 
   try {
-    const [THREE, { STLLoader }, { OrbitControls }] = await Promise.all([
+    const [THREE, { GLTFLoader }, { OrbitControls }] = await Promise.all([
       import('three'),
-      import('three/examples/jsm/loaders/STLLoader.js'),
+      import('three/examples/jsm/loaders/GLTFLoader.js'),
       import('three/examples/jsm/controls/OrbitControls.js'),
     ]);
 
@@ -46,7 +46,13 @@ export async function initModelViewer(container: HTMLElement): Promise<void> {
       if (!reduce) setTimeout(() => { if (!interacting) autoRotate = true; }, 2000);
     });
 
-    const geometry = await new STLLoader().loadAsync(container.dataset.model!);
+    const gltf = await new GLTFLoader().loadAsync(container.dataset.model!);
+    let source: any; // three ships without type declarations here (see the imports above)
+    gltf.scene.traverse((o: any) => { if (!source && o.isMesh) source = o.geometry; });
+    if (!source) throw new Error('model has no mesh');
+    // Per-face normals, as the STL had: same shading as before the conversion.
+    const geometry = source.toNonIndexed();
+    geometry.computeVertexNormals();
     const material = new THREE.MeshPhongMaterial({ color: 0xcccccc, specular: 0x555555, shininess: 30, wireframe: true, opacity: 0.85, transparent: true });
     const mesh = new THREE.Mesh(geometry, material);
     geometry.center();
