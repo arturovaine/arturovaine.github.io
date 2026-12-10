@@ -13,6 +13,7 @@
   margin-bottom: 1.5rem;
 }
 .logo-title {
+  margin: 0;
   text-align: center;
   font-size: 0.875rem;
   /* A11Y-03: was rgb(115,115,115) = 3.95:1 on the dark background. */
