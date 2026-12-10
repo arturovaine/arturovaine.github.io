@@ -13,6 +13,7 @@
   margin-bottom: 1.5rem;
 }
 .logo-title {
+  margin: 0;
   text-align: center;
   font-size: 0.875rem;
   /* A11Y-03: was rgb(115,115,115) = 3.95:1 on the dark background. */
@@ -55,6 +56,7 @@ body.light-theme .logo-track a:hover {
 }
 .logo-track img.logo-x2 { height: 72px; }
 .logo-track img.logo-x05 { height: 18px; }
+.logo-track img.logo-x066 { height: 24px; }
 .logo-track a:hover img,
 .logo-track a:focus-visible img { filter: grayscale(0%) brightness(1); opacity: 1; }
 body.light-theme .logo-track img { filter: grayscale(100%) brightness(0.5); }
@@ -95,3 +97,11 @@ body.light-theme .logo-track .logo-dark { display: none; }
 .logo-pause[aria-pressed="true"] .icon-play { display: inline; }
 .logo-pause[aria-pressed="true"] .icon-pause { display: none; }
 .logo-section.is-static .logo-pause { display: none; }
+
+/* Colour variant (Volunteering): logos keep their colours; theme-specific files handle contrast. */
+.logo-section--color .logo-track img,
+body.light-theme .logo-section--color .logo-track img { filter: none; opacity: 0.85; }
+.logo-section--color .logo-track a:hover img,
+.logo-section--color .logo-track a:focus-visible img { opacity: 1; }
+.logo-section--color,
+body.light-theme .logo-section--color { border-top: 0; border-bottom: 0; }

@@ -562,7 +562,9 @@ body.brutalist #mobileNav a.nav-active {
 body.brutalist footer { border-top: 1px solid var(--line) !important; }
 /* compact logo carousel with a little breathing room on top */
 body.brutalist .logo-section { border-color: var(--line) !important; padding: 1.5rem 0 1rem !important; min-height: 0 !important; }
-body.brutalist .logo-title { margin-bottom: 0.9rem !important; }
+/* Spacing sits on the title row, so the title stays centred on the pause button. */
+body.brutalist .logo-title { margin: 0 !important; }
+body.brutalist .logo-head { margin-bottom: 1.95rem; }
 body.brutalist .border-white\/5,
 body.brutalist .border-white\/10,
 body.brutalist .border-t { border-color: var(--line) !important; }
