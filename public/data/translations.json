@@ -117,7 +117,8 @@
         "subtitle": "Technical articles and insights on Medium"
       },
       "volunteering": {
-        "title": "Volunteering"
+        "title": "Volunteering",
+        "logosTitle": "Organizations I've volunteered with"
       },
       "bootstrapping": {
         "title": "Bootstrapping",
@@ -461,7 +462,8 @@
         "subtitle": "Artigos técnicos e insights no Medium"
       },
       "volunteering": {
-        "title": "Voluntariado"
+        "title": "Voluntariado",
+        "logosTitle": "Organizações onde atuei como voluntário"
       },
       "bootstrapping": {
         "title": "Bootstrapping",
