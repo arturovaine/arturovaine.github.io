@@ -37,7 +37,7 @@ const aid = data.projects.find((p) => p.id === 'medication-aid');
           <p class="text-neutral-400 mb-8">{hand.subtitle}</p>
           <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
             <div class="border border-white/10 bg-neutral-900/60 overflow-hidden">
-              <img loading="lazy" decoding="async" src={hand.heroImage} alt={hand.heroImageAlt} class="w-full h-full object-cover" />
+              <img fetchpriority="high" decoding="async" width="2040" height="1824" src={hand.heroImage} alt={hand.heroImageAlt} class="w-full h-full object-cover" />
             </div>
             <div class="border border-white/10 bg-neutral-900/60 p-6">
               <h3 class="text-xl font-semibold tracking-tight mb-4">{t.common.projectBackground}</h3>
