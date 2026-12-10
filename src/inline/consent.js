@@ -3,6 +3,8 @@ function gtag() { window.dataLayer.push(arguments); }
 window.gtag = gtag;
 window.loadAnalytics = function () {
   if (window.__analyticsLoaded) return;
+  // Skip analytics off the production domain (local dev/preview servers pollute Clarity/GA data).
+  if (!/(^|\.)arturovaine\.com$/.test(location.hostname)) return;
   window.__analyticsLoaded = true;
   var ga = document.createElement('script');
   ga.async = true;
