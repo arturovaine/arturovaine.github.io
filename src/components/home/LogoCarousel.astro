@@ -2,14 +2,21 @@
 import Icon from '../Icon.astro';
 import { useTranslations, type Lang } from '../../lib/i18n';
 
-interface Props { lang: Lang }
-const { lang } = Astro.props;
+export type Logo = { src: string; srcLight?: string; alt: string; url: string; w?: number; h: number; cls?: string };
+interface Props {
+  lang: Lang;
+  /** Defaults to the client/partner logos shown on the home page. */
+  logos?: Logo[];
+  title?: string;
+  /** 'color': logos keep their own colours instead of the grey, dimmed look. */
+  variant?: 'mono' | 'color';
+}
+const { lang, logos: logosProp, title, variant = 'mono' } = Astro.props;
 const t = useTranslations(lang);
 
 const L = '/src/assets/images/logos/';
 // PERF-03: WebP at 2× display height; width/height are the display size (36px tall).
-type Logo = { src: string; srcLight?: string; alt: string; url: string; w?: number; h: number; cls?: string };
-const logos: Logo[] = [
+const defaultLogos: Logo[] = [
   { src: L + 'supercampo.webp', alt: 'Supercampo', w: 129, h: 36, url: 'https://vtex.com/pt-br/casos-de-clientes/supercampo-digitaliza-operacao-de-11-das-20-maiores-cooperativas-da-agroindustria-brasileira/' },
   { src: L + 'simepar-dark.webp', srcLight: L + 'simepar.webp', alt: 'SIMEPAR', w: 108, h: 72, cls: 'logo-x2', url: 'https://www.simepar.br/simepar' },
   { src: L + 'techteems-dark.webp', srcLight: L + 'techteems-light.webp', alt: 'TechTeems', w: 112, h: 18, cls: 'logo-x05', url: 'https://techteems.com/' },
@@ -25,13 +32,15 @@ const logos: Logo[] = [
   { src: L + 'fundacao-araucaria-logo.webp', alt: 'Fundação Araucária', w: 56, h: 36, url: 'https://www.fappr.pr.gov.br/' },
   { src: L + 'certi-logo.webp', alt: 'CERTI', w: 82, h: 36, url: 'https://certi.org.br/' },
 ];
+const logos = logosProp ?? defaultLogos;
+const external = (url: string) => !url.startsWith('#');
 // The strip loops by translating one copy's width; copies 2 and 3 are visual clones,
 // hidden from assistive tech and the tab order (A11Y-05).
 const copies = [0, 1, 2];
 ---
-<section class="logo-section" id="logo-carousel" aria-labelledby="logo-title">
+<section class:list={['logo-section', { 'logo-section--color': variant === 'color' }]} id="logo-carousel" aria-labelledby="logo-title">
   <div class="logo-head">
-    <p class="logo-title" id="logo-title">{t.logoCarousel.title}</p>
+    <p class="logo-title" id="logo-title">{title ?? t.logoCarousel.title}</p>
     <button type="button" class="logo-pause" aria-pressed="false" aria-label={t.common.pauseCarousel} data-label-pause={t.common.pauseCarousel} data-label-play={t.common.playCarousel}>
       <Icon name="pause" class="w-3.5 h-3.5 icon-pause" />
       <Icon name="play" class="w-3.5 h-3.5 icon-play" />
@@ -44,7 +53,7 @@ const copies = [0, 1, 2];
           const clone = copy > 0;
           const imgClass = [logo.cls, logo.srcLight ? 'logo-dark' : ''].filter(Boolean).join(' ');
           return (
-            <a href={logo.url} target="_blank" rel="noopener noreferrer" class:list={{ 'logo-clone': clone }} aria-hidden={clone ? 'true' : undefined} tabindex={clone ? -1 : undefined}>
+            <a href={logo.url} target={external(logo.url) ? '_blank' : undefined} rel={external(logo.url) ? 'noopener noreferrer' : undefined} class:list={{ 'logo-clone': clone }} aria-hidden={clone ? 'true' : undefined} tabindex={clone ? -1 : undefined}>
               <img src={logo.src} alt={clone ? '' : logo.alt} width={logo.w} height={logo.h} class={imgClass || undefined} loading={copy === 0 ? undefined : 'lazy'} decoding="async" />
               {logo.srcLight && (
                 <img src={logo.srcLight} alt={clone ? '' : logo.alt} width={logo.w} height={logo.h} class:list={[logo.cls, 'logo-light']} loading="lazy" decoding="async" />
