@@ -23,7 +23,7 @@ Generated in Blender 5.1.1, 2026-07-26.
 
 Scale note: the model is authored in **metres** (0.193 units long). The STL is
 exported with `global_scale=1000` to land in millimetres, matching the existing
-`3d-model.stl` in this folder (143 × 63 × 311 mm).
+`public/src/assets/3d/3d-model.stl` (143 × 63 × 311 mm).
 
 ## Approach, and why
 
