@@ -87,7 +87,11 @@ test('no analytics requests before consent; accepting loads them on this visit (
     const url = new URL(route.request().url());
     url.protocol = local.protocol;
     url.host = local.host;
-    route.fulfill({ response: await route.fetch({ url: url.href }) });
+    try {
+      await route.fulfill({ response: await route.fetch({ url: url.href }) });
+    } catch {
+      // The reload or test teardown cancelled this request; nothing to serve.
+    }
   });
   await page.goto('https://www.arturovaine.com/');
   await page.locator('#cookie-reject').click();
@@ -98,6 +102,7 @@ test('no analytics requests before consent; accepting loads them on this visit (
   await page.locator('[data-cookie-settings]').click();
   await page.locator('#cookie-accept').click();
   await expect.poll(() => thirdParty.length).toBeGreaterThan(0);
+  await page.unrouteAll({ behavior: 'ignoreErrors' });
 });
 
 test.describe('reduced motion', () => {
