@@ -7,6 +7,8 @@ interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = useTranslations(lang);
 const h = t.hero;
+// The award name in the caption links to its card on the Awards page.
+const [captionBefore, captionAfter = ''] = h.macbookCaption.split('{award}');
 const stack: [string, string][] = [
   ['brain', 'LLMs & RAG'], ['code-2', 'Python'], ['file-code-2', 'Node.js'], ['layout', 'React'],
   ['database', 'PostgreSQL'], ['database', 'MongoDB'], ['cloud', 'AWS'], ['cloud', 'GCP'], ['workflow', 'ETL Pipelines'],
@@ -53,7 +55,7 @@ const stack: [string, string][] = [
             </div>
             <figcaption class="hero-macbook-caption">
               <img class="hero-caption-logo" src="/src/assets/images/isae-fgv-wordmark.webp" alt="ISAE Escola de Negócios · FGV" width="184" height="32" decoding="async" />
-              <span>{h.macbookCaption}</span>
+              <span>{captionBefore}<a class="hero-caption-award" href={`${pagePath(lang, 'awards')}#ozires-silva`}><strong>{h.macbookCaptionAward}</strong></a>{captionAfter}</span>
             </figcaption>
           </figure>
         </div>

@@ -29,7 +29,8 @@
         "title": "Pixel Art Portrait",
         "description": "Frame-by-frame animated digital illustrations crafted in retro pixel art style"
       },
-      "macbookCaption": "In 2018 I received first place in the Ozires Silva Award for Sustainable Entrepreneurship."
+      "macbookCaption": "In 2018 I received first place in the {award}.",
+      "macbookCaptionAward": "Ozires Silva Award for Sustainable Entrepreneurship"
     },
     "heroCards": {
       "software": {
@@ -396,7 +397,8 @@
         "title": "Retrato em Pixel Art",
         "description": "Ilustrações digitais animadas quadro a quadro criadas em estilo retrô de pixel art"
       },
-      "macbookCaption": "Em 2018 recebi o primeiro lugar no Prêmio Ozires Silva de Empreendedorismo Sustentável."
+      "macbookCaption": "Em 2018 recebi o primeiro lugar no {award}.",
+      "macbookCaptionAward": "Prêmio Ozires Silva de Empreendedorismo Sustentável"
     },
     "heroCards": {
       "software": {
