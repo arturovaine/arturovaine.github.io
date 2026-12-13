@@ -9,13 +9,14 @@
   position: relative;
   display: flex;
   align-items: center;
-  border: 1px solid var(--lines, rgba(255, 255, 255, 0.2));
+  border: 2px solid var(--accent, #e0a44a);
   background: var(--surface, #16191f);
-  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  transition: box-shadow 0.15s ease;
 }
+/* 3px on hover/focus: an inset ring adds 1px without changing the box size. */
+.site-search-field:hover,
 .site-search-field:focus-within {
-  border-color: var(--accent, #e0a44a);
-  box-shadow: 0 0 0 1px var(--accent, #e0a44a);
+  box-shadow: inset 0 0 0 1px var(--accent, #e0a44a);
 }
 .site-search-icon {
   position: absolute;
