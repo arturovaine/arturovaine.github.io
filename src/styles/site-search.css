@@ -1,0 +1,138 @@
+/* Hero site search (src/components/home/SiteSearch.astro).
+   Editorial: hairline border, zero radius, mono labels, amber accent. */
+.site-search {
+  position: relative;
+  max-width: 34rem;
+  margin-top: 1.75rem;
+}
+.site-search-field {
+  position: relative;
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--lines, rgba(255, 255, 255, 0.2));
+  background: var(--surface, #16191f);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.site-search-field:focus-within {
+  border-color: var(--accent, #e0a44a);
+  box-shadow: 0 0 0 1px var(--accent, #e0a44a);
+}
+.site-search-icon {
+  position: absolute;
+  left: 0.95rem;
+  color: var(--soft, #8a93a6);
+  pointer-events: none;
+}
+.site-search input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.85rem 3rem 0.85rem 2.6rem;
+  background: transparent;
+  border: 0;
+  outline: none;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  color: var(--ink-strong, #f4f6fa);
+}
+.site-search input::placeholder { color: var(--soft, #8a93a6); opacity: 1; }
+.site-search input::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  width: 0.9rem;
+  height: 0.9rem;
+  cursor: pointer;
+  background: var(--soft, #8a93a6);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round'%3E%3Cpath d='M18 6 6 18M6 6l12 12'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.site-search input::-webkit-search-cancel-button:hover { background: var(--accent, #e0a44a); }
+.site-search-kbd {
+  position: absolute;
+  right: 0.8rem;
+  padding: 0.05rem 0.45rem;
+  border: 1px solid var(--line, rgba(255, 255, 255, 0.12));
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--soft, #8a93a6);
+  pointer-events: none;
+}
+.site-search-field:focus-within .site-search-kbd { display: none; }
+
+.site-search-results {
+  position: absolute;
+  z-index: 40;
+  top: calc(100% + 0.4rem);
+  left: 0;
+  right: 0;
+  max-height: min(26rem, 60vh);
+  overflow-y: auto;
+  margin: 0;
+  padding: 0.25rem 0;
+  list-style: none;
+  border: 1px solid var(--lines, rgba(255, 255, 255, 0.2));
+  background: var(--surface, #16191f);
+  box-shadow: 0 18px 40px -12px rgba(0, 0, 0, 0.45);
+}
+.site-search-results[hidden] { display: none; }
+.site-search-results a {
+  display: grid;
+  gap: 0.2rem;
+  padding: 0.7rem 1rem;
+  text-decoration: none;
+  border-left: 2px solid transparent;
+}
+.site-search-results li + li a { border-top: 1px solid var(--line, rgba(255, 255, 255, 0.12)); }
+.site-search-results [aria-selected="true"] a {
+  background: var(--surface-2, #1e222a);
+  border-left-color: var(--accent, #e0a44a);
+}
+.site-search-kind {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent, #e0a44a);
+}
+.site-search-title {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--ink-strong, #f4f6fa);
+}
+.site-search-title mark {
+  background: transparent;
+  color: var(--accent, #e0a44a);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.site-search-desc {
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: var(--soft, #8a93a6);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.site-search-empty {
+  padding: 0.9rem 1rem;
+  font-size: 0.88rem;
+  color: var(--soft, #8a93a6);
+}
+
+/* Items reached from a search result: offset for the sticky header + brief flash. */
+:is(#projects .project, #experience-timeline > li, #awards-grid > article, #posts-grid > article,
+    #artworks-grid > article, [data-search-target]) { scroll-margin-top: 6rem; }
+:is(#projects .project, #experience-timeline > li, #awards-grid > article, #posts-grid > article,
+    #artworks-grid > article, [data-search-target]):target {
+  animation: search-target-flash 2.2s ease-out 1;
+}
+@keyframes search-target-flash {
+  0%, 35% { outline: 2px solid var(--accent, #e0a44a); outline-offset: 6px; }
+  100% { outline: 2px solid transparent; outline-offset: 6px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  :target { animation: none !important; }
+}
+
+/* iOS zooms into inputs under 16px on focus. */
+@media (max-width: 640px) {
+  .site-search input { font-size: 16px; }
+}
