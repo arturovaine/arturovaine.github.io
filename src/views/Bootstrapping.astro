@@ -80,6 +80,15 @@ const aid = data.projects.find((p) => p.id === 'medication-aid');
                     <Icon name="loader-2" class="w-6 h-6 animate-spin" />
                     <span>{t.common.loading3d}</span>
                   </div>
+                  <!-- Globe badge: visual cue that the model is interactive (fades on click or drag). -->
+                  <div class="viewer-badge" data-viewer-badge hidden aria-hidden="true">
+                    <!-- Globe drawn by src/scripts/viewerGlobe.ts: a real sphere projection, tilted 45° towards the viewer. -->
+                    <svg class="viewer-globe" viewBox="0 0 60 60" width="60" height="60" fill="none" stroke="currentColor" stroke-linecap="round">
+                      <path data-globe-back class="viewer-globe-back" stroke-width="1" />
+                      <circle cx="30" cy="30" r="26" stroke-width="1.6" />
+                      <path data-globe-front stroke-width="1.4" />
+                    </svg>
+                  </div>
                   <ul class="viewer-hint" data-viewer-hint hidden aria-label={mv.hints.label}>
                     {([['rotate', 'rotate-3d'], ['pan', 'move'], ['zoom', 'zoom-in'], ['reset', 'rotate-ccw']] as const).map(([k, icon]) => (
                       <li>

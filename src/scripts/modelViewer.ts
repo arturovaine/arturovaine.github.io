@@ -1,5 +1,6 @@
 // Interactive 3D model viewer (indexed GLB converted from the original STL). Three.js is bundled from npm (PERF-07, SEC-01) and only
 // downloaded when the viewer scrolls into view.
+import { animateGlobe } from './viewerGlobe';
 export async function initModelViewer(container: HTMLElement): Promise<void> {
   const loading = container.querySelector<HTMLElement>('[data-loading]');
   const fail = () => {
@@ -72,15 +73,37 @@ export async function initModelViewer(container: HTMLElement): Promise<void> {
     controls.update();
     controls.saveState();
 
-    // Double-click / double-tap: back to the starting view.
-    renderer.domElement.addEventListener('dblclick', () => controls.reset());
+    // Globe badge over the model: a "this is interactive" cue. It fades out when
+    // clicked or once the model is dragged; double-click / double-tap resets the
+    // view and brings it back.
+    const badge = container.querySelector<HTMLElement>('[data-viewer-badge]');
+    const globeSvg = badge?.querySelector<SVGSVGElement>('svg');
+    const globe = globeSvg ? animateGlobe(globeSvg, { r: 26, cx: 30, cy: 30, tilt: Math.PI / 4 }) : null;
+    const dismissBadge = () => {
+      badge?.classList.add('is-dismissed');
+      globe?.stop();
+    };
+    badge?.addEventListener('click', dismissBadge);
+    controls.addEventListener('start', dismissBadge);
+    renderer.domElement.addEventListener('dblclick', () => {
+      controls.reset();
+      badge?.classList.remove('is-dismissed');
+      globe?.start();
+    });
 
     if (loading) loading.hidden = true;
     container.querySelector<HTMLElement>('[data-viewer-hint]')?.removeAttribute('hidden');
+    badge?.removeAttribute('hidden');
+    globe?.start();
 
     const axis = new THREE.Vector3(0.1, 0, 1).normalize();
     let visible = true;
-    new IntersectionObserver(([e]) => (visible = e.isIntersecting)).observe(container);
+    new IntersectionObserver(([e]) => {
+      visible = e.isIntersecting;
+      // The badge globe pauses off screen too (and stays stopped once dismissed).
+      if (visible && !badge?.classList.contains('is-dismissed')) globe?.start();
+      else globe?.stop();
+    }).observe(container);
     renderer.setAnimationLoop(() => {
       if (!visible) return; // don't burn GPU while off screen
       controls.update();
