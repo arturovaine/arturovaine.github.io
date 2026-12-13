@@ -10,7 +10,19 @@ export function normalize(s: string): string {
 }
 
 export function tokens(q: string): string[] {
-  return normalize(q).split(/[^a-z0-9+#.]+/).filter(Boolean);
+  return normalize(q)
+    .split(/[^a-z0-9+#.]+/)
+    .filter(Boolean)
+    .map(singular);
+}
+
+/** Plurals: matching is by word start, so a shorter stem finds both forms.
+    "awards" -> "award"; PT "automações" -> "automac" (finds "automação" and "automações"). */
+export function singular(t: string): string {
+  if (!/^[a-z]+$/.test(t)) return t; // leave names like "node.js" or "c#" alone
+  if (t.length > 5 && t.endsWith('oes')) return t.slice(0, -3);
+  if (t.length > 4 && t.endsWith('s') && !t.endsWith('ss')) return t.slice(0, -1);
+  return t;
 }
 
 /** Score of one entry for the query tokens; 0 when any token is missing. */
