@@ -255,3 +255,39 @@ dialog.docs-modal[open] { display: flex; }
 .hero-caption-award:hover,
 .hero-caption-award:focus-visible { color: var(--accent, #e0a44a); opacity: 0.8; }
 .hero-caption-award strong { font-weight: 600; }
+
+/* Bootstrapping 3D viewer: interaction hints along the bottom of the canvas. */
+.viewer-hint {
+  position: absolute;
+  left: 50%;
+  bottom: 1rem;
+  z-index: 10;
+  transform: translateX(-50%);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.35rem 1.1rem;
+  width: max-content;
+  max-width: calc(100% - 2rem);
+  margin: 0;
+  padding: 0.5rem 0.9rem;
+  list-style: none;
+  border: 1px solid var(--line, rgba(255, 255, 255, 0.12));
+  background: color-mix(in srgb, var(--surface, #16191f) 82%, transparent);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--soft, #8a93a6);
+  pointer-events: none; /* never blocks dragging the model */
+}
+.viewer-hint[hidden] { display: none; }
+.viewer-hint li { display: inline-flex; align-items: center; gap: 0.4rem; white-space: nowrap; }
+.viewer-hint-icon { width: 0.85rem; height: 0.85rem; color: var(--accent, #e0a44a); flex: none; }
+.viewer-hint-touch { display: none; }
+/* Touch screens get touch wording. */
+@media (hover: none) and (pointer: coarse) {
+  .viewer-hint-mouse { display: none; }
+  .viewer-hint-touch { display: inline; }
+}
+
