@@ -32,7 +32,7 @@ const aid = data.projects.find((p) => p.id === 'medication-aid');
       </div>
 
       {hand && (
-        <div class="mb-16">
+        <div id={hand.id} class="mb-16" data-search-target>
           <h2 class="h-plain text-2xl font-semibold tracking-tight mb-6">{hand.title}</h2>
           <p class="text-neutral-400 mb-8">{hand.subtitle}</p>
           <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
@@ -102,7 +102,7 @@ const aid = data.projects.find((p) => p.id === 'medication-aid');
       )}
 
       {aid && (
-        <div>
+        <div id={aid.id} data-search-target>
           <h2 class="h-plain text-2xl font-semibold tracking-tight mb-6">{aid.title}</h2>
           <p class="text-neutral-400 mb-8">{aid.subtitle}</p>
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">

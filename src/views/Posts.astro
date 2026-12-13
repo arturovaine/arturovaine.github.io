@@ -18,7 +18,7 @@ const posts = loadData<Post[]>('posts', lang);
       </div>
       <div id="posts-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {posts.map((post) => (
-          <article class="group border border-white/10 bg-neutral-900/60 overflow-hidden hover:border-white/20 transition-colors">
+          <article id={post.id} class="group border border-white/10 bg-neutral-900/60 overflow-hidden hover:border-white/20 transition-colors">
             <a href={post.url} target="_blank" rel="noopener" class="block aspect-[16/10] overflow-hidden bg-neutral-950" tabindex="-1" aria-hidden="true">
               <img loading="lazy" decoding="async" src={post.image} alt={post.alt} class="h-full w-full object-cover group-hover:scale-[1.02] transition-transform duration-300" />
             </a>
