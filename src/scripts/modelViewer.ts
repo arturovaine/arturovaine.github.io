@@ -35,7 +35,9 @@ export async function initModelViewer(container: HTMLElement): Promise<void> {
     const controls = new OrbitControls(camera, renderer.domElement);
     controls.enableDamping = true;
     controls.dampingFactor = 0.05;
-    controls.enablePan = false;
+    // Translate: right-drag, Shift/Ctrl+drag, or a two-finger drag on touch screens.
+    controls.enablePan = true;
+    controls.screenSpacePanning = true;
 
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let interacting = false;
@@ -64,7 +66,15 @@ export async function initModelViewer(container: HTMLElement): Promise<void> {
     const center = box.getCenter(new THREE.Vector3());
     const size = box.getSize(new THREE.Vector3());
     camera.position.set(center.x + size.x * -1.25 * 0.75 - 1, center.y - size.y * -5 * 0.75, center.z + size.z * -1 * 0.75);
+    // Orbit around the model itself (the default target is the scene origin, off the model).
+    controls.target.copy(center);
     camera.lookAt(center);
+    controls.update();
+    controls.saveState();
+
+    // Double-click / double-tap: back to the starting view.
+    renderer.domElement.addEventListener('dblclick', () => controls.reset());
+
     if (loading) loading.hidden = true;
 
     const axis = new THREE.Vector3(0.1, 0, 1).normalize();
