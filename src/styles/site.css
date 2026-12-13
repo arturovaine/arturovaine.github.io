@@ -247,3 +247,11 @@ dialog.docs-modal[open] { display: flex; }
 .docs-modal-body figure { margin: 0; }
 .docs-modal-body img { width: 100%; height: auto; border: 1px solid var(--line, rgba(255,255,255,.12)); background: #fff; content-visibility: visible; }
 .docs-modal-body figcaption { margin-top: 0.5rem; font-size: 0.85rem; color: var(--soft); }
+/* Award name in the caption: bold, linked to its card on the Awards page. */
+.hero-caption-award {
+  color: var(--accent, #e0a44a);
+  text-decoration: none;
+}
+.hero-caption-award:hover,
+.hero-caption-award:focus-visible { color: var(--accent, #e0a44a); opacity: 0.8; }
+.hero-caption-award strong { font-weight: 600; }
