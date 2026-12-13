@@ -241,6 +241,8 @@ export function initSiteSearch(root: Document = document): void {
     if (input.value.trim()) render();
   });
   input.addEventListener('blur', () => startTyping(TYPING.gap));
+  // Fetch the index as soon as the pointer heads for the box, so results are ready on first keystroke.
+  box.addEventListener('pointerenter', load, { once: true });
   root.addEventListener('visibilitychange', () => (root.hidden ? stopTyping() : startTyping(TYPING.gap)));
   if ('IntersectionObserver' in window)
     new IntersectionObserver(([e]) => {

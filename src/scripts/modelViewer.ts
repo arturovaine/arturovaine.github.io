@@ -1,5 +1,6 @@
 // Interactive 3D model viewer (indexed GLB converted from the original STL). Three.js is bundled from npm (PERF-07, SEC-01) and only
 // downloaded when the viewer scrolls into view.
+import { animateGlobe } from './viewerGlobe';
 export async function initModelViewer(container: HTMLElement): Promise<void> {
   const loading = container.querySelector<HTMLElement>('[data-loading]');
   const fail = () => {
@@ -35,7 +36,9 @@ export async function initModelViewer(container: HTMLElement): Promise<void> {
     const controls = new OrbitControls(camera, renderer.domElement);
     controls.enableDamping = true;
     controls.dampingFactor = 0.05;
-    controls.enablePan = false;
+    // Translate: right-drag, Shift/Ctrl+drag, or a two-finger drag on touch screens.
+    controls.enablePan = true;
+    controls.screenSpacePanning = true;
 
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let interacting = false;
@@ -64,12 +67,43 @@ export async function initModelViewer(container: HTMLElement): Promise<void> {
     const center = box.getCenter(new THREE.Vector3());
     const size = box.getSize(new THREE.Vector3());
     camera.position.set(center.x + size.x * -1.25 * 0.75 - 1, center.y - size.y * -5 * 0.75, center.z + size.z * -1 * 0.75);
+    // Orbit around the model itself (the default target is the scene origin, off the model).
+    controls.target.copy(center);
     camera.lookAt(center);
+    controls.update();
+    controls.saveState();
+
+    // Globe badge over the model: a "this is interactive" cue. It fades out when
+    // clicked or once the model is dragged; double-click / double-tap resets the
+    // view and brings it back.
+    const badge = container.querySelector<HTMLElement>('[data-viewer-badge]');
+    const globeSvg = badge?.querySelector<SVGSVGElement>('svg');
+    const globe = globeSvg ? animateGlobe(globeSvg, { r: 26, cx: 30, cy: 30, tilt: Math.PI / 4 }) : null;
+    const dismissBadge = () => {
+      badge?.classList.add('is-dismissed');
+      globe?.stop();
+    };
+    badge?.addEventListener('click', dismissBadge);
+    controls.addEventListener('start', dismissBadge);
+    renderer.domElement.addEventListener('dblclick', () => {
+      controls.reset();
+      badge?.classList.remove('is-dismissed');
+      globe?.start();
+    });
+
     if (loading) loading.hidden = true;
+    container.querySelector<HTMLElement>('[data-viewer-hint]')?.removeAttribute('hidden');
+    badge?.removeAttribute('hidden');
+    globe?.start();
 
     const axis = new THREE.Vector3(0.1, 0, 1).normalize();
     let visible = true;
-    new IntersectionObserver(([e]) => (visible = e.isIntersecting)).observe(container);
+    new IntersectionObserver(([e]) => {
+      visible = e.isIntersecting;
+      // The badge globe pauses off screen too (and stays stopped once dismissed).
+      if (visible && !badge?.classList.contains('is-dismissed')) globe?.start();
+      else globe?.stop();
+    }).observe(container);
     renderer.setAnimationLoop(() => {
       if (!visible) return; // don't burn GPU while off screen
       controls.update();
