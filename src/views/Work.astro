@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from '../components/Icon.astro';
+import { tagStyle } from '../lib/tags';
 import { loadData, useTranslations, fmt, type Lang } from '../lib/i18n';
 
 interface Props { lang: Lang }
@@ -50,6 +51,7 @@ const json = JSON.stringify(modalData).replace(/</g, '\\u003c');
           const text = p.featured && p.modal?.fullDescription ? p.modal.fullDescription : p.description;
           return (
             <button
+              id={p.id}
               type="button"
               class:list={['card group project project-card', { 'project-card-featured': p.featured }]}
               hidden={i >= LIMIT}
@@ -69,7 +71,12 @@ const json = JSON.stringify(modalData).replace(/</g, '\\u003c');
                 <h3 class="card-title project-card-title">{p.title}</h3>
                 {p.featured && p.modal?.subtitle && <p class="project-card-subtitle">{p.modal.subtitle}</p>}
                 <p class="card-description project-card-description">{text}</p>
-                <div class="card-tags project-card-tags">{p.tags.map((tag) => <span class="card-tag">{tag}</span>)}</div>
+                <span class="card-tags project-card-tags">
+                  {p.tags.map((tag) => {
+                    const st = tagStyle(tag);
+                    return <span class={`tag-pill tag-pill--${st.tone}`}><Icon name={st.icon} class="tag-pill-icon" />{tag}</span>;
+                  })}
+                </span>
               </div>
             </button>
           );
@@ -125,4 +132,11 @@ const json = JSON.stringify(modalData).replace(/</g, '\\u003c');
   initProjectFilter();
   initProjectModal();
   initAutoplayVideos();
+
+  // Arriving at /work.html#<project-id> (e.g. from the site search) opens that project.
+  const target = location.hash ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null;
+  if (target?.matches('#projects .project')) {
+    target.scrollIntoView({ block: 'center' });
+    (target as HTMLElement).click();
+  }
 </script>
