@@ -30,7 +30,9 @@ export function initProjectFilter(root: Document = document): void {
 
   const all = cards.map(branchesOf);
   let filter = 'all';
-  let expanded = false;
+  // A link to one project (#id, e.g. from the site search) expands the grid so the card is visible.
+  const hash = decodeURIComponent((root.location?.hash ?? '').slice(1));
+  let expanded = !!hash && cards.some((c) => c.id === hash);
 
   const apply = () => {
     // The `hidden` attribute (not the .hidden class): .card's display would beat the utility.

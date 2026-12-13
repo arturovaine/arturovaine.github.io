@@ -126,4 +126,11 @@ const json = JSON.stringify(modalData).replace(/</g, '\\u003c');
   initProjectFilter();
   initProjectModal();
   initAutoplayVideos();
+
+  // Arriving at /work.html#<project-id> (e.g. from the site search) opens that project.
+  const target = location.hash ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null;
+  if (target?.matches('#projects .project')) {
+    target.scrollIntoView({ block: 'center' });
+    (target as HTMLElement).click();
+  }
 </script>
