@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { highlight, normalize, search, tokens } from '../../src/scripts/siteSearch';
+import { highlight, normalize, search, singular, tokens } from '../../src/scripts/siteSearch';
 import { buildSearchIndex, stripHtml, textOf } from '../../src/lib/searchIndex';
 import { LANGS } from '../../src/lib/i18n';
 
@@ -9,6 +9,14 @@ describe('site search ranking', () => {
   it('normalizes case and accents', () => {
     expect(normalize('Prêmios Ação')).toBe('premios acao');
     expect(tokens('  Node.js  RAG ')).toEqual(['node.js', 'rag']);
+  });
+
+  it('reduces plurals to a stem that matches both forms', () => {
+    expect(singular('awards')).toBe('award');
+    expect(singular('automacoes')).toBe('automac');
+    expect(singular('process')).toBe('process');
+    expect(singular('data')).toBe('data');
+    expect(singular('node.js')).toBe('node.js');
   });
 
   it('matches word starts only, and every token must match', () => {
