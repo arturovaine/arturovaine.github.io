@@ -1,0 +1,39 @@
+/* Project keyword pills (src/lib/tags.ts). The card overlay is a dark gradient over
+   the image in both themes, so the tones are tuned for a dark background. */
+.project-card-tags .tag-pill {
+  --pill: 148, 163, 184;          /* neutral (slate-400) */
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.22rem 0.6rem 0.22rem 0.5rem;
+  border: 1px solid rgba(var(--pill), 0.45);
+  background: rgba(var(--pill), 0.16);
+  color: rgb(var(--pill-ink, var(--pill)));
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+}
+/* Pills are the one rounded element: the editorial layer zeroes every radius with
+   !important (redesign.css "kill radius everywhere"), so this has to out-rank it. */
+body.brutalist .project-card-tags .tag-pill,
+.project-card-tags .tag-pill { border-radius: 999px !important; }
+.tag-pill .tag-pill-icon { width: 0.8rem; height: 0.8rem; flex: none; }
+
+/* --pill drives border/background; --pill-ink is a lighter shade for AA text contrast. */
+.project-card-tags .tag-pill--violet  { --pill: 167, 139, 250; --pill-ink: 221, 214, 254; }  /* violet-400 / 200 */
+.project-card-tags .tag-pill--pink    { --pill: 244, 114, 182; --pill-ink: 251, 207, 232; }  /* pink-400 / 200 */
+.project-card-tags .tag-pill--sky     { --pill: 56, 189, 248;  --pill-ink: 186, 230, 253; }  /* sky-400 / 200 */
+.project-card-tags .tag-pill--emerald { --pill: 52, 211, 153;  --pill-ink: 167, 243, 208; }  /* emerald-400 / 200 */
+.project-card-tags .tag-pill--amber   { --pill: 251, 191, 36;  --pill-ink: 253, 230, 138; }  /* amber-400 / 200 */
+.project-card-tags .tag-pill--teal    { --pill: 45, 212, 191;  --pill-ink: 153, 246, 228; }  /* teal-400 / 200 */
+.project-card-tags .tag-pill--neutral { --pill-ink: 226, 232, 240; }                          /* slate-200 */
+
+.project-card-tags { gap: 0.4rem; }
+
+@media (prefers-reduced-transparency: reduce) {
+  .project-card-tags .tag-pill { -webkit-backdrop-filter: none; backdrop-filter: none; }
+}

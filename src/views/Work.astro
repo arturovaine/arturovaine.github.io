@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from '../components/Icon.astro';
+import { tagStyle } from '../lib/tags';
 import { loadData, useTranslations, fmt, type Lang } from '../lib/i18n';
 
 interface Props { lang: Lang }
@@ -70,7 +71,12 @@ const json = JSON.stringify(modalData).replace(/</g, '\\u003c');
                 <h3 class="card-title project-card-title">{p.title}</h3>
                 {p.featured && p.modal?.subtitle && <p class="project-card-subtitle">{p.modal.subtitle}</p>}
                 <p class="card-description project-card-description">{text}</p>
-                <div class="card-tags project-card-tags">{p.tags.map((tag) => <span class="card-tag">{tag}</span>)}</div>
+                <span class="card-tags project-card-tags">
+                  {p.tags.map((tag) => {
+                    const st = tagStyle(tag);
+                    return <span class={`tag-pill tag-pill--${st.tone}`}><Icon name={st.icon} class="tag-pill-icon" />{tag}</span>;
+                  })}
+                </span>
               </div>
             </button>
           );
