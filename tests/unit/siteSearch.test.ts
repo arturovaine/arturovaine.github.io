@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { highlight, normalize, search, singular, tokens } from '../../src/scripts/siteSearch';
+import { highlight, normalize, search, singular, tokens, typingStep, visibleExample, TYPING } from '../../src/scripts/siteSearch';
+import { useTranslations } from '../../src/lib/i18n';
 import { buildSearchIndex, stripHtml, textOf } from '../../src/lib/searchIndex';
 import { LANGS } from '../../src/lib/i18n';
 
@@ -50,5 +51,38 @@ describe('search index', () => {
       expect(urls.some((u) => u.includes(`${page}.html#`))).toBe(true);
     expect(idx.every((e) => e.t && !/<[a-z]/i.test(e.t + e.d + e.x))).toBe(true);
     if (lang === 'pt') expect(urls.every((u) => u.startsWith('/pt/'))).toBe(true);
+  });
+});
+
+describe('typing placeholder', () => {
+  const ex = ['Data', 'AI'];
+  const run = (n: number) => {
+    let s = { i: 0, len: 0, phase: 'type' as const } as Parameters<typeof typingStep>[0];
+    const seen: string[] = [];
+    for (let k = 0; k < n; k++) {
+      s = typingStep(s, ex).next;
+      seen.push(`${s.phase}:${ex[s.i].slice(0, s.len)}`);
+    }
+    return { s, seen };
+  };
+
+  it('types, holds, erases, then moves to the next example', () => {
+    const { seen } = run(13);
+    expect(seen).toEqual([
+      'type:D', 'type:Da', 'type:Dat', 'type:Data', 'hold:Data', 'erase:Data',
+      'erase:Dat', 'erase:Da', 'erase:D', 'erase:', 'type:', 'type:A', 'type:AI',
+    ]);
+    expect(typingStep({ i: 0, len: 4, phase: 'type' }, ex).delay).toBe(TYPING.hold);
+  });
+
+  it('completes only an example that is visible', () => {
+    expect(visibleExample({ i: 1, len: 1, phase: 'type' }, ex)).toBe('AI');
+    expect(visibleExample({ i: 1, len: 0, phase: 'type' }, ex)).toBeNull();
+  });
+
+  it.each(LANGS)('every example keyword finds content (%s)', (lang) => {
+    const idx = buildSearchIndex(lang);
+    for (const q of useTranslations(lang).search.examples)
+      expect(search(idx, q).filter((e) => !e.u.endsWith('.html')).length, q).toBeGreaterThan(0);
   });
 });

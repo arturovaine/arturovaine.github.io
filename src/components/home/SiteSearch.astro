@@ -17,6 +17,8 @@ const indexUrl = localePath(lang, '/search-index.json');
   data-no-results={s.noResults}
   data-results-label={s.results}
   data-loading={s.loading}
+  data-example-prefix={s.examplePrefix}
+  data-examples={JSON.stringify(s.examples)}
 >
   <label for="site-search-input" class="sr-only">{s.label}</label>
   <div class="site-search-field">
