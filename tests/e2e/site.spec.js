@@ -167,3 +167,29 @@ test('hero search uses the Portuguese index on /pt/', async ({ page }) => {
   await page.locator('#site-search-input').fill('zzzqqq');
   await expect(page.locator('.site-search-empty')).toBeVisible();
 });
+
+test('search placeholder types examples; clicking completes the example and searches', async ({ page }) => {
+  await page.goto('/');
+  const input = page.locator('#site-search-input');
+  await expect(input).toHaveAttribute('placeholder', /^Search: \w{3,}/, { timeout: 5000 });
+  const shown = (await input.getAttribute('placeholder')).replace(/^Search: |\|$/g, '');
+  await input.click();
+  const value = await input.inputValue();
+  expect(value.startsWith(shown)).toBe(true);
+  expect(value.length).toBeGreaterThanOrEqual(shown.length);
+  await expect(page.locator('#site-search-results [role="option"]').first()).toBeVisible();
+});
+
+test('search placeholder stays still with reduced motion, and keyboard focus never fills it', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  const input = page.locator('#site-search-input');
+  await page.waitForTimeout(2000);
+  await expect(input).toHaveAttribute('placeholder', 'Search projects, experience, awards…');
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.goto('/');
+  await expect(input).toHaveAttribute('placeholder', /^Search: \w{3,}/, { timeout: 5000 });
+  await input.focus();
+  await expect(input).toHaveValue('');
+  await expect(input).toHaveAttribute('placeholder', 'Search projects, experience, awards…');
+});

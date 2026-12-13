@@ -35,6 +35,8 @@
   color: var(--ink-strong, #f4f6fa);
 }
 .site-search input::placeholder { color: var(--soft, #8a93a6); opacity: 1; }
+.site-search.is-typing input { cursor: pointer; }
+.site-search.is-typing input::placeholder { color: var(--ink, #c7cdd9); }
 .site-search input::-webkit-search-cancel-button {
   -webkit-appearance: none;
   width: 0.9rem;

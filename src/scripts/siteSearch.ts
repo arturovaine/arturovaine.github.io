@@ -79,6 +79,28 @@ export function highlight(text: string, qTokens: string[]): { text: string; hit:
   return runs;
 }
 
+/* ---- typing placeholder ------------------------------------------------------
+   While the box is empty and unfocused, the placeholder types example searches.
+   Clicking the box while an example is showing fills the whole example in. */
+export const TYPING = { type: 75, hold: 1700, erase: 35, gap: 450 };
+export type TypingState = { i: number; len: number; phase: 'type' | 'hold' | 'erase' };
+
+/** One step of the type → hold → erase → next-example loop; `delay` is the wait before the next step. */
+export function typingStep(s: TypingState, examples: string[]): { next: TypingState; delay: number } {
+  const word = examples[s.i] ?? '';
+  if (s.phase === 'type')
+    return s.len < word.length ? { next: { ...s, len: s.len + 1 }, delay: TYPING.type } : { next: { ...s, phase: 'hold' }, delay: TYPING.hold };
+  if (s.phase === 'hold') return { next: { ...s, phase: 'erase' }, delay: TYPING.erase };
+  return s.len > 0
+    ? { next: { ...s, len: s.len - 1 }, delay: TYPING.erase }
+    : { next: { i: (s.i + 1) % examples.length, len: 0, phase: 'type' }, delay: TYPING.gap };
+}
+
+/** The example a click should complete to, or null when nothing is visible yet. */
+export function visibleExample(s: TypingState, examples: string[]): string | null {
+  return s.len > 0 ? examples[s.i] ?? null : null;
+}
+
 export function initSiteSearch(root: Document = document): void {
   const box = root.querySelector<HTMLElement>('[data-site-search]');
   if (!box) return;
@@ -91,6 +113,38 @@ export function initSiteSearch(root: Document = document): void {
   let pending: Promise<SearchEntry[]> | null = null;
   let results: SearchEntry[] = [];
   let active = -1;
+
+  // Typing placeholder state.
+  const examples: string[] = JSON.parse(box.dataset.examples || '[]');
+  const examplePrefix = box.dataset.examplePrefix ?? '';
+  const basePlaceholder = input.placeholder;
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let typing: TypingState = { i: 0, len: 0, phase: 'type' };
+  let typingTimer = 0;
+  let typingOn = false;
+  let inView = true;
+
+  const canType = () =>
+    !reduceMotion && examples.length > 0 && !input.value && root.activeElement !== input && !root.hidden && inView;
+  const stopTyping = () => {
+    window.clearTimeout(typingTimer);
+    typingOn = false;
+    input.placeholder = basePlaceholder;
+    box.classList.remove('is-typing');
+  };
+  const typeTick = () => {
+    if (!canType()) return stopTyping();
+    const { next, delay } = typingStep(typing, examples);
+    typing = next;
+    input.placeholder = `${examplePrefix}: ${examples[typing.i].slice(0, typing.len)}|`;
+    typingTimer = window.setTimeout(typeTick, delay);
+  };
+  const startTyping = (after = 0) => {
+    if (typingOn || !canType()) return;
+    typingOn = true;
+    box.classList.add('is-typing');
+    typingTimer = window.setTimeout(typeTick, after);
+  };
 
   const load = () =>
     (pending ??= fetch(indexUrl)
@@ -172,10 +226,30 @@ export function initSiteSearch(root: Document = document): void {
     input.setAttribute('aria-expanded', 'true');
   };
 
+  // Click/tap on an example being typed completes it and searches right away.
+  // (pointerdown runs before focus, so the focus handler below renders the results.)
+  input.addEventListener('pointerdown', () => {
+    const example = typingOn && !input.value ? visibleExample(typing, examples) : null;
+    if (!example) return;
+    input.value = example;
+    stopTyping();
+    requestAnimationFrame(() => input.setSelectionRange(example.length, example.length));
+  });
   input.addEventListener('focus', () => {
+    stopTyping();
     load();
     if (input.value.trim()) render();
   });
+  input.addEventListener('blur', () => startTyping(TYPING.gap));
+  root.addEventListener('visibilitychange', () => (root.hidden ? stopTyping() : startTyping(TYPING.gap)));
+  if ('IntersectionObserver' in window)
+    new IntersectionObserver(([e]) => {
+      inView = e.isIntersecting;
+      if (inView) startTyping(TYPING.gap);
+      else stopTyping();
+    }).observe(box);
+  // Start after the page has settled so the animation never competes with first paint.
+  startTyping(1200);
   input.addEventListener('input', render);
   input.addEventListener('keydown', (e) => {
     if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {

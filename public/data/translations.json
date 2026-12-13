@@ -350,7 +350,20 @@
       "results": "{n} results",
       "page": "Page",
       "loading": "Loading…",
-      "shortcut": "Press / to search"
+      "shortcut": "Press / to search",
+      "examplePrefix": "Search",
+      "examples": [
+        "Automations",
+        "Awards",
+        "Applications",
+        "Optimization",
+        "Platform",
+        "Data",
+        "Volunteering",
+        "Innovation",
+        "Social impact",
+        "Hackathons"
+      ]
     }
   },
   "pt": {
@@ -704,7 +717,20 @@
       "results": "{n} resultados",
       "page": "Página",
       "loading": "Carregando…",
-      "shortcut": "Pressione / para buscar"
+      "shortcut": "Pressione / para buscar",
+      "examplePrefix": "Busque",
+      "examples": [
+        "Automações",
+        "Prêmios",
+        "Aplicações",
+        "Otimização",
+        "Plataforma",
+        "Dados",
+        "Voluntariado",
+        "Inovação",
+        "Impacto social",
+        "Hackathons"
+      ]
     }
   }
 }
