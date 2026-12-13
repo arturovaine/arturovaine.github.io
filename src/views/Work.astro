@@ -50,6 +50,7 @@ const json = JSON.stringify(modalData).replace(/</g, '\\u003c');
           const text = p.featured && p.modal?.fullDescription ? p.modal.fullDescription : p.description;
           return (
             <button
+              id={p.id}
               type="button"
               class:list={['card group project project-card', { 'project-card-featured': p.featured }]}
               hidden={i >= LIMIT}

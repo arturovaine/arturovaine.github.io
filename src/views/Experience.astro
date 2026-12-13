@@ -37,7 +37,7 @@ function splitTitle(title: string): { head: string; company: string; suffix: str
             {items.map((exp, i) => {
               const parts = splitTitle(exp.title);
               return (
-                <li class:list={['ml-6', { 'mb-10': i < items.length - 1 }]}>
+                <li id={exp.id} class:list={['ml-6', { 'mb-10': i < items.length - 1 }]}>
                   <span class="absolute -left-[7px] mt-1.5 h-3.5 w-3.5 rounded-full bg-white" aria-hidden="true"></span>
                   <div class="border border-white/10 bg-neutral-900/60 p-4">
                     <div class="flex gap-4">

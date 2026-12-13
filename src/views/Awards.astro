@@ -27,7 +27,7 @@ const trinity = loadData<Trinity>('aeronautical-trinity', lang);
         {awards.map((a) => {
           const large = a.logoSize === 'large';
           return (
-            <article class="group border border-white/10 bg-neutral-900/60 hover:border-white/20 transition-colors flex flex-col p-6" style={`min-height: ${large ? 336 : 280}px;`}>
+            <article id={a.id} class="group border border-white/10 bg-neutral-900/60 hover:border-white/20 transition-colors flex flex-col p-6" style={`min-height: ${large ? 336 : 280}px;`}>
               <div class="flex items-center justify-between mb-4">
                 <div class="text-xs font-medium text-neutral-400">{a.year}</div>
                 {a.url && (
