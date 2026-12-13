@@ -1,0 +1,48 @@
+---
+// Site-wide search, shown in the home hero. The index is a static JSON file per
+// language (src/pages/**/search-index.json.ts), fetched on first focus.
+import Icon from '../Icon.astro';
+import { localePath, useTranslations, type Lang } from '../../lib/i18n';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const s = useTranslations(lang).search;
+const indexUrl = localePath(lang, '/search-index.json');
+---
+<div
+  class="site-search"
+  role="search"
+  data-site-search
+  data-index-url={indexUrl}
+  data-no-results={s.noResults}
+  data-results-label={s.results}
+  data-loading={s.loading}
+  data-example-prefix={s.examplePrefix}
+  data-examples={JSON.stringify(s.examples)}
+>
+  <label for="site-search-input" class="sr-only">{s.label}</label>
+  <div class="site-search-field">
+    <Icon name="search" class="site-search-icon w-4 h-4" />
+    <input
+      id="site-search-input"
+      type="search"
+      autocomplete="off"
+      spellcheck="false"
+      placeholder={s.placeholder}
+      role="combobox"
+      aria-autocomplete="list"
+      aria-expanded="false"
+      aria-controls="site-search-results"
+      aria-describedby="site-search-hint"
+    />
+    <kbd class="site-search-kbd" aria-hidden="true">/</kbd>
+  </div>
+  <span id="site-search-hint" class="sr-only">{s.shortcut}</span>
+  <ul id="site-search-results" class="site-search-results" role="listbox" aria-label={s.label} hidden></ul>
+  <p class="sr-only" aria-live="polite" data-search-status></p>
+</div>
+
+<script>
+  import { initSiteSearch } from '../../scripts/siteSearch';
+  initSiteSearch();
+</script>

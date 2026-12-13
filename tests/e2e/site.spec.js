@@ -144,3 +144,52 @@ test('VLibras button on Portuguese pages only', async ({ page, context }) => {
   await page.goto('/');
   await expect(page.locator('#vlibras-access-wrapper')).toHaveCount(0);
 });
+
+test('hero search finds content and opens a project from the results', async ({ page }) => {
+  await page.goto('/');
+  const input = page.locator('#site-search-input');
+  await page.keyboard.press('/');
+  await expect(input).toBeFocused();
+  await input.fill('teto emergency');
+  const first = page.locator('#site-search-results [role="option"]').first();
+  await expect(first).toContainText('TETO');
+  await input.press('ArrowDown');
+  await expect(first).toHaveAttribute('aria-selected', 'true');
+  await input.press('Enter');
+  await expect(page).toHaveURL(/\/work\.html#teto-emergency-housing$/);
+  await expect(page.locator('dialog[open]')).toHaveCount(1);
+});
+
+test('hero search uses the Portuguese index on /pt/', async ({ page }) => {
+  await page.goto('/pt/');
+  await page.locator('#site-search-input').fill('premio');
+  await expect(page.locator('#site-search-results a').first()).toHaveAttribute('href', /^\/pt\//);
+  await page.locator('#site-search-input').fill('zzzqqq');
+  await expect(page.locator('.site-search-empty')).toBeVisible();
+});
+
+test('search placeholder types examples; clicking completes the example and searches', async ({ page }) => {
+  await page.goto('/');
+  const input = page.locator('#site-search-input');
+  await expect(input).toHaveAttribute('placeholder', /^Search: \w{3,}/, { timeout: 5000 });
+  const shown = (await input.getAttribute('placeholder')).replace(/^Search: |\|$/g, '');
+  await input.click();
+  const value = await input.inputValue();
+  expect(value.startsWith(shown)).toBe(true);
+  expect(value.length).toBeGreaterThanOrEqual(shown.length);
+  await expect(page.locator('#site-search-results [role="option"]').first()).toBeVisible();
+});
+
+test('search placeholder stays still with reduced motion, and keyboard focus never fills it', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  const input = page.locator('#site-search-input');
+  await page.waitForTimeout(2000);
+  await expect(input).toHaveAttribute('placeholder', 'Search projects, experience, awards…');
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.goto('/');
+  await expect(input).toHaveAttribute('placeholder', /^Search: \w{3,}/, { timeout: 5000 });
+  await input.focus();
+  await expect(input).toHaveValue('');
+  await expect(input).toHaveAttribute('placeholder', 'Search projects, experience, awards…');
+});

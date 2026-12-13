@@ -29,7 +29,8 @@
         "title": "Pixel Art Portrait",
         "description": "Frame-by-frame animated digital illustrations crafted in retro pixel art style"
       },
-      "macbookCaption": "In 2018 I received first place in the Ozires Silva Award for Sustainable Entrepreneurship."
+      "macbookCaption": "In 2018 I received first place in the {award}.",
+      "macbookCaptionAward": "Ozires Silva Award for Sustainable Entrepreneurship"
     },
     "heroCards": {
       "software": {
@@ -342,6 +343,28 @@
       "contact": "Questions: arturo.vaine@gmail.com",
       "vlibrasTitle": "Accessibility: VLibras",
       "vlibras": "The Portuguese pages load VLibras, the Brazilian federal government’s tool that translates text into Libras (Brazilian Sign Language). Its button is served by vlibras.gov.br; the avatar and translation service are only loaded if you open it. It is an accessibility feature, not analytics, so it does not depend on the cookie banner."
+    },
+    "search": {
+      "label": "Search the site",
+      "placeholder": "Search projects, experience, awards…",
+      "noResults": "No results for “{q}”",
+      "results": "{n} results",
+      "page": "Page",
+      "loading": "Loading…",
+      "shortcut": "Press / to search",
+      "examplePrefix": "Search",
+      "examples": [
+        "Automations",
+        "Awards",
+        "Applications",
+        "Optimization",
+        "Platform",
+        "Data",
+        "Volunteering",
+        "Innovation",
+        "Social impact",
+        "Hackathons"
+      ]
     }
   },
   "pt": {
@@ -374,7 +397,8 @@
         "title": "Retrato em Pixel Art",
         "description": "Ilustrações digitais animadas quadro a quadro criadas em estilo retrô de pixel art"
       },
-      "macbookCaption": "Em 2018 recebi o primeiro lugar no Prêmio Ozires Silva de Empreendedorismo Sustentável."
+      "macbookCaption": "Em 2018 recebi o primeiro lugar no {award}.",
+      "macbookCaptionAward": "Prêmio Ozires Silva de Empreendedorismo Sustentável"
     },
     "heroCards": {
       "software": {
@@ -687,6 +711,28 @@
       "contact": "Dúvidas: arturo.vaine@gmail.com",
       "vlibrasTitle": "Acessibilidade: VLibras",
       "vlibras": "As páginas em português carregam o VLibras, ferramenta do Governo Federal que traduz o texto para Libras (Língua Brasileira de Sinais). O botão é servido por vlibras.gov.br; o avatar e o serviço de tradução só são carregados se você abri-lo. É um recurso de acessibilidade, não de análise, por isso não depende do banner de cookies."
+    },
+    "search": {
+      "label": "Buscar no site",
+      "placeholder": "Buscar projetos, experiência, prêmios…",
+      "noResults": "Nenhum resultado para “{q}”",
+      "results": "{n} resultados",
+      "page": "Página",
+      "loading": "Carregando…",
+      "shortcut": "Pressione / para buscar",
+      "examplePrefix": "Busque",
+      "examples": [
+        "Automações",
+        "Prêmios",
+        "Aplicações",
+        "Otimização",
+        "Plataforma",
+        "Dados",
+        "Voluntariado",
+        "Inovação",
+        "Impacto social",
+        "Hackathons"
+      ]
     }
   }
 }
