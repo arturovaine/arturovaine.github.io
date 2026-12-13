@@ -144,3 +144,26 @@ test('VLibras button on Portuguese pages only', async ({ page, context }) => {
   await page.goto('/');
   await expect(page.locator('#vlibras-access-wrapper')).toHaveCount(0);
 });
+
+test('hero search finds content and opens a project from the results', async ({ page }) => {
+  await page.goto('/');
+  const input = page.locator('#site-search-input');
+  await page.keyboard.press('/');
+  await expect(input).toBeFocused();
+  await input.fill('teto emergency');
+  const first = page.locator('#site-search-results [role="option"]').first();
+  await expect(first).toContainText('TETO');
+  await input.press('ArrowDown');
+  await expect(first).toHaveAttribute('aria-selected', 'true');
+  await input.press('Enter');
+  await expect(page).toHaveURL(/\/work\.html#teto-emergency-housing$/);
+  await expect(page.locator('dialog[open]')).toHaveCount(1);
+});
+
+test('hero search uses the Portuguese index on /pt/', async ({ page }) => {
+  await page.goto('/pt/');
+  await page.locator('#site-search-input').fill('premio');
+  await expect(page.locator('#site-search-results a').first()).toHaveAttribute('href', /^\/pt\//);
+  await page.locator('#site-search-input').fill('zzzqqq');
+  await expect(page.locator('.site-search-empty')).toBeVisible();
+});

@@ -1,5 +1,6 @@
 ---
 import Icon from '../Icon.astro';
+import SiteSearch from './SiteSearch.astro';
 import { pagePath, useTranslations, type Lang } from '../../lib/i18n';
 
 interface Props { lang: Lang }
@@ -20,6 +21,7 @@ const stack: [string, string][] = [
           <span class="hero-name-last">Vaine</span>
         </h1>
         <p class="hero-role">{h.role}</p>
+        <SiteSearch lang={lang} />
         <p class="hero-paragraph hero-lead mt-8 text-xl text-neutral-300 leading-relaxed" set:html={h.paragraph1} />
         <p class="hero-paragraph mt-5 text-base text-neutral-300 leading-relaxed" set:html={h.paragraph2} />
         <p class="hero-paragraph mt-5 text-base text-neutral-300 leading-relaxed" set:html={h.paragraph3} />
