@@ -76,6 +76,7 @@ export async function initModelViewer(container: HTMLElement): Promise<void> {
     renderer.domElement.addEventListener('dblclick', () => controls.reset());
 
     if (loading) loading.hidden = true;
+    container.querySelector<HTMLElement>('[data-viewer-hint]')?.removeAttribute('hidden');
 
     const axis = new THREE.Vector3(0.1, 0, 1).normalize();
     let visible = true;
