@@ -126,7 +126,22 @@
         "modelViewer": {
           "title": "Interactive 3D Viewer",
           "description": "CAD model designed in SolidWorks, rendered using Three.js. Drag to rotate, scroll to zoom.",
-          "viewOnBehance": "View on Behance"
+          "viewOnBehance": "View on Behance",
+          "hints": {
+            "label": "How to explore the 3D model",
+            "mouse": {
+              "rotate": "Drag to rotate",
+              "pan": "Right-drag or Shift+drag to move",
+              "zoom": "Scroll to zoom",
+              "reset": "Double-click to reset"
+            },
+            "touch": {
+              "rotate": "Drag to rotate",
+              "pan": "Two-finger drag to move",
+              "zoom": "Pinch to zoom",
+              "reset": "Double-tap to reset"
+            }
+          }
         }
       },
       "artworks": {
@@ -494,7 +509,22 @@
         "modelViewer": {
           "title": "Visualizador 3D Interativo",
           "description": "Modelo CAD projetado em SolidWorks, renderizado usando Three.js. Arraste para rotacionar, role para dar zoom.",
-          "viewOnBehance": "Ver no Behance"
+          "viewOnBehance": "Ver no Behance",
+          "hints": {
+            "label": "Como explorar o modelo 3D",
+            "mouse": {
+              "rotate": "Arraste para girar",
+              "pan": "Botão direito ou Shift+arraste para mover",
+              "zoom": "Role para dar zoom",
+              "reset": "Clique duplo para redefinir"
+            },
+            "touch": {
+              "rotate": "Arraste para girar",
+              "pan": "Arraste com dois dedos para mover",
+              "zoom": "Pinça para dar zoom",
+              "reset": "Toque duplo para redefinir"
+            }
+          }
         }
       },
       "artworks": {
