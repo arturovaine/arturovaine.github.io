@@ -30,13 +30,17 @@ img { max-width: 100%; height: auto; margin: 10px 0; page-break-inside: avoid; }
         page-break-inside: avoid; }
 .small { font-size: 9pt; color: #888; margin-top: 26px; border-top: 1px solid #ddd; padding-top: 8px; }
 b.money { color: #1d4ed8; }
-</style></head><body>
+</style><link rel="stylesheet" href="/reports-assets/shared/report-views.css">
+</head><body class="rv">
+<nav class="rv-menu" id="rv-menu" aria-label="Sections on this page"><p class="rv-menu-title">On this page</p><ul></ul></nav>
+<button class="rv-toggle" type="button" aria-expanded="false" aria-controls="rv-menu">Sections</button>
+
 <a href="/" data-backlink style="display:inline-block;margin:-16px 0 20px;font-size:10pt;color:#666;text-decoration:none">&larr; Arturo Vaine</a>
 
 <h1>Tutor-X: the market says you're worth more.</h1>
 <div class="subtitle">What the prices of 8,952 online English tutors say about one tutor's rate &mdash; September 2026</div>
 
-<div class="big">Tutor-X has taught <b>more lessons than 84% of all tutors</b> on the platform &mdash; yet
+<div class="big" id="gap" data-nav="The pricing gap">Tutor-X has taught <b>more lessons than 84% of all tutors</b> on the platform &mdash; yet
 their $20 is what US native tutors with <b>fewer than ten reviews</b> charge. Tutors with their track record
 charge <b class="money">$29</b>. That gap is worth about <b class="money">$12,000 a year</b> gross
 (&asymp; <b class="money">$9,700</b> after the platform's commission) at their current teaching pace.</div>
@@ -45,7 +49,7 @@ charge <b class="money">$29</b>. That gap is worth about <b class="money">$12,00
 
 <img src="/reports-assets/tutor-x-pricing-analysis/img-2.webp" width="1500" height="690" loading="lazy" decoding="async" alt="Price distribution of US native tutors with Tutor-X's $20 highlighted">
 
-<h2>What raising the price is worth</h2>
+<h2 id="worth" data-nav="What a raise is worth">What raising the price is worth</h2>
 <img src="/reports-assets/tutor-x-pricing-analysis/img-3.webp" width="1320" height="720" loading="lazy" decoding="async" alt="Yearly earnings at $20, $25 and $29 per lesson">
 
 <div class="fact"><b>A structural point in Tutor-X's favor: they are at the platform's best commission tier.</b>
@@ -55,7 +59,7 @@ worth 82 cents to them &mdash; while a new tutor undercutting them keeps only 67
 trial lessons pay the tutor nothing, each new student starts as a free lesson; the regular-lesson price has
 to carry the whole relationship.</div>
 
-<h2>Why it's safe to raise</h2>
+<h2 id="safe" data-nav="Why it&rsquo;s safe">Why it's safe to raise</h2>
 <img src="/reports-assets/tutor-x-pricing-analysis/img-4.webp" width="1350" height="690" loading="lazy" decoding="async" alt="Median lessons per student by price band">
 <p>To be fair about what this chart can and can't say: it doesn't prove that raising prices makes students
 stay &mdash; more likely, tutors who are worth more both charge more and keep students longer. But that's
@@ -65,16 +69,17 @@ staying because of the $20.</p>
 <div class="fact"><b>The 5.0 rating is safe.</b> Nearly nine out of ten tutors show 4.9+ stars, so a rare
 imperfect rating changes nothing. What actually matters is the <i>number</i> of reviews.</div>
 
-<h2>The one gap: not asking for reviews</h2>
+<h2 id="reviews" data-nav="The one gap: reviews">The one gap: not asking for reviews</h2>
 <img src="/reports-assets/tutor-x-pricing-analysis/img-6.webp" width="1500" height="600" loading="lazy" decoding="async" alt="Reviews per 1,000 lessons: Tutor-X versus experienced tutors">
 <p>Reviews are the platform's real currency &mdash; they're what justify each price step. Tutor-X has
 taught about 2,800 lessons but banked just over 20 reviews. The fix costs nothing: ask after every milestone
 (&ldquo;you reached your goal &mdash; would you leave a review?&rdquo;). At 50 reviews, the market
 comfortably supports <b class="money">$29&ndash;30</b>.</p>
 
-<h2>The plan</h2>
+<h2 id="plan" data-nav="The plan">The plan</h2>
 <div class="step"><div class="num">1</div><div><b>This week:</b> rewrite the profile headline to lead with
-the rarest qualifications &mdash; and make sure every teaching specialty is listed, to appear on the matching search pages.</div></div>
+the rarest qualifications, and make sure every teaching specialty is listed, to appear on the matching
+search pages.</div></div>
 <div class="step"><div class="num">2</div><div><b>Next new student:</b> set the rate to
 <b class="money">$25</b>. Current students keep their $20 &mdash; only new bookings change.</div></div>
 <div class="step"><div class="num">3</div><div><b>Every week:</b> ask one happy student for a review.
@@ -90,4 +95,5 @@ That's not ambitious &mdash; it's just what the peers already charge.</div></div
 group = US natives with 2,000&ndash;4,500 lifetime lessons. Earnings at ~110 lessons/month; net figures assume the platform's 18% commission floor (reached at 400+
 cumulative teaching hours; trial lessons pay the tutor $0).</div>
 
+<script src="/reports-assets/shared/report-views.js" defer></script>
 </body></html>
