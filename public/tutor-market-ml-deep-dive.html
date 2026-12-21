@@ -13,14 +13,14 @@
 <meta property="og:image" content="https://www.arturovaine.com/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 <style>
-:root { --ink:#1c1e21; --muted:#66707a; --pink:#e8467c; --soft:#fdf2f6; --line:#e6e8eb; }
+:root { --ink:#1c1e21; --muted:#66707a; --accent:#1d4ed8; --soft:#eff6ff; --line:#e6e8eb; }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
 body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
        color: var(--ink); background: #fff; font-size: 16px; line-height: 1.65;
        max-width: 880px; margin: 0 auto; padding: 56px 32px 88px; }
 h1 { font-size: 34px; line-height: 1.15; margin: 0 0 8px; letter-spacing: -0.5px; }
-h2 { font-size: 22px; margin: 56px 0 16px; padding-bottom: 8px; border-bottom: 2px solid var(--pink); }
+h2 { font-size: 22px; margin: 56px 0 16px; padding-bottom: 8px; border-bottom: 2px solid var(--accent); }
 h3 { font-size: 17px; margin: 30px 0 10px; }
 .subtitle { color: var(--muted); font-size: 17px; font-style: italic; margin-bottom: 4px; }
 .meta { color: #98a0a6; font-size: 13px; margin-bottom: 44px; }
@@ -29,14 +29,14 @@ th, td { padding: 8px 14px; font-size: 14px; text-align: left; border: none; bor
 th { border-bottom: 2px solid var(--ink); font-weight: 600; background: none; }
 tr:nth-child(even) td { background: #fafbfc; }
 img { max-width: 100%; height: auto; margin: 20px 0; border: 1px solid var(--line); border-radius: 8px; }
-.callout { background: var(--soft); border-left: 4px solid var(--pink); border-radius: 0 8px 8px 0;
+.callout { background: var(--soft); border-left: 4px solid var(--accent); border-radius: 0 8px 8px 0;
            padding: 18px 22px; margin: 26px 0; }
 .cols { display: flex; gap: 16px; flex-wrap: wrap; }
 ul { margin: 10px 0; padding-left: 24px; }
 li { margin-bottom: 7px; }
 .small { font-size: 13px; color: #55606a; }
 code { background: #f4f5f7; padding: 2px 6px; border-radius: 4px; font-size: 14px; }
-a { color: var(--pink); }
+a { color: var(--accent); }
 .pagebreak { }
 @media (max-width: 640px) {
   body { padding: 32px 18px 56px; font-size: 15px; }
@@ -58,11 +58,11 @@ a { color: var(--pink); }
 <div class="subtitle">Clustering &amp; classification with scikit-learn</div>
 <div class="meta">8,952 unique tutors &middot; 161 countries &middot; collected 1&ndash;2 September 2026 &middot; prices in USD per 50-minute lesson</div>
 
-<p>The platform is an online tutoring marketplace that connects students with independent
+<p>The platform studied here is an online tutoring marketplace that connects students with independent
 tutors for one-on-one video lessons; English is by far its largest category, with tens of thousands of tutors competing
 worldwide. Every tutor sets their own price and is sold through a listing card showing a handful of public signals:
 price per lesson, country of origin, star rating, review count, active students, lifetime lessons taught, a
-&ldquo;native speaker&rdquo; label, and platform badges such as <i>Super Tutor</i>. Students pick from ranked search
+&ldquo;native speaker&rdquo; label, and platform badges, including one awarded for performance. Students pick from ranked search
 results, and the platform takes a commission on every lesson &mdash; so those few card signals effectively decide who
 gets hired and at what price.</p>
 <p>This report takes 8,952 of those listing cards for English tutors and asks what machine learning can extract from
@@ -75,7 +75,7 @@ the price</i>; the other predicts whether a tutor holds a <b>top-quartile roster
 signals alone. Both beat chance comfortably &mdash; and both err in the same telling direction: they are cautious,
 missing real premiums and full rosters more often than they invent fake ones.</p>
 
-<img src="/reports-assets/tutor-market-ml-deep-dive/img-1.webp" width="1459" height="669" decoding="async" alt="Confusion matrices for the premium-price and full-roster models on the held-out test set">
+<img src="/reports-assets/tutor-market-ml-deep-dive/img-1.webp" width="1459" height="677" decoding="async" alt="Confusion matrices for the premium-price and full-roster models on the held-out test set">
 
 <div class="callout"><b>Executive summary.</b> Averages and cross-tabs describe this market; here the algorithms draw
 the map instead. Four findings survive cross-validation:
@@ -115,17 +115,17 @@ not predictors of it.</li>
 the three-cluster solution just rediscovers &ldquo;newcomers, non-natives, natives.&rdquo; At k&nbsp;=&nbsp;5 the
 established pool splits into economically distinct tiers, so that is the segmentation reported here.</p>
 
-<img src="/reports-assets/tutor-market-ml-deep-dive/img-2.webp" width="1569" height="671" loading="lazy" decoding="async" alt="Silhouette score and inertia versus number of clusters; k=5 chosen">
+<img src="/reports-assets/tutor-market-ml-deep-dive/img-2.webp" width="1383" height="703" loading="lazy" decoding="async" alt="Silhouette score and inertia versus number of clusters; k=5 chosen">
 
 <p>Projected onto two principal components, the market is a career conveyor belt. PC1 (51% of variance) is the
 <b>track-record axis</b> &mdash; reviews, students, lessons, and retention all load on it together. PC2 is the
 <b>reputation axis</b>, dominated by rating. Tutors enter on the left, move right as they accumulate history&hellip;
 and a tiny group falls off the bottom.</p>
 
-<img src="/reports-assets/tutor-market-ml-deep-dive/img-3.webp" width="1207" height="887" loading="lazy" decoding="async" alt="PCA projection of tutors colored by the five KMeans clusters">
+<img src="/reports-assets/tutor-market-ml-deep-dive/img-3.webp" width="1207" height="895" loading="lazy" decoding="async" alt="PCA projection of tutors colored by the five KMeans clusters">
 
 <table>
-<tr><th></th><th>Archetype</th><th>Tutors</th><th>Median price</th><th>Lifetime lessons</th><th>Lessons / student</th><th>% native</th><th>% Super Tutor</th><th>Revenue share</th><th>Signature countries</th></tr>
+<tr><th></th><th>Archetype</th><th>Tutors</th><th>Median price</th><th>Lifetime lessons</th><th>Lessons / student</th><th>% native</th><th>% with performance badge</th><th>Revenue share</th><th>Signature countries</th></tr>
 <tr><td><b>C4</b></td><td><b>Native incumbents</b></td><td>2,630 (29%)</td><td>$24</td><td>2,021</td><td>123</td><td>100%</td><td>30%</td><td><b>69.1%</b></td><td>US, UK, South Africa</td></tr>
 <tr><td><b>C3</b></td><td><b>Non-native professionals</b></td><td>2,572 (29%)</td><td>$18</td><td>685</td><td>81</td><td>0%</td><td>24%</td><td>27.9%</td><td>Ukraine, Brazil, T&uuml;rkiye</td></tr>
 <tr><td><b>C2</b></td><td><b>Climbing natives</b></td><td>1,693 (19%)</td><td>$15</td><td>198</td><td>31</td><td>100%</td><td>17%</td><td>2.7%</td><td>US, UK, Cameroon</td></tr>
@@ -133,7 +133,7 @@ and a tiny group falls off the bottom.</p>
 <tr><td><b>C0</b></td><td><b>The graveyard</b></td><td>45 (0.5%)</td><td>$8</td><td>41</td><td>18</td><td>56%</td><td>0%</td><td>&asymp;0%</td><td>Cameroon, US, Ukraine</td></tr>
 </table>
 
-<img src="/reports-assets/tutor-market-ml-deep-dive/img-4.webp" width="1321" height="999" loading="lazy" decoding="async" alt="Bar charts of median price, lessons, percent native and revenue share per cluster">
+<img src="/reports-assets/tutor-market-ml-deep-dive/img-4.webp" width="1321" height="1007" loading="lazy" decoding="async" alt="Bar charts of median price, lessons, percent native and revenue share per cluster">
 
 <div class="callout"><b>Three things the clusters say that the averages didn&rsquo;t.</b>
 <ul>
@@ -148,7 +148,7 @@ isolates it as its own cluster: you don&rsquo;t stay in this market with 3 stars
 lifetime revenue proxy (price &times; lessons). The &ldquo;market&rdquo; the money sees is essentially C3 and C4.</li>
 </ul></div>
 
-<img src="/reports-assets/tutor-market-ml-deep-dive/img-5.webp" width="1198" height="664" loading="lazy" decoding="async" alt="Boxplot of price distribution by cluster">
+<img src="/reports-assets/tutor-market-ml-deep-dive/img-5.webp" width="1198" height="672" loading="lazy" decoding="async" alt="Boxplot of price distribution by cluster">
 
 <h2>3 &middot; What predicts a premium price</h2>
 <p>Can a model spot a top-quartile price (&ge;$25) without seeing the price? Yes &mdash; cross-validated AUC
@@ -157,7 +157,7 @@ price level</i> (the median price of their country) and AUC collapses by 0.23. S
 moves. Track record (retention, lifetime lessons) comes a distant second; ratings, reviews, and badges are rounding
 errors.</p>
 
-<img src="/reports-assets/tutor-market-ml-deep-dive/img-6.webp" width="1381" height="743" loading="lazy" decoding="async" alt="Permutation importance for the premium-price Random Forest">
+<img src="/reports-assets/tutor-market-ml-deep-dive/img-6.webp" width="1381" height="751" loading="lazy" decoding="async" alt="Permutation importance for the premium-price Random Forest">
 
 <div class="callout"><b>The passport premium is a country premium.</b> On its own, the native-speaker flag looks
 decisive &mdash; natives charge far more. The model sharpens that: <i>conditional on country price level, the native flag&rsquo;s
@@ -167,7 +167,7 @@ permutation importance is zero</i> (&minus;0.003). &ldquo;Native&rdquo; pays onl
 <p>How simple can the pricing rule get? A depth-3 decision tree &mdash; three questions &mdash; reaches AUC 0.80,
 almost matching the 400-tree forest:</p>
 
-<img src="/reports-assets/tutor-market-ml-deep-dive/img-7.webp" width="1876" height="914" loading="lazy" decoding="async" alt="Depth-3 decision tree for premium price">
+<img src="/reports-assets/tutor-market-ml-deep-dive/img-7.webp" width="1876" height="922" loading="lazy" decoding="async" alt="Depth-3 decision tree for premium price">
 
 <p>Reading the right-hand path: country median &ge;&nbsp;$19 &rarr; roughly 300+ lifetime lessons &rarr; rating above
 4.8 &mdash; and the premium probability hits 60%, double the 30% base rate. That is the entire premium formula:
@@ -178,16 +178,16 @@ almost matching the 400-tree forest:</p>
 students)? Given only what a student sees on the card before choosing &mdash; price, rating, native flag, badge,
 country &mdash; the model reaches just AUC 0.69.</p>
 
-<img src="/reports-assets/tutor-market-ml-deep-dive/img-8.webp" width="954" height="767" loading="lazy" decoding="async" alt="ROC curves for premium-price and full-roster models">
+<img src="/reports-assets/tutor-market-ml-deep-dive/img-8.webp" width="954" height="775" loading="lazy" decoding="async" alt="ROC curves for premium-price and full-roster models">
 
 <p>That gap is the finding. The market prices tutors by a rigid, almost mechanical formula (AUC 0.82 from one
 feature), but it does <i>not</i> allocate students by one. Demand runs on things the card can&rsquo;t fully see &mdash;
 subject fit, availability, video quality, word of mouth.</p>
 
-<img src="/reports-assets/tutor-market-ml-deep-dive/img-9.webp" width="1566" height="716" loading="lazy" decoding="async" alt="Feature importance for demand model and demand versus relative price curve">
+<img src="/reports-assets/tutor-market-ml-deep-dive/img-9.webp" width="1566" height="724" loading="lazy" decoding="async" alt="Feature importance for demand model and demand versus relative price curve">
 
-<p>Of the visible signals, <b>rating</b> matters most (importance 0.09), then the native flag (0.04) and the Super
-Tutor badge (0.02). And price? <i>Slightly negative</i> importance &mdash; shuffling it doesn&rsquo;t hurt the model at
+<p>Of the visible signals, <b>rating</b> matters most (importance 0.09), then the native flag (0.04) and the performance
+badge (0.02). And price? <i>Slightly negative</i> importance &mdash; shuffling it doesn&rsquo;t hurt the model at
 all. Yet the raw curve on the right rises monotonically: tutors at &gt;3&times; their country median are full 41% of
 the time, versus 23% for everyone at or below the median.</p>
 
@@ -207,8 +207,8 @@ anything the card doesn&rsquo;t already tell you.</div>
 <td>Concentration has a <i>shape</i>: it is one specific archetype (29% of tutors, native, 2,000+ lessons) taking 69%, while 42% of tutors share 3%.</td></tr>
 <tr><td>Expensive tutors keep students longer (retention by price band).</td>
 <td>The full demand curve is monotone in <i>relative</i> price &mdash; and a leakage-controlled model shows the price itself carries no independent demand signal.</td></tr>
-<tr><td>The Super Tutor badge correlates with retention; &ldquo;Professional&rdquo; is decoration.</td>
-<td>Confirmed under permutation: Super Tutor is the 3rd demand signal (0.02) and a rounding error for price (0.008).</td></tr>
+<tr><td>The performance badge correlates with retention; the credential badge is decoration.</td>
+<td>Confirmed under permutation: the performance badge is the 3rd demand signal (0.02) and a rounding error for price (0.008).</td></tr>
 <tr><td>Market has arrival cohorts and a long tail.</td>
 <td>The tail has structure: a career conveyor (PC1 = track record), a ladder natives climb in two steps, a wall non-natives either clear or exit at &mdash; and a 45-tutor graveyard proving that bad ratings end careers.</td></tr>
 </table>
