@@ -7,14 +7,18 @@ test('explorer: each market has its own data, filters and ideas', async ({ page 
   page.on('pageerror', (e) => errors.push(e.message));
   await page.goto(URL);
   await expect(page.locator('#chips')).toContainText('8,991 of 8,991');
-  await expect(page.locator('#panel')).not.toContainText('Italian');
+  await expect(page.locator('#panel')).not.toContainText('Italian', { useInnerText: true });
+  // On small screens the filters start folded.
+  if (!(await page.locator('#f_badge').isVisible())) await page.locator('.side summary').click();
   await page.selectOption('#f_badge', '1');
   await expect(page.locator('.chip')).toHaveCount(1);
+  await expect(page.locator('#advice')).toBeHidden();
   await page.getByRole('tab', { name: 'Italian' }).click();
+  await expect(page.locator('#advice')).toBeVisible();
   await expect(page.locator('#chips')).toContainText('4,035 of 4,035');
   await expect(page.locator('.chip')).toHaveCount(0);
   await expect(page.locator('#f_type')).toBeVisible();
-  await expect(page.locator('#panel')).not.toContainText('English');
+  await expect(page.locator('#about')).toContainText('4,035');
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
   expect(overflow).toBeLessThanOrEqual(0);
   expect(errors).toEqual([]);
