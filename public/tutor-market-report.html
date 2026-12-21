@@ -13,14 +13,14 @@
 <meta property="og:image" content="https://www.arturovaine.com/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 <style>
-:root { --ink:#1c1e21; --muted:#66707a; --pink:#e8467c; --soft:#fdf2f6; --line:#e6e8eb; }
+:root { --ink:#1c1e21; --muted:#66707a; --accent:#1d4ed8; --soft:#eff6ff; --line:#e6e8eb; }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
 body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
        color: var(--ink); background: #fff; font-size: 16px; line-height: 1.65;
        max-width: 880px; margin: 0 auto; padding: 56px 32px 88px; }
 h1 { font-size: 34px; line-height: 1.15; margin: 0 0 8px; letter-spacing: -0.5px; }
-h2 { font-size: 22px; margin: 56px 0 16px; padding-bottom: 8px; border-bottom: 2px solid var(--pink); }
+h2 { font-size: 22px; margin: 56px 0 16px; padding-bottom: 8px; border-bottom: 2px solid var(--accent); }
 h3 { font-size: 17px; margin: 30px 0 10px; }
 .subtitle { color: var(--muted); font-size: 17px; font-style: italic; margin-bottom: 4px; }
 .meta { color: #98a0a6; font-size: 13px; margin-bottom: 44px; }
@@ -29,7 +29,7 @@ th, td { padding: 8px 14px; font-size: 14px; text-align: left; border: none; bor
 th { border-bottom: 2px solid var(--ink); font-weight: 600; background: none; }
 tr:nth-child(even) td { background: #fafbfc; }
 img { max-width: 100%; height: auto; margin: 20px 0; border: 1px solid var(--line); border-radius: 8px; }
-.callout { background: var(--soft); border-left: 4px solid var(--pink); border-radius: 0 8px 8px 0;
+.callout { background: var(--soft); border-left: 4px solid var(--accent); border-radius: 0 8px 8px 0;
            padding: 18px 22px; margin: 26px 0; }
 .cols { display: flex; gap: 16px; flex-wrap: wrap; }
 ul { margin: 10px 0; padding-left: 24px; }
@@ -55,17 +55,17 @@ code { background: #f4f5f7; padding: 2px 6px; border-radius: 4px; font-size: 14p
 
 <h1>The Online English-Tutor Market</h1>
 <div class="subtitle">Comprehensive market analysis &amp; tutor case study</div>
-<div class="meta">8,952 unique tutors &middot; 161 countries &middot; 8 site locales &middot; collected 1&ndash;2 September 2026 from public listing pages &middot; prices in USD per 50-minute lesson &middot; <a href="tutor-market-ml-deep-dive.html" style="color:var(--pink)">ML deep dive &rarr;</a></div>
+<div class="meta">8,952 unique tutors &middot; 161 countries &middot; 8 site locales &middot; collected 1&ndash;2 September 2026 from public listing pages &middot; prices in USD per 50-minute lesson &middot; <a href="tutor-market-ml-deep-dive.html" style="color:var(--accent)">ML deep dive &rarr;</a></div>
 
 <div class="callout"><b>Executive summary.</b> Where a tutor is from is the price system: country explains
 41% of price variance, the &ldquo;native speaker&rdquo; flag alone explains none. &ldquo;Native&rdquo; spans two unrelated
 markets ($25 median for US/UK/CA/AU/IE/NZ natives vs $10 for natives from other countries). The platform median is $17 &mdash; but
-The platform&rsquo;s promoted storefront shows a $38 slate. Ratings are saturated at 4.9+; review <i>count</i> is the real
+the platform&rsquo;s promoted storefront shows a $38 slate. Ratings are saturated at 4.9+; review <i>count</i> is the real
 reputation currency. Higher-priced tutors keep students ~2.3&times; longer than lower-priced ones. And the case-study tutor
 &mdash; an example profile at $20/lesson &mdash; is charging newcomer prices on a top-16% track record, roughly $12k/year below the peer benchmark.</div>
 
 <h2>1 &middot; Geography is the price system</h2>
-<img src="/reports-assets/tutor-market-report/img-1.webp" width="1350" height="540" decoding="async">
+<img src="/reports-assets/tutor-market-report/img-1.webp" width="1350" height="600" decoding="async">
 <table>
 <tr><th>Segment</th><th>n</th><th>Median</th><th>p75</th></tr>
 <tr><td>Western natives (US/UK/CA/AU/IE/NZ)</td><td>2,942</td><td><b>$25</b></td><td>$32</td></tr>
@@ -76,14 +76,14 @@ reputation currency. Higher-priced tutors keep students ~2.3&times; longer than 
 share a checkbox, not a market. Cameroon is the <b>third-largest native-tutor country</b> on the platform
 (586 tutors) &mdash; ahead of Canada and Australia. Within the same country, natives carry a modest real
 premium: $19 vs $15 (~+25%).</p>
-<img src="/reports-assets/tutor-market-report/img-2.webp" width="1650" height="975" loading="lazy" decoding="async">
+<img src="/reports-assets/tutor-market-report/img-2.webp" width="1650" height="1020" loading="lazy" decoding="async">
 
 <div class="pagebreak"></div>
 <h2>2 &middot; Price landscape &amp; reputation dynamics</h2>
 <img src="/reports-assets/tutor-market-report/img-3.webp" width="1500" height="690" loading="lazy" decoding="async">
 <ul>
 <li>Median <b>$17</b>; decile spread $6 &rarr; $35. 21% of tutors charge under $10; only 21 tutors touch $100.</li>
-<li>48% of prices are multiples of $5 &mdash; $10/$15/$20/$25 are the shelves of the market (pink spikes above).</li>
+<li>47% of prices are multiples of $5 &mdash; $10/$15/$20/$25 are the shelves of the market (dark blue spikes above).</li>
 <li><b>Newcomers price like newcomers:</b> the 1,403 tutors with zero reviews enter at $12 median vs $18
 established; US-native newcomers enter at $15 vs $25 &mdash; a 40% discount. &ldquo;Start low, climb with
 reviews&rdquo; is the de facto market convention.</li>
@@ -96,9 +96,8 @@ plateaus; beyond that, reviews keep paying only inside premium segments.</li>
 <li>Experience is a power law: median 564 lifetime lessons, p99 = 10,038, max 22,694 (~19,000 hours).</li>
 <li>Lifetime gross proxy (price &times; lessons): &asymp; <b>$270M</b> across the sample; median tutor &asymp; $9,200
 lifetime. By country: US $56M, UK $55M, then Ukraine $22M.</li>
-<li><b>The platform&rsquo;s commission (verified):</b> 100% of every trial lesson, plus a sliding cut on regular
-lessons by cumulative hours &mdash; 33% (0&ndash;20h) &rarr; 28% (21&ndash;50h) &rarr; 25% (51&ndash;200h)
-&rarr; 22% (201&ndash;400h) &rarr; 18% floor (400+h). Take-home is 67&ndash;82% of the figures above. The
+<li><b>The platform&rsquo;s commission:</b> trial lessons pay the tutor nothing, and regular lessons carry a sliding
+cut that falls from 33% for new tutors to an 18% floor as teaching hours accumulate. Take-home is 67&ndash;82% of the figures above. The
 structure squeezes newcomers twice: the highest rate lands on the lowest prices ($12 median) while trials
 are free &mdash; an entering tutor can net under $8/lesson.</li>
 </ul>
@@ -109,12 +108,12 @@ are free &mdash; an entering tutor can net under $8/lesson.</li>
 <table>
 <tr><th>Badge</th><th>n</th><th>Median price</th><th>Retention (lessons/student)</th></tr>
 <tr><td>none</td><td>3,048</td><td>$15</td><td>88</td></tr>
-<tr><td>Professional</td><td>4,230</td><td>$16</td><td>80</td></tr>
-<tr><td>Super Tutor</td><td>371</td><td><b>$22</b></td><td><b>99</b></td></tr>
-<tr><td>Super Tutor + Professional</td><td>1,303</td><td><b>$22</b></td><td>90</td></tr>
+<tr><td>Credential badge</td><td>4,230</td><td>$16</td><td>80</td></tr>
+<tr><td>Performance badge</td><td>371</td><td><b>$22</b></td><td><b>99</b></td></tr>
+<tr><td>Both badges</td><td>1,303</td><td><b>$22</b></td><td>90</td></tr>
 </table>
-<p>The credential-based &ldquo;Professional&rdquo; badge carries a $1 premium and <i>worse</i> retention than no
-badge at all. The performance-based Super Tutor badge carries +$7 and the best retention on the platform.</p>
+<p>The credential badge carries a $1 premium and <i>worse</i> retention than no
+badge at all. The performance badge carries +$7 and the best retention on the platform.</p>
 
 <h3>Country profiles (top 10 by supply)</h3>
 <table>
@@ -134,7 +133,7 @@ badge at all. The performance-based Super Tutor badge carries +$7 and the best r
 third-largest revenue pool. <b>South Africa</b> has the most experienced tutor base (1,526 median lessons,
 2&times; the US). <b>Cameroon</b> supplies 6.5% of tutors for 2.8% of revenue.</p>
 
-<img src="/reports-assets/tutor-market-report/img-5.webp" width="1500" height="810" loading="lazy" decoding="async">
+<img src="/reports-assets/tutor-market-report/img-5.webp" width="1500" height="840" loading="lazy" decoding="async">
 
 <h3>Expensive tutors keep students longer</h3>
 <table>
@@ -176,7 +175,7 @@ come with those lessons do more of the work (section 2).</li>
 comparison, these boxes clearly separate &mdash; UK and US medians sit far above Egypt&rsquo;s or
 Cameroon&rsquo;s &mdash; showing the country effect from section 1 in the raw data.</li>
 </ul>
-<img src="/reports-assets/tutor-market-report/img-6.webp" width="1960" height="1400" loading="lazy" decoding="async">
+<img src="/reports-assets/tutor-market-report/img-6.webp" width="1950" height="1410" loading="lazy" decoding="async">
 
 <div class="pagebreak"></div>
 <h2>4 &middot; Case study: pricing a top-16% tutor at $20</h2>
@@ -191,13 +190,13 @@ with <i>under ten reviews</i> charge, and sits below 58% of US natives.</li>
 <b>$29</b> (p75 $40). Matching them &asymp; <b>+$11,880/year</b> at this pace.</li>
 <li>Result is robust: widening to all 2,942 Western natives moves each rung by at most $1.</li>
 </ul>
-<img src="/reports-assets/tutor-market-report/img-7.webp" width="1500" height="660" loading="lazy" decoding="async">
+<img src="/reports-assets/tutor-market-report/img-7.webp" width="1500" height="690" loading="lazy" decoding="async">
 
 <h3>The one gap: review conversion (19th percentile)</h3>
 <p>The tutor banks about 8 reviews per 1,000 lessons vs the experienced-tutor median of 13 &mdash; slower than 81% of
 comparable tutors. Reviews gate the $26.5 &rarr; $30 rungs, and about 2,800 lessons of goodwill is an
 unusually large unharvested reserve.</p>
-<img src="/reports-assets/tutor-market-report/img-8.webp" width="1500" height="564" loading="lazy" decoding="async">
+<img src="/reports-assets/tutor-market-report/img-8.webp" width="1500" height="600" loading="lazy" decoding="async">
 
 <div class="pagebreak"></div>
 <h3>Why a raise is low-risk (from the market data)</h3>
@@ -205,18 +204,18 @@ unusually large unharvested reserve.</p>
 <li><b>Retention rises with price:</b> the $20&ndash;35 band keeps students 98 lessons vs 74 in $10&ndash;20.</li>
 <li><b>A low price doesn&rsquo;t buy visibility:</b> promoted tutors have a median price of $38, and 98% have 11+
 reviews (the example tutor qualifies with just over 20). Staying at $20 earns nothing algorithmically.</li>
-<li><b>The badge that pays:</b> US natives with Super Tutor sit at $28.50 vs $22 without. The
-&ldquo;Professional&rdquo; credential badge carries no premium anywhere in the data.</li>
+<li><b>The badge that pays:</b> US natives with the performance badge sit at $28.50 vs $22 without. The
+credential badge carries no premium anywhere in the data.</li>
 </ul>
 
 <h3>Recommendations</h3>
 <ul>
 <li><b>Now:</b> lead the profile headline with the rarest qualifications, and claim the specialty discovery pages that match them. Ask for a review at every milestone lesson.</li>
 <li><b>Next new student:</b> $25 (existing students keep their rate).</li>
-<li><b>At ~50 reviews:</b> reprice toward $29&ndash;30; pursue Super Tutor criteria in the dashboard.</li>
+<li><b>At ~50 reviews:</b> reprice toward $29&ndash;30; pursue the performance-badge criteria in the dashboard.</li>
 <li><b>Trajectory:</b> $26,400/yr today &rarr; &asymp;$38,000/yr at peer pricing, zero extra teaching hours.</li>
 </ul>
-<img src="/reports-assets/tutor-market-report/img-9.webp" width="1296" height="672" loading="lazy" decoding="async">
+<img src="/reports-assets/tutor-market-report/img-9.webp" width="1320" height="720" loading="lazy" decoding="async">
 
 <h2>5 &middot; What this means for learners</h2>
 <p>The storefront-vs-inventory gap works in reverse as shopping advice &mdash; the default &ldquo;top picks&rdquo;
@@ -229,7 +228,7 @@ the promoted price.</li>
 $80 US coaches. Decide what you need (accent model, exam prep, conversation volume) and filter for that.</li>
 <li><b>The value corner:</b> experienced non-Western natives and premium non-natives (Ukraine, South
 Africa) &mdash; 800+ lifetime lessons at $7&ndash;20.</li>
-<li>The &ldquo;Professional&rdquo; badge is decoration; Super Tutor actually correlates with retention.</li>
+<li>The credential badge is decoration; the performance badge actually correlates with retention.</li>
 </ul>
 
 <h2>6 &middot; Limitations</h2>
