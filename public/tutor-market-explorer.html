@@ -21,6 +21,7 @@ button,select,input{font:inherit;color:inherit}button{cursor:pointer}
 .side{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow-y:auto;border:1px solid var(--line);border-radius:12px;padding:16px;background:#fff}
 .side summary{font-weight:700;font-size:16px;color:var(--ink);margin-bottom:12px}.side details{margin:0}
 .filters{display:grid;grid-template-columns:1fr 1fr;gap:11px 10px}.filters label{grid-column:1/-1}.filters label.half{grid-column:auto}.filters select,.filters input[type=number]{width:100%}
+.filters select{appearance:none;-webkit-appearance:none;padding-right:30px;border-color:#bfd6f8;background:#eaf3ff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%231d4ed8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.5 1.5 6 6l4.5-4.5'/%3E%3C/svg%3E") no-repeat right 11px center/11px;cursor:pointer;text-overflow:ellipsis}.filters select:hover{border-color:var(--a)}.filters select.on{background-color:#d3e5ff;border-color:var(--a);font-weight:600}
 .filters label,.ctl label{display:grid;gap:3px;font-size:12.5px;color:var(--mut)}
 select,input[type=number]{height:38px;padding:0 9px;border:1px solid #b9c5d6;border-radius:8px;background:#fff;color:var(--ink);font-size:14px}
 input[type=number]{width:70px}select:disabled{background:#f3f5f8;color:#8b95a1}
@@ -112,7 +113,7 @@ function tog(k,v){const s=new Set(Q.f[k]||[]);s.has(v)?s.delete(v):s.add(v);cons
 function controls(R){const act=document.activeElement&&document.activeElement.id,one=k=>Q.f[k]&&Q.f[k].length===1?Q.f[k][0]:Q.f[k]?'many':'';
 const fs=(k)=>sel('f_'+k,DIM[k].l,[['','All'],...(Q.f[k]&&Q.f[k].length>1?[['many',Q.f[k].length+' selected']]:[]),...(k==='country'?LIST[Q.m]:DIM[k].c.map((c,i)=>[i,c]))],one(k),0,DIM[k].it&&Q.m===1);
 $('filters').innerHTML=''+['country','reviews','lessons','badge','cred','gen','years','booked','type'].filter(k=>!(DIM[k].it&&Q.m===1)).map(fs).join('')+`<label class="half">Price from<input id="lo" type="number" min="0" max="100" placeholder="$3" value="${Q.lo??''}"></label><label class="half">to<input id="hi" type="number" min="0" max="100" placeholder="$100" value="${Q.hi??''}"></label>`;
-for(const k in DIM){const e=$('f_'+k);if(e)e.onchange=()=>{if(e.value==='many')return;const f={...Q.f};e.value===''?delete f[k]:f[k]=[+e.value];set({f})}}
+for(const k in DIM){const e=$('f_'+k);if(e){e.classList.toggle('on',!!Q.f[k]);e.onchange=()=>{if(e.value==='many')return;const f={...Q.f};e.value===''?delete f[k]:f[k]=[+e.value];set({f})}}}
 for(const z of['lo','hi'])$(z).onchange=e=>set({[z]:e.target.value===''?null:+e.target.value});
 const ch=[];for(const[k,v]of Object.entries(Q.f))for(const x of v)ch.push(`<button class="chip" data-k="${k}" data-v="${x}" aria-label="Remove filter ${esc(DIM[k].l)}: ${esc(DIM[k].c[x])}">${esc(DIM[k].l)}: ${esc(DIM[k].c[x])} ×</button>`);if(Q.lo!==null||Q.hi!==null)ch.push(`<button class="chip" data-p="1" aria-label="Remove price filter">Price: $${Q.lo??3} to $${Q.hi??100} ×</button>`);
 $('chips').innerHTML=`<span><b>${R.length.toLocaleString('en-US')}</b> of ${(Q.m===2?N:C.m.filter(m=>m===Q.m).length).toLocaleString('en-US')} tutors</span>`+ch.join('')+(ch.length?'<button class="link" id="rs">Clear filters</button>':'');
