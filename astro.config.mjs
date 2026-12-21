@@ -11,6 +11,7 @@ import { inlineHashes } from './src/inline/index.mjs';
 const STANDALONE_PAGES = [
   '/cosmetics-catalogs.html',
   '/tutor-market-ml-deep-dive.html',
+  '/tutor-market-explorer.html',
   '/smb-market-analysis.html',
   '/tutor-x-pricing-analysis.html',
   '/gold-ring-engraver.html',

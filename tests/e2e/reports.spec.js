@@ -41,7 +41,7 @@ for (const path of TWO_VIEWS) {
     await expect(page.locator('#view-technical')).toBeVisible();
     await expect(page.locator('#view-plain')).toBeHidden();
     await expect(page).toHaveURL(/view=technical/);
-    await expect(page.locator('.rv-menu a').first()).toHaveAttribute('href', '#t-market');
+    await expect(page.locator('.rv-menu a').first()).toHaveAttribute('href', '#t-ideas');
     await page.keyboard.press('ArrowLeft');
     await expect(page.locator('#view-plain')).toBeVisible();
     await page.goto(`${path}#t-limits`);
