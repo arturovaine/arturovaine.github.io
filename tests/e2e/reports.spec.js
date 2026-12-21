@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 
-const TWO_VIEWS = ['/tutor-market-ml-deep-dive.html'];
+const TWO_VIEWS = ['/tutor-market-ml-deep-dive.html', '/italian-tutor-market.html'];
 const PAGES = [...TWO_VIEWS, '/tutor-x-pricing-analysis.html'];
 
 async function openMenu(page) {
@@ -52,5 +52,13 @@ for (const path of TWO_VIEWS) {
 test('the old market report address opens the technical report', async ({ page }) => {
   await page.goto('/tutor-market-report.html');
   await expect(page).toHaveURL(/tutor-market-ml-deep-dive\.html\?view=technical/);
+  await expect(page.locator('#view-technical')).toBeVisible();
+});
+
+test('the market selector switches reports and keeps the chosen kind', async ({ page }) => {
+  await page.goto('/tutor-market-ml-deep-dive.html?view=technical');
+  await page.locator('.rv-market').getByRole('link', { name: 'Italian' }).click();
+  await expect(page).toHaveURL(/italian-tutor-market\.html\?view=technical/);
+  await expect(page.locator('h1')).toContainText('Italian');
   await expect(page.locator('#view-technical')).toBeVisible();
 });

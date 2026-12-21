@@ -57,6 +57,8 @@
       t.setAttribute('aria-selected', String(on));
       t.tabIndex = on ? 0 : -1;
     }
+    // The market selector keeps the reader on the same kind of report.
+    for (const l of document.querySelectorAll('a[data-keep-view]')) l.search = name === views[0].dataset.view ? '' : `?view=${name}`;
     if (remember) history.replaceState(null, '', `?view=${name}`);
     buildMenu();
   }

@@ -39,11 +39,11 @@
   },
   {
     "id": "tutor-market-ml-deep-dive",
-    "title": "Deep Dive de ML no Mercado de Tutores",
-    "description": "Análise de machine learning de 8.952 tutores de inglês online: arquétipos via KMeans e modelos Random Forest de preço e demanda",
-    "image": "/src/assets/thumbs/tutor-market-ml-deep-dive.webp",
-    "alt": "Matrizes de confusão dos modelos Random Forest de preço premium e agenda cheia",
-    "url": "/tutor-market-ml-deep-dive.html",
+    "title": "Explorador do Mercado de Tutores Online",
+    "description": "Explorador interativo de dois mercados de tutores online, inglês e italiano: quanto cobram 13 mil tutores e o que acompanha um preço maior",
+    "image": "/src/assets/thumbs/tutor-market-explorer.webp",
+    "alt": "Gráficos de barras do que acompanha o preço: país no mercado de inglês, experiência e avaliações no de italiano",
+    "url": "/tutor-market-explorer.html",
     "branch": [
       "data"
     ],
@@ -54,14 +54,14 @@
       "pandas"
     ],
     "modal": {
-      "subtitle": "Clusterização e classificação em um marketplace de tutores",
-      "fullDescription": "Um deep dive de machine learning em 8.952 tutores de inglês online em 161 países, coletados de páginas públicas de listagem. A clusterização KMeans revela cinco arquétipos de mercado — incluindo uma classe incumbente com 29% dos tutores capturando 69% do proxy de receita — e classificadores Random Forest mostram que o nível de preço do país do tutor praticamente sozinho prevê preços premium (AUC 0,82), enquanto a demanda é bem mais difícil de prever apenas com os sinais da listagem (AUC 0,69).",
+      "subtitle": "Inglês e italiano, dois mercados bem diferentes",
+      "fullDescription": "Uma visão interativa de 8.991 tutores de inglês e 4.035 de italiano, separados porque os dois mercados funcionam de formas diferentes. No inglês, o país é o que mais acompanha o preço. No italiano, são a experiência e as avaliações. Cada mercado tem suas próprias ideias principais, filtros e gráficos, além de conselhos para novos tutores. Relatórios simplificados e técnicos aprofundam cada mercado, com clusterização e modelos Random Forest. As páginas estão em inglês.",
       "features": [
-        "Cinco arquétipos de tutores via KMeans, escolhidos com análise de silhueta e perfilados com PCA",
-        "Classificador de preço premium (AUC 0,82) com importância por permutação: o prêmio de falante nativo é na verdade um prêmio de país",
-        "Modelo de demanda com controle de vazamento mostrando agendas mais cheias em preços relativos maiores — qualidade transparecendo no preço, não preço gerando demanda",
-        "Árvore de decisão interpretável de profundidade 3 atingindo AUC 0,80 com três perguntas",
-        "Página de relatório totalmente autocontida com 9 gráficos matplotlib embutidos"
+        "Visões separadas para inglês e italiano, cada uma com suas ideias principais em linguagem simples",
+        "Filtros que atualizam todos os gráficos de uma vez, com links que guardam a visão escolhida",
+        "Conselhos para novos tutores em cada mercado, com base nas contas mais recentes",
+        "Grupos de tutores encontrados com KMeans e modelos de preço com Random Forest",
+        "Relatórios simplificados e técnicos sobre os dois mercados"
       ],
       "techStack": [
         "Python",

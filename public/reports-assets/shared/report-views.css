@@ -29,6 +29,14 @@ body.rv, .rv-menu { box-sizing: border-box; }
   .rv-menu.is-open { visibility: visible; opacity: 1; }
 }
 
+/* ---- market selector ---- */
+.rv-market { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: 0 0 18px; font-size: 15px; font-weight: 600; }
+.rv-market div { display: inline-flex; gap: 4px; padding: 4px; background: #e8eef7; border-radius: 12px; }
+.rv-market a { display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-width: 130px; min-height: 44px; border-radius: 9px; color: var(--rv-muted); text-decoration: none; }
+.rv-market a:hover { color: var(--rv-ink); }
+.rv-market a[aria-current] { background: var(--rv-accent); color: #fff; }
+.rv-market .fl { height: 16px; width: auto; border-radius: 2px; box-shadow: 0 0 0 1px rgba(23, 42, 94, .18); }
+
 /* ---- view tabs ---- */
 .rv-tabs { position: sticky; top: 0; z-index: 20; display: flex; gap: 6px; margin: 0 -8px 30px; padding: 12px 8px; background: rgba(255, 255, 255, .96); border-bottom: 1px solid var(--rv-line); }
 .rv-tabs button { min-height: 44px; padding: 0 18px; border: 1px solid transparent; border-radius: 9px; background: none; color: var(--rv-muted); font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; }
@@ -68,7 +76,7 @@ body.rv, .rv-menu { box-sizing: border-box; }
   .bars { padding: 16px; }
   .bars dt { max-width: 112px; }
 }
-@media print { .rv-menu, .rv-toggle, .rv-tabs { display: none; } body.rv { padding: 0; max-width: none; } }
+@media print { .rv-market, .rv-menu, .rv-toggle, .rv-tabs { display: none; } body.rv { padding: 0; max-width: none; } }
 
 /* ---- the main ideas, first thing in every report ---- */
 .ideas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 18px 0 32px; padding: 0; list-style: none; }

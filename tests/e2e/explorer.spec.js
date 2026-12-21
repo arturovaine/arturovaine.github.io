@@ -12,9 +12,9 @@ test('explorer: each market has its own data, filters and ideas', async ({ page 
   if (!(await page.locator('#f_badge').isVisible())) await page.locator('.side summary').click();
   await page.selectOption('#f_badge', '1');
   await expect(page.locator('.chip')).toHaveCount(1);
-  await expect(page.locator('#advice')).toBeHidden();
+  await expect(page.locator('#ao')).toContainText('your own country');
   await page.getByRole('tab', { name: 'Italian' }).click();
-  await expect(page.locator('#advice')).toBeVisible();
+  await expect(page.locator('#ao')).toContainText('verified');
   await expect(page.locator('#chips')).toContainText('4,035 of 4,035');
   await expect(page.locator('.chip')).toHaveCount(0);
   await expect(page.locator('#f_type')).toBeVisible();
