@@ -35,3 +35,16 @@ test('explorer: clicking a bar filters the page and the link keeps it', async ({
   await page.getByRole('button', { name: 'Clear filters' }).click();
   await expect(page.locator('.chip')).toHaveCount(0);
 });
+
+test('explorer: the address stays short and readable, and old links still open', async ({ page }) => {
+  await page.goto(URL);
+  await page.getByRole('tab', { name: 'Italian' }).click();
+  await expect(page).toHaveURL(/#italian$/);
+  await page.goto('about:blank');
+  await page.goto(`${URL}#italian&reviews=11-20&price=20-38`);
+  await expect(page.locator('.chip')).toHaveCount(2);
+  await page.goto('about:blank');
+  await page.goto(`${URL}#${encodeURIComponent(JSON.stringify({ m: 0, f: { badge: [1] } }))}`);
+  await expect(page.locator('#chips')).toContainText('of 4,035');
+  await expect(page.locator('.chip')).toHaveCount(1);
+});
