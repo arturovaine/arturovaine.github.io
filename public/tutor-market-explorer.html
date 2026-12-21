@@ -16,7 +16,7 @@
 h1{font-size:30px;line-height:1.2;letter-spacing:-.5px;margin:0 0 4px}h2{font-size:18px;margin:0 0 2px;line-height:1.3}p{margin:0}.sub{color:var(--mut)}
 button,select,input{font:inherit;color:inherit}button{cursor:pointer}
 :focus-visible{outline:2px solid var(--a);outline-offset:2px}
-.adv{margin-top:18px;padding-bottom:18px;scroll-margin-top:16px}.ag{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:30px;margin-top:14px}.ag ol{margin:0;padding-left:20px}.ag li{margin-bottom:11px}.ag li b{color:var(--a)}.ag h3{margin:0;font-size:15px}.ag .sub{font-size:13px}.ap{padding:9px 0;border-bottom:1px solid var(--line)}.ap:last-child{border:0}.ar{display:grid;grid-template-columns:172px minmax(40px,1fr) 118px;gap:10px;align-items:center;font-size:13.5px;line-height:1.6}.ar small{font-size:12.5px;font-weight:400;color:var(--mut);margin-left:3px}.ar b{white-space:nowrap;font-variant-numeric:tabular-nums}.ar i{display:block;height:12px}.ar s{display:block;height:100%;border-radius:0 3px 3px 0}.fine{font-size:13px;margin-top:12px}
+.adv{margin-top:18px;padding-bottom:18px;scroll-margin-top:16px}.ag{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:30px;margin-top:14px}.ag ol{margin:0;padding-left:20px}.ag li{margin-bottom:11px}.adv em{font-style:normal;font-weight:600;color:var(--a)}.ag li b em{font-weight:700;background:#dbeafe;border-radius:4px;padding:0 4px}.ag h3{margin:0;font-size:15px}.ag .sub{font-size:13px}.ap{padding:9px 0;border-bottom:1px solid var(--line)}.ap:last-child{border:0}.ar{display:grid;grid-template-columns:172px minmax(40px,1fr) 118px;gap:10px;align-items:center;font-size:13.5px;line-height:1.6}.ar small{font-size:12.5px;font-weight:400;color:var(--mut);margin-left:3px}.ar b{white-space:nowrap;font-variant-numeric:tabular-nums}.ar i{display:block;height:12px}.ar s{display:block;height:100%;border-radius:0 3px 3px 0}.fine{font-size:13px;margin-top:12px}
 .pick{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:20px 0 14px;font-weight:600}.mt{display:inline-flex;gap:4px;padding:4px;background:#e8eef7;border-radius:12px}.fl{height:16px;width:auto;border-radius:2px;box-shadow:0 0 0 1px rgba(23,42,94,.18)}.mt button{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-width:138px;height:44px;border:0;border-radius:9px;background:none;font-size:16px;font-weight:600;color:var(--mut)}.mt button:hover{color:var(--ink)}.mt button[aria-selected=true]{background:var(--a);color:#fff}.lay{display:grid;grid-template-columns:236px minmax(0,1fr);gap:28px;align-items:start}
 .side{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow-y:auto;border:1px solid var(--line);border-radius:12px;padding:16px;background:#fff}
 .side summary{font-weight:700;font-size:16px;color:var(--ink);margin-bottom:12px}.side details{margin:0}
@@ -58,16 +58,16 @@ details{margin-top:8px;font-size:13px}summary{cursor:pointer;color:var(--mut)}.t
 <section class="card"><h2>Tutor by tutor</h2><p class="sub">Each dot is a tutor. Move over the dots to read them.</p><div class="ctl" id="sc"></div><div class="plot" id="scatter"></div></section>
 <section class="card"><h2>How concentrated is the work?</h2><p class="sub">Move along the curve to see what the top tutors hold.</p><div class="ctl" id="lc"></div><div class="plot" id="lorenz"></div></section>
 </div>
-<section class="card adv" id="advice" aria-labelledby="ah" hidden><h2 id="ah">Advice for new tutors</h2><p class="sub">Don&rsquo;t compete on being the cheapest. Finish your profile, win your first students and turn them into reviews.</p>
+<section class="card adv" id="advice" aria-labelledby="ah" hidden><h2 id="ah">Advice for new tutors</h2><p class="sub">Don&rsquo;t compete on being <em>the cheapest</em>. <em>Finish your profile</em>, win your <em>first students</em> and turn them into <em>reviews</em>.</p>
 <div class="ag"><ol>
-<li><b>Get verified first.</b> It shows the widest gap between new tutors with and without students. Add any teaching certificate you have.</li>
-<li><b>Show your real experience and every language you speak.</b> Many tutors show 0 years, perhaps because they left it blank.</li>
-<li><b>Start at around $12 to $18.</b> Going lower doesn&rsquo;t seem to bring in more students.</li>
-<li><b>Ask happy students for a review.</b> Tutors with 5 to 10 reviews have usually taught about 250 lessons, so asking early helps you stand out.</li>
-<li><b>Raise your price as reviews come in.</b> Typical prices go from $14 with none to $20 at 6 to 10 and $25 at 11 to 20.</li>
-<li><b>Work towards the performance badge.</b> At 11 to 20 reviews, tutors with it typically charge $28, and those without it $20.50.</li></ol>
+<li><b>Get <em>verified</em> first.</b> It shows the <em>widest gap</em> between new tutors with and without students. Add any <em>teaching certificate</em> you have.</li>
+<li><b>Show your real <em>experience</em> and every <em>language</em> you speak.</b> Many tutors show <em>0 years</em>, perhaps because they left it blank.</li>
+<li><b>Start at around <em>$12 to $18</em>.</b> <em>Going lower</em> doesn&rsquo;t seem to bring in more students.</li>
+<li><b><em>Ask</em> happy students <em>for a review</em>.</b> Tutors with <em>5 to 10 reviews</em> have usually taught about <em>250 lessons</em>, so <em>asking early</em> helps you stand out.</li>
+<li><b><em>Raise your price</em> as reviews come in.</b> Typical prices go from <em>$14</em> with none to <em>$20</em> at 6 to 10 and <em>$25</em> at 11 to 20.</li>
+<li><b>Work towards the <em>performance badge</em>.</b> At 11 to 20 reviews, tutors with it typically charge <em>$28</em>, and those without it <em>$20.50</em>.</li></ol>
 <div><h3>New tutors who already have students</h3><p class="sub" id="an"></p><div id="ab"></div></div></div>
-<p class="sub fine">These are patterns, not proof. Verified tutors may simply be more committed, or have been around longer. Tutors who gave up are not in the data. The filters do not change this section.</p></section>
+<p class="sub fine">These are <em>patterns, not proof</em>. Verified tutors may simply be more committed, or have been around longer. Tutors who <em>gave up</em> are not in the data. The filters do not change this section.</p></section>
 <ul class="notes" id="notes"></ul></main></div>
 <div id="tip" role="status"></div>
 <script>
