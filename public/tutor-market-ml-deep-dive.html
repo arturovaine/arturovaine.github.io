@@ -1,14 +1,14 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The Online English-Tutor Market — ML Deep Dive</title>
-<meta name="description" content="Machine-learning deep dive on 8,952 online English tutors: KMeans archetypes, Random Forest classifiers for premium pricing and demand, and an interpretable 3-question price test — built with scikit-learn.">
+<title>The Online English-Tutor Market</title>
+<meta name="description" content="What 8,952 online English tutors reveal about prices, reviews and earnings: a simplified report for everyone and a technical one with the market analysis and scikit-learn models.">
 <link rel="canonical" href="https://www.arturovaine.com/tutor-market-ml-deep-dive.html">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Arturo Vaine">
 <meta property="og:locale" content="en_US">
-<meta property="og:title" content="The Online English-Tutor Market — ML Deep Dive">
-<meta property="og:description" content="Machine-learning deep dive on 8,952 online English tutors: KMeans archetypes, Random Forest classifiers for premium pricing and demand, and an interpretable 3-question price test — built with scikit-learn.">
+<meta property="og:title" content="The Online English-Tutor Market">
+<meta property="og:description" content="What 8,952 online English tutors reveal about prices, reviews and earnings: a simplified report for everyone and a technical one with the market analysis and scikit-learn models.">
 <meta property="og:url" content="https://www.arturovaine.com/tutor-market-ml-deep-dive.html">
 <meta property="og:image" content="https://www.arturovaine.com/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -51,13 +51,141 @@ a { color: var(--accent); }
   img { page-break-inside: avoid; border: none; }
   .callout { page-break-inside: avoid; }
 }
-</style></head><body>
+</style><link rel="stylesheet" href="/reports-assets/shared/report-views.css">
+</head><body class="rv">
+<nav class="rv-menu" id="rv-menu" aria-label="Sections on this page"><p class="rv-menu-title">On this page</p><ul></ul></nav>
+<button class="rv-toggle" type="button" aria-expanded="false" aria-controls="rv-menu">Sections</button>
+
 <a href="/" data-backlink style="display:inline-block;margin:-24px 0 24px;font-size:13px;color:var(--muted);text-decoration:none">&larr; Arturo Vaine</a>
 
-<h1>The Online English-Tutor Market: ML Deep Dive</h1>
-<div class="subtitle">Clustering &amp; classification with scikit-learn</div>
+<h1>The Online English-Tutor Market</h1>
+<div class="subtitle">What 8,952 listings say about prices, reputation and earnings</div>
 <div class="meta">8,952 unique tutors &middot; 161 countries &middot; collected 1&ndash;2 September 2026 &middot; prices in USD per 50-minute lesson</div>
 
+<div class="rv-start"></div>
+<div class="rv-tabs" role="tablist" aria-label="Choose a report">
+<button type="button" role="tab" id="tab-plain" data-view="plain" aria-controls="view-plain" aria-selected="true">Simplified report</button>
+<button type="button" role="tab" id="tab-technical" data-view="technical" aria-controls="view-technical" aria-selected="false" tabindex="-1">Technical report</button>
+</div>
+<div class="rv-view plain" id="view-plain" data-view="plain" role="tabpanel" aria-labelledby="tab-plain" tabindex="-1">
+<h2 id="p-short" data-nav="The short version">The short version</h2>
+<p>What does an online English lesson cost, what are you paying for, and who earns the most from teaching? We looked at 8,952 tutors from 161 countries to find out. All prices are in US dollars for a 50-minute lesson.</p>
+<ul class="facts">
+<li><strong>$17</strong>The typical price of a lesson. The tutors promoted first typically charge $38.</li>
+<li><strong>Country first</strong>Where a tutor is from says more about their price than anything else on their profile.</li>
+<li><strong>9 in 10</strong>Rated tutors with about 4.9 stars or more, so stars hardly help you choose.</li>
+<li><strong>29% earn 69%</strong>A single group of experienced native speakers takes in most of the money.</li>
+</ul>
+<h2 id="p-how" data-nav="How we did it">How we did it</h2>
+<p>Every tutor on the platform has a small public card with their price, country, star rating, number of reviews, current students and lessons taught. We used only those cards, collected in early September 2026.</p>
+<p>First we compared prices across countries, reviews and badges. Then we had a computer sort tutors into groups that look alike, and practise guessing two things: who charges a high price and who has a full schedule. It learned from three quarters of the tutors and was tested on the rest, which it had never seen.</p>
+<h2 id="p-country" data-nav="Price by country">Where a tutor is from matters most</h2>
+<p>Country explains more of the price than reviews, badges or being a native speaker. Two native speakers can charge very different amounts: a typical tutor from the UK asks $25, and one from Cameroon asks $5.</p>
+<figure class="bars"><figcaption>Typical lesson price in the ten countries with the most tutors</figcaption>
+<dl>
+<dt>UK</dt><dd class="hi" style="--v:100.0">$25</dd>
+<dt>USA</dt><dd class="hi" style="--v:96.0">$24</dd>
+<dt>Canada</dt><dd style="--v:80.0">$20</dd>
+<dt>Ukraine</dt><dd style="--v:80.0">$20</dd>
+<dt>South Africa</dt><dd style="--v:60.0">$15</dd>
+<dt>T&uuml;rkiye</dt><dd style="--v:60.0">$15</dd>
+<dt>Brazil</dt><dd style="--v:56.0">$14</dd>
+<dt>Egypt</dt><dd style="--v:40.0">$10</dd>
+<dt>Nigeria</dt><dd style="--v:28.0">$7</dd>
+<dt>Cameroon</dt><dd style="--v:20.0">$5</dd>
+</dl></figure>
+<h2 id="p-reviews" data-nav="Reviews and stars">Count the reviews, not the stars</h2>
+<p>Almost everyone has close to five stars. The number of reviews tells you more, and prices follow it. The biggest climb happens over roughly the first 20 reviews.</p>
+<figure class="bars"><figcaption>Typical price by number of reviews</figcaption>
+<dl>
+<dt>No reviews yet</dt><dd style="--v:48.0">$12</dd>
+<dt>1 to 10</dt><dd style="--v:60.0">$15</dd>
+<dt>11 to 50</dt><dd style="--v:80.0">$20</dd>
+<dt>200 or more</dt><dd class="hi" style="--v:100.0">$25</dd>
+</dl></figure>
+<h2 id="p-first" data-nav="The first page">The first page isn&rsquo;t the whole shop</h2>
+<p>The tutors you see first are not typical. They cost more than twice as much, and far more of them are American. Similar ratings are available further down for about half the price.</p>
+<figure class="bars"><figcaption>Promoted tutors compared with everyone</figcaption>
+<dl>
+<dt>Price: shown first</dt><dd class="hi" style="--v:100.0">$38</dd>
+<dt>Price: all tutors</dt><dd style="--v:44.7">$17</dd>
+</dl></figure>
+<figure class="bars"><figcaption>Tutors from the USA</figcaption>
+<dl>
+<dt>Shown first</dt><dd class="hi" style="--v:61.0">61%</dd>
+<dt>All tutors</dt><dd style="--v:14.0">14%</dd>
+</dl></figure>
+<h2 id="p-stay" data-nav="Who keeps students">Students stay longer with pricier tutors</h2>
+<figure class="bars"><figcaption>Typical number of lessons per student</figcaption>
+<dl>
+<dt>Under $10</dt><dd style="--v:43.2">54</dd>
+<dt>$10 to $20</dt><dd style="--v:60.8">76</dd>
+<dt>$20 to $35</dt><dd style="--v:82.4">103</dd>
+<dt>$35 or more</dt><dd class="hi" style="--v:100.0">125</dd>
+</dl></figure>
+<p>A higher price probably isn&rsquo;t the reason. Good tutors tend to keep their students and raise their prices too. Still, the lowest price isn&rsquo;t always the best value.</p>
+<h2 id="p-badges" data-nav="Badges">One badge means something, the other doesn&rsquo;t</h2>
+<p>The platform gives out two badges. One rewards how well a tutor performs. The other shows they have teaching credentials.</p>
+<figure class="bars"><figcaption>Typical price by badge</figcaption>
+<dl>
+<dt>No badge</dt><dd style="--v:68.2">$15</dd>
+<dt>Credential badge</dt><dd style="--v:72.7">$16</dd>
+<dt>Performance badge</dt><dd class="hi" style="--v:100.0">$22</dd>
+</dl></figure>
+<p>Tutors with only the performance badge also keep students the longest. The credential badge makes almost no difference to price, and those students don&rsquo;t stay longer.</p>
+<h2 id="p-types" data-nav="Five kinds of tutors">Five kinds of tutors</h2>
+<p>The sorting turned up five groups. &ldquo;Earnings&rdquo; here means price multiplied by lessons taught, before the platform takes its cut.</p>
+<ul class="people">
+<li><h3>Established native speakers</h3><p>Around 2,000 lessons taught and a typical price of $24. Many are from the US, the UK and South Africa.</p><div class="bars"><dl><dt>Share of tutors</dt><dd style="--v:29">29%</dd><dt>Share of earnings</dt><dd class="hi" style="--v:69.1">69%</dd></dl></div></li>
+<li><h3>Established non-native teachers</h3><p>Around 700 lessons and a typical price of $18. Many are from Ukraine, Brazil and T&uuml;rkiye.</p><div class="bars"><dl><dt>Share of tutors</dt><dd style="--v:29">29%</dd><dt>Share of earnings</dt><dd class="hi" style="--v:27.9">28%</dd></dl></div></li>
+<li><h3>Native speakers on the way up</h3><p>Around 200 lessons so far, at a typical price of $15.</p><div class="bars"><dl><dt>Share of tutors</dt><dd style="--v:19">19%</dd><dt>Share of earnings</dt><dd class="hi" style="--v:2.7">3%</dd></dl></div></li>
+<li><h3>Newcomers</h3><p>Just starting out, with about 4 lessons taught and a typical price of $11.</p><div class="bars"><dl><dt>Share of tutors</dt><dd style="--v:23">23%</dd><dt>Share of earnings</dt><dd class="hi" style="--v:0.3">0.3%</dd></dl></div></li>
+<li><h3>Low-rated tutors</h3><p>Only 45 people, all rated 3.8 stars or less. Low ratings are so rare here that they form a group of their own.</p><div class="bars"><dl><dt>Share of tutors</dt><dd style="--v:0.5">0.5%</dd><dt>Share of earnings</dt><dd class="hi" style="--v:0">about 0%</dd></dl></div></li>
+</ul>
+<h2 id="p-price" data-nav="Who can charge more">What lets a tutor charge more</h2>
+<p>Mostly, their country. When we hid it from the computer, its guesses got much worse. Hiding anything else barely mattered. Being labelled a &ldquo;native speaker&rdquo; added almost nothing once the country was known.</p>
+<p>Three questions are nearly enough to spot a tutor charging $25 or more:</p>
+<ol>
+<li>Is the typical price in their country above $19?</li>
+<li>Have they taught more than about 300 lessons?</li>
+<li>Is their rating above 4.8 stars?</li>
+</ol>
+<figure class="bars"><figcaption>Chance that a tutor charges $25 or more</figcaption>
+<dl>
+<dt>Any tutor</dt><dd style="--v:30.0">30%</dd>
+<dt>Three times &ldquo;yes&rdquo;</dt><dd class="hi" style="--v:60.0">60%</dd>
+</dl></figure>
+<h2 id="p-busy" data-nav="Who gets fully booked">Who has a full schedule</h2>
+<p>This is much harder to predict. Shown a very busy tutor and a less busy one, the computer picks the right one 69 times out of 100. A coin toss would get 50. Much of what fills a schedule, such as teaching style or free hours, isn&rsquo;t on the card.</p>
+<p>One thing does stand out: charging more doesn&rsquo;t go with having fewer students.</p>
+<figure class="bars"><figcaption>Tutors with a full schedule (19 or more students), by price compared with others in their country</figcaption>
+<dl>
+<dt>Less than half</dt><dd style="--v:45.0">23%</dd>
+<dt>About the same or a little less</dt><dd style="--v:46.8">23%</dd>
+<dt>Up to a quarter more</dt><dd style="--v:52.8">26%</dd>
+<dt>1.5 to 2 times</dt><dd style="--v:67.2">34%</dd>
+<dt>2 to 3 times</dt><dd style="--v:71.6">36%</dd>
+<dt>Over 3 times</dt><dd class="hi" style="--v:82.2">41%</dd>
+</dl>
+<p class="note">Tutors with at least one review. A few middle price bands are left out here; the technical report has them all.</p></figure>
+<p>That doesn&rsquo;t mean raising your price brings in students. More likely, good tutors both charge more and attract more people.</p>
+<h2 id="p-example" data-nav="One tutor&rsquo;s story">One tutor&rsquo;s story</h2>
+<p>One American tutor in the data charges $20. They have taught about 2,800 lessons, more than roughly five in six tutors. American tutors with similar experience typically charge $29.</p>
+<p>At their current pace, that gap is worth close to $12,000 a year before the platform&rsquo;s cut. What they lack is reviews: just over 20, because they rarely turn lessons into reviews.</p>
+<h2 id="p-use" data-nav="What to do with this">What you can do with this</h2>
+<div class="tips">
+<div><h3>If you&rsquo;re looking for a tutor</h3><ul><li>Go past the first page of results.</li><li>Compare the number of reviews and lessons taught, not the stars.</li><li>Don&rsquo;t read a high price as proof of quality. It often reflects the tutor&rsquo;s country.</li><li>For good value, look at experienced tutors from Ukraine or South Africa.</li></ul></div>
+<div><h3>If you teach</h3><ul><li>Ask happy students for a review, especially early on.</li><li>Aim for the performance badge.</li><li>Compare your price with tutors who have your experience, not with beginners.</li><li>Protect your rating. Very few tutors with low ratings stay visible.</li></ul></div>
+</div>
+<h2 id="p-limits" data-nav="Good to know">Good to know</h2>
+<ul>
+<li>This is a snapshot from two days in September 2026. We didn&rsquo;t follow anyone over time.</li>
+<li>It covers about 9,000 of the platform&rsquo;s roughly 46,000 English tutors, and not a random selection. Less visible tutors, especially non-native ones, are under-represented.</li>
+<li>It shows what tends to go together. It can&rsquo;t show what causes what.</li>
+</ul>
+<p class="go-tech">Want the methods, tables and charts behind this? <a href="?view=technical" data-open-view="technical">Read the technical report</a>.</p>
+</div>
+<div class="rv-view" id="view-technical" data-view="technical" role="tabpanel" aria-labelledby="tab-technical" tabindex="-1">
 <p>The platform studied here is an online tutoring marketplace that connects students with independent
 tutors for one-on-one video lessons; English is by far its largest category, with tens of thousands of tutors competing
 worldwide. Every tutor sets their own price and is sold through a listing card showing a handful of public signals:
@@ -65,10 +193,187 @@ price per lesson, country of origin, star rating, review count, active students,
 &ldquo;native speaker&rdquo; label, and platform badges, including one awarded for performance. Students pick from ranked search
 results, and the platform takes a commission on every lesson &mdash; so those few card signals effectively decide who
 gets hired and at what price.</p>
-<p>This report takes 8,952 of those listing cards for English tutors and asks what machine learning can extract from
-them: which tutor archetypes actually exist (clustering), and which signals predict a premium price or a full roster
+<p>This report takes 8,952 of those listing cards for English tutors and reads them twice. Part one describes the market: prices, reputation, badges
+and revenue. Part two asks what machine learning can extract from the same cards: which tutor archetypes actually exist (clustering), and which signals predict a premium price or a full roster
 (classification).</p>
 
+<div class="rv-part" id="t-market" data-nav="Part one: the market" data-part><h2>Part one: the market</h2><p>Prices, reputation, badges and revenue across 8,952 listing cards.</p></div>
+<div class="callout"><b>Summary.</b> Where a tutor is from is the price system: country explains
+41% of price variance, the &ldquo;native speaker&rdquo; flag alone explains none. &ldquo;Native&rdquo; spans two unrelated
+markets ($25 median for US/UK/CA/AU/IE/NZ natives vs $10 for natives from other countries). The platform median is $17 &mdash; but
+the platform&rsquo;s promoted storefront shows a $38 slate. Ratings are saturated at 4.9+; review <i>count</i> is the real
+reputation currency. Higher-priced tutors keep students ~2.3&times; longer than lower-priced ones. And the case-study tutor
+&mdash; an example profile at $20/lesson &mdash; is charging newcomer prices on a top-16% track record, roughly $12k/year below the peer benchmark.</div>
+
+<h2 id="t-geography" data-nav="Geography">1 &middot; Geography is the price system</h2>
+<img src="/reports-assets/tutor-market-report/img-1.webp" width="1350" height="600" decoding="async" alt="Share of price variance explained by country, reviews, badge and native-speaker flag">
+<table>
+<tr><th>Segment</th><th>n</th><th>Median</th><th>p75</th></tr>
+<tr><td>Western natives (US/UK/CA/AU/IE/NZ)</td><td>2,942</td><td><b>$25</b></td><td>$32</td></tr>
+<tr><td>Non-natives</td><td>3,793</td><td>$15</td><td>$23</td></tr>
+<tr><td>Other natives (Cameroon, Nigeria, PH, PK&hellip;)</td><td>2,217</td><td><b>$10</b></td><td>$18</td></tr>
+</table>
+<p>&ldquo;Native speaker&rdquo; is two different markets: US/UK natives ($24&ndash;25) and Cameroonian natives ($5)
+share a checkbox, not a market. Cameroon is the <b>third-largest native-tutor country</b> on the platform
+(586 tutors) &mdash; ahead of Canada and Australia. Within the same country, natives carry a modest real
+premium: $19 vs $15 (~+25%).</p>
+<img src="/reports-assets/tutor-market-report/img-2.webp" width="1650" height="1020" loading="lazy" decoding="async" alt="Countries by number of tutors, median price and share of native speakers">
+
+<div class="pagebreak"></div>
+<h2 id="t-prices" data-nav="Prices and reputation">2 &middot; Price landscape &amp; reputation dynamics</h2>
+<img src="/reports-assets/tutor-market-report/img-3.webp" width="1500" height="690" loading="lazy" decoding="async" alt="Histogram of prices with spikes at multiples of $5">
+<ul>
+<li>Median <b>$17</b>; decile spread $6 &rarr; $35. 21% of tutors charge under $10; only 21 tutors touch $100.</li>
+<li>47% of prices are multiples of $5 &mdash; $10/$15/$20/$25 are the shelves of the market (dark blue spikes above).</li>
+<li><b>Newcomers price like newcomers:</b> the 1,403 tutors with zero reviews enter at $12 median vs $18
+established; US-native newcomers enter at $15 vs $25 &mdash; a 40% discount. &ldquo;Start low, climb with
+reviews&rdquo; is the de facto market convention.</li>
+<li><b>Ratings are dead as a signal</b> &mdash; 88% of rated tutors show &ge;4.9 stars. Review count is what
+ladders price: $15 (1&ndash;10 reviews) &rarr; $20 (11&ndash;50) &rarr; $25 (200+). Among US natives: $20 &rarr; $26.5 &rarr; $30.</li>
+<li><b>Reviews&harr;price correlation is real but modest and front-loaded:</b> Spearman &rho; = 0.18 overall
+(Pearson 0.11), rising to &rho; = 0.26 <i>within</i> US natives &mdash; country differences mute the global
+number. Median price climbs $13 &rarr; $20 across the first ~20 reviews, then the market-wide curve
+plateaus; beyond that, reviews keep paying only inside premium segments.</li>
+<li>Experience is a power law: median 564 lifetime lessons, p99 = 10,038, max 22,694 (~19,000 hours).</li>
+<li>Lifetime gross proxy (price &times; lessons): &asymp; <b>$270M</b> across the sample; median tutor &asymp; $9,200
+lifetime. By country: US $56M, UK $55M, then Ukraine $22M.</li>
+<li><b>The platform&rsquo;s commission:</b> trial lessons pay the tutor nothing, and regular lessons carry a sliding
+cut that falls from 33% for new tutors to an 18% floor as teaching hours accumulate. Take-home is 67&ndash;82% of the figures above. The
+structure squeezes newcomers twice: the highest rate lands on the lowest prices ($12 median) while trials
+are free &mdash; an entering tutor can net under $8/lesson.</li>
+</ul>
+<img src="/reports-assets/tutor-market-report/img-4.webp" width="1140" height="900" loading="lazy" decoding="async" alt="Lorenz curves of lessons and revenue across tutors">
+
+<div class="pagebreak"></div>
+<h3>Badge economics: one badge pays, one doesn&rsquo;t</h3>
+<table>
+<tr><th>Badge</th><th>n</th><th>Median price</th><th>Retention (lessons/student)</th></tr>
+<tr><td>none</td><td>3,048</td><td>$15</td><td>88</td></tr>
+<tr><td>Credential badge</td><td>4,230</td><td>$16</td><td>80</td></tr>
+<tr><td>Performance badge</td><td>371</td><td><b>$22</b></td><td><b>99</b></td></tr>
+<tr><td>Both badges</td><td>1,303</td><td><b>$22</b></td><td>90</td></tr>
+</table>
+<p>The credential badge carries a $1 premium and <i>worse</i> retention than no
+badge at all. The performance badge carries +$7 and the best retention on the platform.</p>
+
+<h3>Country profiles (top 10 by supply)</h3>
+<table>
+<tr><th>Country</th><th>n</th><th>Median $</th><th>% native</th><th>Median lessons</th><th>Revenue share</th></tr>
+<tr><td>USA</td><td>1,280</td><td>24</td><td>99%</td><td>697</td><td>20.6%</td></tr>
+<tr><td>UK</td><td>1,081</td><td>25</td><td>99%</td><td>848</td><td>20.3%</td></tr>
+<tr><td>Cameroon</td><td>586</td><td>5</td><td>100%</td><td>527</td><td>2.8%</td></tr>
+<tr><td>Ukraine</td><td>508</td><td>20</td><td>1%</td><td>939</td><td>8.3%</td></tr>
+<tr><td>South Africa</td><td>452</td><td>15</td><td>98%</td><td>1,526</td><td>6.4%</td></tr>
+<tr><td>Canada</td><td>429</td><td>20</td><td>98%</td><td>679</td><td>5.9%</td></tr>
+<tr><td>Brazil</td><td>380</td><td>14</td><td>8%</td><td>339</td><td>2.6%</td></tr>
+<tr><td>Nigeria</td><td>303</td><td>7</td><td>98%</td><td>875</td><td>2.1%</td></tr>
+<tr><td>T&uuml;rkiye</td><td>224</td><td>15</td><td>8%</td><td>472</td><td>1.9%</td></tr>
+<tr><td>Egypt</td><td>195</td><td>10</td><td>4%</td><td>226</td><td>0.9%</td></tr>
+</table>
+<p>Standouts: <b>Ukraine</b> is a premium <i>non-native</i> market &mdash; $20 median at 1% native, the
+third-largest revenue pool. <b>South Africa</b> has the most experienced tutor base (1,526 median lessons,
+2&times; the US). <b>Cameroon</b> supplies 6.5% of tutors for 2.8% of revenue.</p>
+
+<img src="/reports-assets/tutor-market-report/img-5.webp" width="1500" height="840" loading="lazy" decoding="async" alt="Median price by number of reviews, all tutors and US natives">
+
+<h3>Expensive tutors keep students longer</h3>
+<table>
+<tr><th>Price band</th><th>Median lessons per student</th></tr>
+<tr><td>&lt;$10</td><td>54</td></tr>
+<tr><td>$10&ndash;20</td><td>76</td></tr>
+<tr><td>$20&ndash;35</td><td>103</td></tr>
+<tr><td>$35+</td><td><b>125</b></td></tr>
+</table>
+<p class="small">Correlation, not causation &mdash; but it undercuts the assumption that lower-priced tutors are better
+value per dollar of outcome.</p>
+
+<h3>The storefront is not the inventory</h3>
+<table>
+<tr><th></th><th>Promoted &ldquo;top picks&rdquo;</th><th>Full crawled pool</th></tr>
+<tr><td>Median price</td><td><b>$38</b></td><td><b>$17</b></td></tr>
+<tr><td>Native share</td><td>82%</td><td>58%</td></tr>
+<tr><td>USA share</td><td>61%</td><td>14%</td></tr>
+</table>
+<p>The platform&rsquo;s default sort shows a 2.2&times; pricier, far more native, 4&times; more American slate than its
+inventory. Each locale&rsquo;s storefront is tuned to its market: Italy is served $25/73%-native slates,
+Brazil $12/33%.</p>
+
+<div class="pagebreak"></div>
+<h2 id="t-eda" data-nav="Full-dataset EDA">3 &middot; Full-dataset EDA</h2>
+<p>Four views of the same ~8,950 tutors, reading clockwise from the top left:</p>
+<ul>
+<li><b>Price distribution (top left).</b> Each bar counts the tutors priced in that range. The bulk of the
+market sits between $10 and $25, with the dashed line marking the $17 median; the thin tail stretching
+toward $100 is a small group of premium tutors, not a second market.</li>
+<li><b>Native vs non-native (top right).</b> A box plot compresses a whole group into one shape: the box
+covers the middle half of tutors (25th to 75th percentile), the line inside it is the median, the whiskers
+extend to the typical range, and each dot above is an individual tutor priced beyond it. The two boxes sit
+at nearly the same height &mdash; which is the finding: the native-speaker flag by itself barely moves price.</li>
+<li><b>Price vs lessons taught (bottom left).</b> Each dot is one tutor. Prices spread across the full range
+at every experience level, so lifetime lessons alone don&rsquo;t set the price either &mdash; the reviews that
+come with those lessons do more of the work (section 2).</li>
+<li><b>Price by country (bottom right).</b> Same box-plot reading, one box per country. Unlike the native
+comparison, these boxes clearly separate &mdash; UK and US medians sit far above Egypt&rsquo;s or
+Cameroon&rsquo;s &mdash; showing the country effect from section 1 in the raw data.</li>
+</ul>
+<img src="/reports-assets/tutor-market-report/img-6.webp" width="1950" height="1410" loading="lazy" decoding="async" alt="Four exploratory charts of price by distribution, native status, lessons and country">
+
+<div class="pagebreak"></div>
+<h2 id="t-case" data-nav="Case study">4 &middot; Case study: pricing a top-16% tutor at $20</h2>
+<p><b>Profile (an example tutor drawn from the dataset):</b> US native English speaker. On the platform: 5.0&#9733;, just over 20 reviews, about 2,800 lessons
+(~110/month), <b>$20</b> per 50-minute lesson.</p>
+
+<h3>Benchmarks (vs 1,269 US native tutors)</h3>
+<ul>
+<li>About 2,800 lessons place this tutor in the <b>top 16&ndash;17%</b> by teaching volume &mdash; yet $20 is what US natives
+with <i>under ten reviews</i> charge, and sits below 58% of US natives.</li>
+<li>The closest peer cell &mdash; US natives with 2,000&ndash;4,500 lessons (n=192) &mdash; charges median
+<b>$29</b> (p75 $40). Matching them &asymp; <b>+$11,880/year</b> at this pace.</li>
+<li>Result is robust: widening to all 2,942 Western natives moves each rung by at most $1.</li>
+</ul>
+<img src="/reports-assets/tutor-market-report/img-7.webp" width="1500" height="690" loading="lazy" decoding="async" alt="Price distribution of US native tutors with the $20 example highlighted">
+
+<h3>The one gap: review conversion (19th percentile)</h3>
+<p>The tutor banks about 8 reviews per 1,000 lessons vs the experienced-tutor median of 13 &mdash; slower than 81% of
+comparable tutors. Reviews gate the $26.5 &rarr; $30 rungs, and about 2,800 lessons of goodwill is an
+unusually large unharvested reserve.</p>
+<img src="/reports-assets/tutor-market-report/img-8.webp" width="1500" height="600" loading="lazy" decoding="async" alt="Reviews per 1,000 lessons: example tutor versus experienced tutors">
+
+<div class="pagebreak"></div>
+<h3>Why a raise is low-risk (from the market data)</h3>
+<ul>
+<li><b>Retention rises with price:</b> the $20&ndash;35 band keeps students 98 lessons vs 74 in $10&ndash;20.</li>
+<li><b>A low price doesn&rsquo;t buy visibility:</b> promoted tutors have a median price of $38, and 98% have 11+
+reviews (the example tutor qualifies with just over 20). Staying at $20 earns nothing algorithmically.</li>
+<li><b>The badge that pays:</b> US natives with the performance badge sit at $28.50 vs $22 without. The
+credential badge carries no premium anywhere in the data.</li>
+</ul>
+
+<h3>Recommendations</h3>
+<ul>
+<li><b>Now:</b> lead the profile headline with the tutor&rsquo;s rarest qualifications, and claim the specialty
+discovery pages that match them. Ask for a review at every milestone lesson.</li>
+<li><b>Next new student:</b> $25 (existing students keep their rate).</li>
+<li><b>At ~50 reviews:</b> reprice toward $29&ndash;30; pursue the performance-badge criteria in the dashboard.</li>
+<li><b>Trajectory:</b> $26,400/yr today &rarr; &asymp;$38,000/yr at peer pricing, zero extra teaching hours.</li>
+</ul>
+<img src="/reports-assets/tutor-market-report/img-9.webp" width="1320" height="720" loading="lazy" decoding="async" alt="Yearly earnings at $20, $25 and $29 per lesson">
+
+<h2 id="t-learners" data-nav="For learners">5 &middot; What this means for learners</h2>
+<p>The storefront-vs-inventory gap works in reverse as shopping advice &mdash; the default &ldquo;top picks&rdquo;
+slate is $38 median in a $17 market:</p>
+<ul>
+<li><b>Paginate or filter past page 1</b> &mdash; the same 4.9-star, heavily-reviewed tutors exist at half
+the promoted price.</li>
+<li><b>Ignore the star rating</b> (everyone shows 4.9+); compare review <i>counts</i> and lessons taught.</li>
+<li><b>&ldquo;Native speaker&rdquo; alone tells you nothing</b> &mdash; the badge spans $5 Cameroonian tutors and
+$80 US coaches. Decide what you need (accent model, exam prep, conversation volume) and filter for that.</li>
+<li><b>The value corner:</b> experienced non-Western natives and premium non-natives (Ukraine, South
+Africa) &mdash; 800+ lifetime lessons at $7&ndash;20.</li>
+<li>The credential badge is decoration; the performance badge actually correlates with retention.</li>
+</ul>
+
+<div class="rv-part" id="t-ml" data-nav="Part two: machine learning" data-part><h2>Part two: machine learning</h2><p>Clustering and classification with scikit-learn on the same cards.</p></div>
 <p>Before any narrative, the scorecard. Two Random Forests were trained on three quarters of the data and tested on
 the quarter they never saw. One predicts whether a tutor charges a <b>top-quartile price</b> (&ge;$25) <i>without seeing
 the price</i>; the other predicts whether a tutor holds a <b>top-quartile roster</b> (&ge;19 active students) from card
@@ -77,7 +382,7 @@ missing real premiums and full rosters more often than they invent fake ones.</p
 
 <img src="/reports-assets/tutor-market-ml-deep-dive/img-1.webp" width="1459" height="677" decoding="async" alt="Confusion matrices for the premium-price and full-roster models on the held-out test set">
 
-<div class="callout"><b>Executive summary.</b> Averages and cross-tabs describe this market; here the algorithms draw
+<div class="callout"><b>Summary.</b> Averages and cross-tabs describe this market; here the algorithms draw
 the map instead. Four findings survive cross-validation:
 <ul>
 <li><b>The market has five archetypes, and one of them owns it.</b> KMeans finds a five-cluster structure; the top cluster
@@ -93,7 +398,7 @@ country&rsquo;s median have a top-quartile roster, versus 23% of those below the
 itself carries no independent signal. Price doesn&rsquo;t buy demand; quality raises both.</li>
 </ul></div>
 
-<h2>1 &middot; Method in one minute</h2>
+<h2 id="t-method" data-nav="Method">6 &middot; Method in one minute</h2>
 <p>A single September 2026 snapshot of public listing pages: 8,991 tutors with a usable price after de-duplication. Missing
 review/student/lesson counts are treated as zero (the card shows nothing when there is nothing);
 missing ratings are median-filled for clustering only. Seven features per tutor, all standardized:
@@ -110,7 +415,7 @@ does not reward a feature for merely being high-cardinality.</li>
 not predictors of it.</li>
 </ul>
 
-<h2>2 &middot; Five archetypes, one winner</h2>
+<h2 id="t-archetypes" data-nav="Five archetypes">7 &middot; Five archetypes, one winner</h2>
 <p>The silhouette score technically peaks at k&nbsp;=&nbsp;3, but it is nearly flat through k&nbsp;=&nbsp;5, and
 the three-cluster solution just rediscovers &ldquo;newcomers, non-natives, natives.&rdquo; At k&nbsp;=&nbsp;5 the
 established pool splits into economically distinct tiers, so that is the segmentation reported here.</p>
@@ -150,7 +455,7 @@ lifetime revenue proxy (price &times; lessons). The &ldquo;market&rdquo; the mon
 
 <img src="/reports-assets/tutor-market-ml-deep-dive/img-5.webp" width="1198" height="672" loading="lazy" decoding="async" alt="Boxplot of price distribution by cluster">
 
-<h2>3 &middot; What predicts a premium price</h2>
+<h2 id="t-premium" data-nav="Premium price">8 &middot; What predicts a premium price</h2>
 <p>Can a model spot a top-quartile price (&ge;$25) without seeing the price? Yes &mdash; cross-validated AUC
 0.82&nbsp;&plusmn;&nbsp;0.01 &mdash; but the skill is astonishingly concentrated. Shuffle the tutor&rsquo;s <i>country
 price level</i> (the median price of their country) and AUC collapses by 0.23. Shuffle anything else and it barely
@@ -173,7 +478,7 @@ almost matching the 400-tree forest:</p>
 4.8 &mdash; and the premium probability hits 60%, double the 30% base rate. That is the entire premium formula:
 <b>an expensive passport, a long history, a spotless rating</b>. In that order.</p>
 
-<h2>4 &middot; What predicts a full roster</h2>
+<h2 id="t-roster" data-nav="Full roster">9 &middot; What predicts a full roster</h2>
 <p>Flip the question: among the 7,586 tutors with at least one review, who holds a top-quartile roster (&ge;19 active
 students)? Given only what a student sees on the card before choosing &mdash; price, rating, native flag, badge,
 country &mdash; the model reaches just AUC 0.69.</p>
@@ -198,7 +503,7 @@ For tutors, the practical read: a justified raise doesn&rsquo;t scare off a
 market that is already full at 3&times; the median. For learners: a high price predicts popularity, not availability of
 anything the card doesn&rsquo;t already tell you.</div>
 
-<h2>5 &middot; What the models add to the averages</h2>
+<h2 id="t-models" data-nav="Models vs averages">10 &middot; What the models add to the averages</h2>
 <table>
 <tr><th>The averages say</th><th>The models add</th></tr>
 <tr><td>Country explains 41% of price variance; the native flag another big chunk.</td>
@@ -213,8 +518,16 @@ anything the card doesn&rsquo;t already tell you.</div>
 <td>The tail has structure: a career conveyor (PC1 = track record), a ladder natives climb in two steps, a wall non-natives either clear or exit at &mdash; and a 45-tutor graveyard proving that bad ratings end careers.</td></tr>
 </table>
 
-<h2>6 &middot; Limitations</h2>
+<h2 id="t-limits" data-nav="Limitations">11 &middot; Limitations</h2>
 <ul>
+<li>Listing-card data only; profile pages are robots.txt-disallowed and were never visited.</li>
+<li>Single snapshot (Sept 2026); no arrival or repricing dynamics.</li>
+<li><code>students</code> appears to count <i>active</i> students vs lifetime lessons, so lessons-per-student
+overstates absolute retention (comparisons remain valid).</li>
+<li>Coverage is the union of 8 locale ranking windows (~8,952 of a claimed ~46k), not a uniform random
+sample. Native tutors are near-exhaustively covered; long-tail non-natives are under-sampled.</li>
+<li>Reputation-price relationships are correlational; tutors who survive to high review counts may charge
+more because they are good, not because reviews permit it.</li>
 <li>Everything is <b>correlational</b>. &ldquo;Price carries no independent demand signal&rdquo; means no signal <i>given
 these features in this snapshot</i> &mdash; not that a tutor can raise prices consequence-free.</li>
 <li><b>Country price level</b> is computed from this same dataset (median of ~8,991 tutors), so each tutor
@@ -222,13 +535,12 @@ contributes a sliver to their own feature. With 50+ tutors in every major countr
 should be read as &ldquo;association strength,&rdquo; not deployable forecasting skill.</li>
 <li>The silhouette score is nearly flat between k&nbsp;=&nbsp;3 and 5; the five-cluster story is a defensible
 resolution choice, not a unique optimum. Cluster boundaries (especially C2/C3) are soft.</li>
-<li><code>students</code> counts <i>active</i> students against lifetime lessons, so lessons-per-student overstates
-absolute retention (comparisons between clusters remain valid).</li>
 <li>Single snapshot; the &ldquo;conveyor belt&rdquo; reading of PC1 is a cross-sectional inference, not observed motion.
 Coverage is the union of 8 locale ranking windows, so long-tail non-natives are under-sampled.</li>
 </ul>
-
+</div>
 <p class="small" style="margin-top:28px; border-top:1px solid #ddd; padding-top:8px;">
 Generated 3 September 2026 &middot; scikit-learn 1.9 (KMeans, PCA, RandomForestClassifier, permutation importance)</p>
 
+<script src="/reports-assets/shared/report-views.js" defer></script>
 </body></html>
