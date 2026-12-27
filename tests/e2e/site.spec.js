@@ -212,3 +212,11 @@ test('volunteering: the TETO house animation loads below the TETO section and ca
   await expect(house.locator('p[data-caption]')).toHaveText('Day 1 · 3 of 8 · Main beams', { timeout: 15000 });
   await expect(house.getByRole('button', { name: 'Resume' })).toBeVisible();
 });
+
+test('header: the logo sits beside Home and the menu fits on a narrow phone', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  await page.goto('/');
+  await expect(page.locator('.home-link .home-logo')).toBeVisible();
+  const menu = await page.locator('#menuBtn').boundingBox();
+  expect(menu.x + menu.width).toBeLessThanOrEqual(320);
+});
