@@ -1,7 +1,7 @@
 // Timing of the TETO house assembly, kept free of three.js so it can be tested.
 
-/** Playback speed of the whole build: 1 runs the times below as written, 2 runs them twice as fast. */
-const SPEED = 2;
+/** Playback speed of the whole build: 1 runs the times below as written, 3 runs them three times as fast. */
+const SPEED = 3;
 
 /**
  * The build sequence. Groups run one after the other, and so do the pieces inside a group:
