@@ -337,3 +337,23 @@ body.brutalist .viewer-badge::after { border-radius: 50% !important; }
 @media (prefers-reduced-motion: reduce) {
   .viewer-badge::after { animation: none; }
 }
+
+/* TETO house assembly (volunteering page) */
+.teto-house-stage { position: relative; height: 380px; border-block: 1px solid rgb(255 255 255 / 0.1); background: #0d1114; }
+@media (min-width: 768px) { .teto-house-stage { height: 560px; } }
+body.light-theme .teto-house-stage { background: #dbe6e8; border-color: rgb(0 0 0 / 0.1); }
+.teto-house-stage canvas { display: block; cursor: grab; }
+.teto-house-stage canvas:active { cursor: grabbing; }
+.teto-house-loading { position: absolute; inset: 0; display: grid; place-items: center; }
+.teto-house-loading[hidden], .teto-house-controls[hidden] { display: none; }
+.teto-house-controls { display: flex; align-items: center; gap: 1rem; padding: 1rem 1.5rem 0; }
+.teto-house-play { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 44px; padding: 0 1rem; flex: none; border: 1px solid currentColor; font-size: 0.875rem; font-weight: 500; }
+.teto-house:not([data-started]) .teto-house-progress { display: none; }
+@media (max-width: 639px) { .teto-house-controls { flex-direction: column; align-items: stretch; } .teto-house-play { justify-content: center; } }
+.teto-house[data-playing='true'] .icon-play, .teto-house:not([data-playing='true']) .icon-pause { display: none; }
+.teto-house-steps { display: grid; grid-template-columns: repeat(8, 1fr); gap: 4px; }
+/* Thin bars with a taller hit area. */
+.teto-house-steps button { position: relative; display: block; width: 100%; height: 24px; }
+.teto-house-steps button::before, .teto-house-steps button::after { content: ''; position: absolute; left: 0; top: 10px; height: 4px; width: 100%; background: currentColor; opacity: 0.25; }
+.teto-house-steps button::after { opacity: 1; transform: scaleX(var(--fill, 0)); transform-origin: left; }
+.teto-house-steps button:hover::before { opacity: 0.5; }

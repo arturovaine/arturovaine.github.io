@@ -119,7 +119,29 @@
       },
       "volunteering": {
         "title": "Volunteering",
-        "logosTitle": "Organizations I've volunteered with"
+        "logosTitle": "Organizations I've volunteered with",
+        "house": {
+          "title": "The house, in 3D",
+          "description": "The 18 m² emergency house that volunteers and the family assemble in two days. Drag to rotate.",
+          "alt": "3D model of the finished wooden emergency house. A button plays its assembly in eight steps, from the dug holes to the door and windows",
+          "explore": "Explore the full model (in Portuguese)",
+          "pause": "Pause",
+          "caption": "Day {day} · {step} of 8 · {name}",
+          "stepLabel": "Go to step {step}: {name}",
+          "steps": [
+            "Digging and gravel",
+            "Posts",
+            "Main beams",
+            "Floor panels",
+            "Wall panels",
+            "Roof frame",
+            "Insulation and roof sheets",
+            "Door and windows"
+          ],
+          "note": "A reconstruction I modelled from public material. It does not replace TETO’s construction drawings.",
+          "watch": "Watch it being built",
+          "resume": "Resume"
+        }
       },
       "bootstrapping": {
         "title": "Bootstrapping",
@@ -502,7 +524,29 @@
       },
       "volunteering": {
         "title": "Voluntariado",
-        "logosTitle": "Organizações onde atuei como voluntário"
+        "logosTitle": "Organizações onde atuei como voluntário",
+        "house": {
+          "title": "A casa em 3D",
+          "description": "A moradia de emergência de 18 m², que voluntários e a família montam em dois dias. Arraste para girar.",
+          "alt": "Modelo 3D da moradia de emergência pronta, em madeira. Um botão mostra a montagem em oito etapas, da escavação à porta e às janelas",
+          "explore": "Explorar o modelo completo",
+          "pause": "Pausar",
+          "caption": "Dia {day} · {step} de 8 · {name}",
+          "stepLabel": "Ir para a etapa {step}: {name}",
+          "steps": [
+            "Escavação e pedrisco",
+            "Pilotis",
+            "Vigas mestras",
+            "Painéis de piso",
+            "Painéis de parede",
+            "Estrutura do telhado",
+            "Manta e telhas",
+            "Porta e janelas"
+          ],
+          "note": "Reconstrução que modelei a partir de material público. Não substitui o projeto executivo da TETO.",
+          "watch": "Ver a montagem",
+          "resume": "Continuar"
+        }
       },
       "bootstrapping": {
         "title": "Bootstrapping",

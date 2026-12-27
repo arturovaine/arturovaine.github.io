@@ -1,0 +1,53 @@
+---
+// TETO's emergency house in 3D, finished by default, with its assembly on request (volunteering page).
+import Icon from './Icon.astro';
+import { fmt, useTranslations, type Lang } from '../lib/i18n';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const h = t.sections.volunteering.house;
+---
+<section id="teto-house" class="teto-house scroll-mt-24 mt-10 border border-white/10 bg-neutral-900/60 overflow-hidden" aria-labelledby="teto-house-title" data-unavailable={t.common.viewer3dUnavailable}>
+  <div class="p-6 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
+    <div>
+      <h3 id="teto-house-title" class="h-plain text-xl font-semibold tracking-tight">{h.title}</h3>
+      <p class="mt-2 max-w-2xl text-sm text-neutral-400">{h.description}</p>
+    </div>
+    <a href="/teto-emergency-housing/" class="inline-flex shrink-0 items-center gap-2 rounded-md border border-white/10 bg-white/[0.02] px-3 py-2 text-sm text-neutral-200 hover:bg-white/[0.05]">
+      <Icon name="box" class="w-4 h-4" /> {h.explore}
+    </a>
+  </div>
+  <div class="teto-house-stage" data-stage role="img" aria-label={h.alt}>
+    <p data-loading class="teto-house-loading text-sm text-neutral-400">{t.common.loading3d}</p>
+  </div>
+  <div class="teto-house-controls" data-controls hidden>
+    <button type="button" class="teto-house-play" data-play data-watch={h.watch} data-pause={h.pause} data-resume={h.resume}>
+      <Icon name="pause" class="w-4 h-4 icon-pause" /><Icon name="play" class="w-4 h-4 icon-play" />
+      <span data-play-text>{h.watch}</span>
+    </button>
+    <div class="teto-house-progress min-w-0 flex-1">
+      <p class="text-sm text-neutral-300" data-caption></p>
+      <ol class="teto-house-steps">
+        {h.steps.map((name: string, i: number) => (
+          <li>
+            <button type="button" data-step={i + 1} data-caption={fmt(h.caption, { day: i < 4 ? 1 : 2, step: i + 1, name })} aria-label={fmt(h.stepLabel, { step: i + 1, name })}></button>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </div>
+  <p class="px-6 py-4 text-xs text-neutral-500">{h.note}</p>
+</section>
+
+<script>
+  const root = document.getElementById('teto-house');
+  if (root) {
+    const io = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return;
+      io.disconnect();
+      import('../scripts/tetoHouse').then((m) => m.initTetoHouse(root));
+    }, { rootMargin: '300px' });
+    io.observe(root);
+  }
+</script>

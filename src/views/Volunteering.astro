@@ -4,6 +4,7 @@ import Icon from '../components/Icon.astro';
 import { loadData, useTranslations, fmt, type Lang } from '../lib/i18n';
 import { color } from '../lib/colors';
 import CertificatesButton from '../components/CertificatesButton.astro';
+import TetoHouse from '../components/TetoHouse.astro';
 import LogoCarousel, { type Logo } from '../components/home/LogoCarousel.astro';
 
 interface Props { lang: Lang }
@@ -160,6 +161,7 @@ const orgLogos: Logo[] = [
             </div>
           );
         })}
+        <TetoHouse lang={lang} />
       </div>
     </div>
   </section>
