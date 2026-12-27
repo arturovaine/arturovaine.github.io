@@ -193,3 +193,19 @@ test('search placeholder stays still with reduced motion, and keyboard focus nev
   await expect(input).toHaveValue('');
   await expect(input).toHaveAttribute('placeholder', 'Search projects, experience, awards…');
 });
+
+test('volunteering: the TETO house animation loads below the TETO section and can be driven', async ({ page }) => {
+  test.setTimeout(90000); // headless browsers draw WebGL without a GPU, which is slow on a busy machine
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/volunteering.html');
+  const house = page.locator('#teto + #teto-house');
+  await house.scrollIntoViewIfNeeded();
+  await expect(house).toHaveAttribute('data-ready', 'true', { timeout: 45000 });
+  // Reduced motion: no autoplay, the finished house is shown.
+  await expect(house).toHaveAttribute('data-playing', 'false');
+  await expect(house).toHaveAttribute('data-current', '8', { timeout: 15000 });
+  await house.locator('[data-step="3"]').click();
+  await expect(house.locator('p[data-caption]')).toHaveText('Day 1 · 3 of 8 · Main beams', { timeout: 15000 });
+  await house.locator('[data-play]').click();
+  await expect(house).toHaveAttribute('data-playing', 'true');
+});
