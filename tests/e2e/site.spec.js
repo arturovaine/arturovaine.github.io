@@ -201,11 +201,14 @@ test('volunteering: the TETO house animation loads below the TETO section and ca
   const house = page.locator('#teto + #teto-house');
   await house.scrollIntoViewIfNeeded();
   await expect(house).toHaveAttribute('data-ready', 'true', { timeout: 45000 });
-  // Reduced motion: no autoplay, the finished house is shown.
+  // The finished house is the default view; the steps appear once the assembly is asked for.
   await expect(house).toHaveAttribute('data-playing', 'false');
   await expect(house).toHaveAttribute('data-current', '8', { timeout: 15000 });
+  await expect(house.locator('[data-step="3"]')).toBeHidden();
+  await house.getByRole('button', { name: 'Watch it being built' }).click();
+  await expect(house).toHaveAttribute('data-playing', 'true');
+  await house.getByRole('button', { name: 'Pause' }).click();
   await house.locator('[data-step="3"]').click();
   await expect(house.locator('p[data-caption]')).toHaveText('Day 1 · 3 of 8 · Main beams', { timeout: 15000 });
-  await house.locator('[data-play]').click();
-  await expect(house).toHaveAttribute('data-playing', 'true');
+  await expect(house.getByRole('button', { name: 'Resume' })).toBeVisible();
 });
