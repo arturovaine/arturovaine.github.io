@@ -132,7 +132,7 @@ export async function initTetoHouse(root: HTMLElement): Promise<void> {
       steps.forEach((b, i) => (i + 1 === step ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current')));
       caption.textContent = steps[step - 1].dataset.caption!;
     };
-    let slowFrames = 0;
+    let slowSeconds = 0;
     let chosen = false; // the visitor pressed play, so keep playing even if it is slow
     play.addEventListener('click', () => {
       chosen = true;
@@ -187,12 +187,13 @@ export async function initTetoHouse(root: HTMLElement): Promise<void> {
     let last = performance.now();
     renderer.setAnimationLoop((now: number) => {
       const gap = (now - last) / 1000;
-      const dt = Math.min(0.1, Math.max(0, gap)); // no jump after the tab was hidden
+      const dt = Math.min(0.25, Math.max(0, gap)); // no jump after the tab was hidden
       last = now;
       if (!visible) return;
       // Without a GPU each frame takes seconds: stop and leave the finished house on screen.
-      slowFrames = playing && !chosen && gap > 0.3 ? slowFrames + 1 : 0;
-      if (slowFrames === 3) {
+      // Only after 4 s of nothing but slow frames, so a busy moment does not end the animation.
+      slowSeconds = playing && !chosen && gap > 0.3 ? slowSeconds + Math.min(gap, 1.5) : 0;
+      if (slowSeconds > 4) {
         playing = false;
         time = BUILD_SECONDS;
         dirty = true;
