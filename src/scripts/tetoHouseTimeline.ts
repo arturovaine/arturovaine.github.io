@@ -1,5 +1,8 @@
 // Timing of the TETO house assembly, kept free of three.js so it can be tested.
 
+/** Playback speed of the whole build: 1 runs the times below as written, 2 runs them twice as fast. */
+const SPEED = 2;
+
 /**
  * The build sequence. Groups run one after the other, and so do the pieces inside a group:
  * `every` is the time in seconds from one piece to the next, `move` how long each takes to land.
@@ -34,7 +37,7 @@ let cursor = 0;
 for (const g of SEQUENCE) {
   starts[g.step - 1] ??= cursor;
   groupStart[g.id] = cursor;
-  cursor += (g.count - 1) * g.every + g.move + GAP_SECONDS;
+  cursor += ((g.count - 1) * g.every + g.move + GAP_SECONDS) / SPEED;
 }
 export const BUILD_SECONDS = cursor;
 export const LOOP_SECONDS = BUILD_SECONDS + HOLD_SECONDS;
@@ -52,8 +55,8 @@ export function stepAt(t: number): number {
 /** When piece `index` of a group starts moving and when it lands. */
 export function slot(id: GroupId, index: number): { start: number; end: number } {
   const g = SEQUENCE.find((x) => x.id === id)!;
-  const start = groupStart[id] + index * g.every;
-  return { start, end: start + g.move };
+  const start = groupStart[id] + (index * g.every) / SPEED;
+  return { start, end: start + g.move / SPEED };
 }
 
 /** 0 before the slot, 1 after it, eased out so pieces slow down as they land. */
