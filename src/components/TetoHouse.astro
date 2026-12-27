@@ -1,5 +1,5 @@
 ---
-// Animated 3D assembly of TETO's emergency house (volunteering page).
+// TETO's emergency house in 3D, finished by default, with its assembly on request (volunteering page).
 import Icon from './Icon.astro';
 import { fmt, useTranslations, type Lang } from '../lib/i18n';
 
@@ -22,10 +22,11 @@ const h = t.sections.volunteering.house;
     <p data-loading class="teto-house-loading text-sm text-neutral-400">{t.common.loading3d}</p>
   </div>
   <div class="teto-house-controls" data-controls hidden>
-    <button type="button" class="teto-house-play" data-play data-pause={h.pause} data-play-label={h.play} aria-label={h.pause}>
+    <button type="button" class="teto-house-play" data-play data-watch={h.watch} data-pause={h.pause} data-resume={h.resume}>
       <Icon name="pause" class="w-4 h-4 icon-pause" /><Icon name="play" class="w-4 h-4 icon-play" />
+      <span data-play-text>{h.watch}</span>
     </button>
-    <div class="min-w-0 flex-1">
+    <div class="teto-house-progress min-w-0 flex-1">
       <p class="text-sm text-neutral-300" data-caption></p>
       <ol class="teto-house-steps">
         {h.steps.map((name: string, i: number) => (

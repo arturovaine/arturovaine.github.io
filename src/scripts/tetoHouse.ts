@@ -1,6 +1,6 @@
 // Animated assembly of TETO's emergency house. Three.js is only downloaded when the
 // section scrolls near the viewport, and nothing is drawn while it is off screen.
-import { BUILD_SECONDS, LOOP_SECONDS, progress, slot, stepAt, stepEnd, stepStart, type GroupId } from './tetoHouseTimeline';
+import { BUILD_SECONDS, progress, slot, stepAt, stepEnd, stepStart, type GroupId } from './tetoHouseTimeline';
 
 // three ships without type declarations here (same as modelViewer.ts).
 type Obj = any;
@@ -12,6 +12,7 @@ export async function initTetoHouse(root: HTMLElement): Promise<void> {
   const controlsEl = root.querySelector<HTMLElement>('[data-controls]')!;
   const caption = root.querySelector<HTMLElement>('[data-caption]')!;
   const play = root.querySelector<HTMLButtonElement>('[data-play]')!;
+  const playText = play.querySelector<HTMLElement>('[data-play-text]')!;
   const steps = [...root.querySelectorAll<HTMLButtonElement>('[data-step]')];
 
   try {
@@ -105,20 +106,22 @@ export async function initTetoHouse(root: HTMLElement): Promise<void> {
     orbit.minPolarAngle = 0.5;
     orbit.maxPolarAngle = 1.5;
     renderer.domElement.style.touchAction = 'pan-y'; // vertical swipes scroll, horizontal ones rotate
-    orbit.target.set(0, 0.6, 0);
+    orbit.target.set(0, 0.3, 0);
     camera.position.setFromSphericalCoords(1, 1.16, -0.76).add(orbit.target);
 
     /* ---------- playback ---------- */
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let playing = !reduce;
-    let time = reduce ? BUILD_SECONDS : 0;
+    // The finished house is the default view; the assembly only runs when asked for.
+    let playing = false;
+    let time = BUILD_SECONDS;
+    let swaying = !reduce;
     let dirty = true;
     let shown = 0;
     let dragging = false;
     let sway = -1; // the camera swings around the front, where the door is
     const syncPlay = () => {
       root.dataset.playing = String(playing);
-      play.setAttribute('aria-label', (playing ? play.dataset.pause : play.dataset.playLabel)!);
+      playText.textContent = (playing ? play.dataset.pause : time >= BUILD_SECONDS ? play.dataset.watch : play.dataset.resume)!;
     };
     const syncStep = () => {
       const step = stepAt(time);
@@ -133,11 +136,10 @@ export async function initTetoHouse(root: HTMLElement): Promise<void> {
       caption.textContent = steps[step - 1].dataset.caption!;
     };
     let slowSeconds = 0;
-    let chosen = false; // the visitor pressed play, so keep playing even if it is slow
     play.addEventListener('click', () => {
-      chosen = true;
       playing = !playing;
       if (playing && time >= BUILD_SECONDS) time = 0;
+      root.dataset.started = 'true'; // reveals the steps
       syncPlay();
     });
     steps.forEach((b, i) =>
@@ -145,6 +147,7 @@ export async function initTetoHouse(root: HTMLElement): Promise<void> {
         // While playing, watch the step; while paused, see it finished.
         time = playing ? stepStart(i + 1) : stepEnd(i + 1) - 0.001;
         dirty = true;
+        syncPlay();
       }),
     );
     orbit.addEventListener('start', () => (dragging = true));
@@ -168,7 +171,7 @@ export async function initTetoHouse(root: HTMLElement): Promise<void> {
       if (!w || !h) return;
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
-      const distance = 16.4 * Math.max(1, 1.5 / camera.aspect);
+      const distance = 17 * Math.max(1, 1.5 / camera.aspect);
       camera.position.sub(orbit.target).setLength(distance).add(orbit.target);
       renderer.setSize(w, h);
       dirty = true;
@@ -190,24 +193,25 @@ export async function initTetoHouse(root: HTMLElement): Promise<void> {
       const dt = Math.min(0.25, Math.max(0, gap)); // no jump after the tab was hidden
       last = now;
       if (!visible) return;
-      // Without a GPU each frame takes seconds: stop and leave the finished house on screen.
-      // Only after 4 s of nothing but slow frames, so a busy moment does not end the animation.
-      slowSeconds = playing && !chosen && gap > 0.3 ? slowSeconds + Math.min(gap, 1.5) : 0;
+      // Without a GPU each frame takes seconds: after 4 s of nothing but slow frames, keep the camera still.
+      slowSeconds = swaying && gap > 0.3 ? slowSeconds + Math.min(gap, 1.5) : 0;
       if (slowSeconds > 4) {
-        playing = false;
-        time = BUILD_SECONDS;
-        dirty = true;
-        syncPlay();
+        swaying = false;
+        root.dataset.still = 'true';
       }
       if (playing) {
-        time = (time + dt) % LOOP_SECONDS;
+        time = Math.min(BUILD_SECONDS, time + dt);
         dirty = true;
+        if (time >= BUILD_SECONDS) {
+          playing = false;
+          syncPlay();
+        }
       }
       const azimuth = orbit.getAzimuthalAngle();
       if (azimuth > 0.8) sway = 1;
       else if (azimuth < -1) sway = -1;
       orbit.autoRotateSpeed = sway * 0.5;
-      orbit.autoRotate = playing && !dragging;
+      orbit.autoRotate = swaying && !dragging;
       orbit.update(dt);
       if (!dirty) return;
       dirty = false;

@@ -26,9 +26,8 @@ export const SEQUENCE = [
 ] as const;
 export type GroupId = (typeof SEQUENCE)[number]['id'];
 
-/** Pause between groups, and on the finished house before the loop restarts. */
+/** Pause between groups. */
 const GAP_SECONDS = 0.2;
-export const HOLD_SECONDS = 5;
 
 export const STEP_COUNT = 8;
 const groupStart = {} as Record<GroupId, number>;
@@ -40,7 +39,6 @@ for (const g of SEQUENCE) {
   cursor += ((g.count - 1) * g.every + g.move + GAP_SECONDS) / SPEED;
 }
 export const BUILD_SECONDS = cursor;
-export const LOOP_SECONDS = BUILD_SECONDS + HOLD_SECONDS;
 
 export const stepStart = (step: number) => starts[step - 1];
 export const stepEnd = (step: number) => starts[step] ?? BUILD_SECONDS;
